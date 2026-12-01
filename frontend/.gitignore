@@ -4,7 +4,6 @@ dist-ssr
 coverage
 *.local
 .env
-.env.*
 .env.local
 .env.*.local
 .DS_Store
@@ -12,4 +11,3 @@ coverage
 !.vscode/extensions.json
 .idea
 *.log
-!.env.example
