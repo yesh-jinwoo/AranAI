@@ -1,6 +1,8 @@
 # Environment files and secrets (allow .env.example templates)
 .env
 .env.*
+.env.local
+.env.*.local
 !.env.example
 !.env.*.example
 
@@ -31,9 +33,17 @@ venv/
 .coverage
 htmlcov/
 *.egg-info/
+
+# Local databases, uploads, reports & dumps
 *.db
 *.sqlite
 *.sqlite3
+*.sql
+*.dump
+*.bak
+*.pdf
+pgdata/
+postgres_data/
 backend/uploads/
 backend/evidence/
 backend/storage/
@@ -42,13 +52,18 @@ backend/storage/
 node_modules/
 dist/
 dist-ssr/
+build/
 coverage/
 *.local
 
 # Logs, OS, and Editors
 *.log
+logs/
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/extensions.json
+**/.vscode/*
+!**/.vscode/extensions.json
 .idea/
+*.swp
+*.swo
+*~
