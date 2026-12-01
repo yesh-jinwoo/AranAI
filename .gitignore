@@ -1,0 +1,48 @@
+# Environment files and secrets (allow .env.example templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Keys, certificates, and credentials
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.secret
+*credentials*.json
+*secrets*.json
+
+# Local agent/cloud directories
+.aws/
+.agents/
+.codex/
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+
+# Logs, OS, and Editors
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
