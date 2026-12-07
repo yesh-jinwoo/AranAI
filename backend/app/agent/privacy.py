@@ -1,0 +1,23 @@
+"""Best-effort secret removal; never a guarantee of detecting every secret."""
+import re
+from app.core.privacy import _PATTERNS
+
+PATTERNS = (*_PATTERNS,
+    re.compile(r'\b(?:authentication token|access token|refresh token|recovery code|api key|bearer)\b\s*(?:is|was|:|=)?\s*[\w./+\-=]{4,}', re.I),
+    re.compile(r'\beyJ[\w-]+\.[\w-]+\.[\w-]+\b'),
+)
+
+def sanitize(text: str) -> tuple[str, bool]:
+    clean = text
+    for pattern in PATTERNS:
+        clean = pattern.sub('[sensitive value removed]', clean)
+    return clean, clean != text
+
+def sanitize_tree(value):
+    if isinstance(value, str):
+        return sanitize(value)[0]
+    if isinstance(value, list):
+        return [sanitize_tree(item) for item in value]
+    if isinstance(value, dict):
+        return {key: sanitize_tree(item) for key, item in value.items()}
+    return value

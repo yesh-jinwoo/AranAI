@@ -5,6 +5,8 @@ from app.db.session import check_database_connection
 from app.schemas.common import HealthResponse
 
 router = APIRouter(tags=["system"])
+from app.api.v1.conversations import router as conversations_router
+router.include_router(conversations_router)
 
 def make_health() -> HealthResponse | JSONResponse:
     if not check_database_connection(): return error_response(503, "database_unavailable", "The service database is currently unavailable.")

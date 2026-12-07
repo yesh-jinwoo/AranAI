@@ -1,4 +1,21 @@
-# API usage — Phase 2
+# API usage — Phase 3
+
+Create with POST /api/v1/incidents and `{ "source": "web" }`; retain the HttpOnly
+session cookie. Submit POST /api/v1/incidents/{id}/messages with
+`{ "clientMessageId": "unique-retry-id", "content": "UPI fraud yesterday", "pendingField": null }`.
+The server decides the next field; pendingField is only a compatibility field.
+Reuse clientMessageId on retry; changing its content returns 409.
+
+GET /api/v1/incidents lists owned incidents; GET /{id} and /{id}/progress return
+server state and progress; GET /{id}/messages returns stored sanitized messages.
+POST /{id}/classification/confirm accepts `{ "category": "upi_fraud", "confirmedByUser": true }`.
+PATCH /{id} accepts editable fields plus expectedVersion to reject stale updates.
+DELETE /{id} removes the incident and associated records; DELETE /{id}/messages
+removes transcripts only. Paths in this paragraph are relative to /api/v1/incidents.
+
+Sessions expire after seven days. Missing ownership returns 404. Requests from
+unapproved browser origins return 403. Turn limits return 429. No report endpoints
+or upload endpoints are exposed in Phase 3.
 
 Base URL: `http://localhost:8000`.
 

@@ -20,7 +20,7 @@ export type ClassificationStatus = 'proposed' | 'confirmed' | 'uncertain';
 export interface ClassificationProposal {
   category: CategoryRef;
   /** 0–1. Rendered as a labelled band, never as a precise probability. */
-  confidence: number;
+  confidence: number | null;
   status: ClassificationStatus;
   rationale: string[];
   alternatives: Array<{ code: string; label: string; confidence: number }>;
@@ -58,6 +58,7 @@ export interface SendMessageRequest {
 }
 
 export interface ChatTurnResult {
+  userMessage?: { id: string; content: string };
   messages: ChatMessage[];
   incidentPatch: Partial<Incident>;
   classification: ClassificationProposal | null;

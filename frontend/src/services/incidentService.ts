@@ -22,9 +22,9 @@ export const incidentService = {
     return apiClient.post<Incident>(endpoints.incidents.create, { source: 'web' });
   },
 
-  async update(id: string, edit: IncidentEdit): Promise<Incident> {
+  async update(id: string, edit: IncidentEdit, expectedVersion?: number): Promise<Incident> {
     if (env.isMock) return mockUpdateIncident(id, edit);
-    return apiClient.patch<Incident>(endpoints.incidents.detail(id), edit);
+    return apiClient.patch<Incident>(endpoints.incidents.detail(id), { ...edit, expectedVersion });
   },
 
   async remove(id: string): Promise<void> {

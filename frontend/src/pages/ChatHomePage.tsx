@@ -120,7 +120,7 @@ export function ChatHomePage() {
         </div>
 
         <p className="mx-auto mt-6 max-w-md text-center text-[10.5px] leading-relaxed text-ink-3">
-          No account needed · Reports are generated locally · Nothing is submitted automatically
+          No account needed · Review your incident details · Nothing is submitted automatically
         </p>
         <p className="mx-auto mt-2 max-w-md text-center text-[10.5px] leading-relaxed text-ink-3">
           In an emergency call 1930. For financial fraud, call 1930 and contact your bank. Official

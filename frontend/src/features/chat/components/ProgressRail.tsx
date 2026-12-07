@@ -100,7 +100,7 @@ export function ProgressRail({
           <Button
             onClick={onGenerate}
             loading={generating}
-            disabled={progress.percent < 100}
+            disabled={progress.percent < 100 || incident.capabilities?.pdf === false}
             icon={<FileCheck2 className="size-4" />}
           >
             Generate report

@@ -13,7 +13,7 @@ function readNumber(value: string | undefined, fallback: number): number {
 }
 
 const rawSource = import.meta.env.VITE_DATA_SOURCE;
-const dataSource: DataSource = rawSource === 'api' ? 'api' : 'mock';
+const dataSource: DataSource = rawSource === 'mock' ? 'mock' : 'api';
 
 export const env = {
   apiBaseUrl: (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1').replace(/\/+$/, ''),

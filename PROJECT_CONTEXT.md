@@ -1,0 +1,135 @@
+# ARAN AI — Project Context
+
+## Phase 3 implementation
+
+Progress checklist:
+- [x] A: Cookie session ownership, origin checks, redaction and authorization tests.
+- [x] B: Persistent context, additive migration, restart restoration and corrections.
+- [x] C: Deterministic detection/extraction, category-specific questions and responses.
+- [x] D: PostgreSQL row locking, retry snapshots, rollback and concurrency tests.
+- [x] E: Live create/list/detail/message/progress/edit/delete endpoints.
+- [x] F: API-mode frontend, stable retry IDs, server state, nullable confidence.
+- [x] G: Automated scenarios and real browser verification.
+
+Latest results: **68 backend tests passed** with TEST_DATABASE_URL targeting
+the isolated PostgreSQL container (no skips); **22 frontend tests passed**;
+frontend TypeScript/build passed; Compose rebuilt successfully; runtime health
+reports database available. A dependency deprecation warning remains.
+
+```mermaid
+flowchart LR
+    React --> API
+    API --> Ownership[Cookie ownership and origin validation]
+    Ownership --> Privacy[Secret redaction]
+    Privacy --> Engine[Orchestrator]
+    Engine --> Detector[Replaceable rule detector]
+    Engine --> Extractor[Fact extraction]
+    Engine --> Questions[Missing fields and follow-up selection]
+    Engine --> State[Controlled transitions]
+    API --> DB[(PostgreSQL context and idempotent turns)]
+```
+
+Domain interfaces and the state machine are connected to the conversation routes,
+PostgreSQL context, and React frontend. API is the default data source; tests select
+mock mode explicitly. Existing environment consolidation changes were preserved.
+
+The domain represents explicit unknown and skipped answers separately from
+inferences. Category detection is a replaceable protocol with no numeric
+confidence requirement. Safety guidance is intended as an interrupt that does
+not discard the current workflow state; guidance composition is still pending.
+
+```mermaid
+stateDiagram-v2
+    [*] --> new_conversation
+    new_conversation --> incident_identification
+    new_conversation --> clarification_required
+    incident_identification --> clarification_required
+    incident_identification --> information_gathering
+    clarification_required --> incident_identification
+    clarification_required --> information_gathering
+    clarification_required --> report_ready
+    information_gathering --> clarification_required
+    information_gathering --> incident_identification
+    information_gathering --> report_ready
+    report_ready --> information_gathering
+    report_ready --> clarification_required
+    report_ready --> incident_identification
+    report_ready --> completed
+    completed --> information_gathering
+    completed --> incident_identification
+```
+
+Tests: baseline 28 backend tests passed / 4 PostgreSQL tests skipped; frontend
+baseline 22 tests passed. After adding domain tests, 35 backend tests passed /
+4 PostgreSQL tests skipped. Tests cover invalid transitions, category confirmation
+before review, correction transitions, and explicit unknown/skipped answers.
+
+Implemented: hashed opaque anonymous-session cookies (HttpOnly, SameSite Strict,
+Secure under HTTPS/production), seven-day expiry, ownership on every incident
+operation, origin checks, best-effort secret redaction, bounded messages, per-incident
+turn limits, PostgreSQL row locks, idempotent client message IDs, and stale-edit
+version checks. Production needs HTTPS and an upstream per-IP limit for session creation.
+
+Migration `20261207_0002` adds JSON conversation context to incidents and nullable
+turn-result snapshots to messages. No existing tables are dropped. Applied to
+the isolated PostgreSQL test database and the local Compose application database.
+
+Modules: `agent/detector.py` implements provisional rules behind CategoryDetector;
+`extraction.py` extracts conservative facts; `questions.py` selects missing fields;
+`engine.py` composes responses and transitions; `privacy.py` redacts secrets;
+`services/ownership.py` authorizes sessions; `services/conversations.py` maps
+domain context to the frontend; `api/v1/conversations.py` owns transactions.
+
+Routes: POST/GET /api/v1/incidents; GET/PATCH/DELETE /api/v1/incidents/{id};
+GET/POST/DELETE /api/v1/incidents/{id}/messages;
+POST /api/v1/incidents/{id}/classification/confirm; GET /api/v1/incidents/{id}/progress.
+DELETE messages retains incident facts; DELETE incident cascades private records.
+PATCH accepts expectedVersion; clients should send it to detect stale editing.
+No PDF or upload processing is implemented. UI controls for these are disabled
+where capability flags are available. No automatic submission occurs.
+
+Runtime browser verification: created a synthetic UPI incident through the real
+Compose frontend, confirmed category, corrected loss from 5000 to 4500, and
+reloaded the conversation. A synthetic example remains in that browser session.
+Isolated PostgreSQL tests verify retries, concurrent duplicate sends, restoration
+after application recreation, rollback and cascading deletion.
+
+Retention: expired cookies lose access immediately. `python -m app.services.retention`
+is an explicit maintenance command to remove expired sessions and associated data;
+it has NOT been run on the application database. Schedule only under the adopted
+retention policy. Local downloaded files are unaffected.
+
+Limitations: English rules cover common patterns, not general language reasoning.
+Regex filtering cannot detect all secrets. Unknown/skipped values remain null.
+Category ambiguity requests clarification. Classification confidence is null;
+Phase 4 can replace CategoryDetector without changing ownership or persistence.
+No trained ML, external LLM, RAG, PDF generation, or deployment is included.
+
+## Current implementation status
+
+The project contains a React 19 + Vite frontend, a FastAPI + SQLAlchemy backend, PostgreSQL support, Alembic migrations, and Docker Compose configuration. The frontend remains in mock mode by default because live incident/chat workflow routes are outside the implemented backend foundation.
+
+## Environment configuration
+
+As of 2026-12-06, configuration is centralized in the root `.env` file.
+
+- `.env.example` is the safe, trackable template.
+- `backend/app/core/config.py` resolves the root `.env` via an absolute path, independently of the process working directory.
+- `frontend/vite.config.ts` uses the repository root as Vite's `envDir`.
+- Docker Compose automatically reads the root `.env`.
+- Only `VITE_` variables are made available to the frontend build.
+- The old backend `.env` and folder-level `.env.example` templates were removed after migration.
+
+## Security notes
+
+- Root `.env` is ignored by Git.
+- Database and backend configuration must never use the `VITE_` prefix.
+- Docker Compose requires PostgreSQL credentials from root `.env`; it does not contain fallback passwords.
+
+## Verification
+
+- Backend root-environment load: passed.
+- Docker Compose configuration interpolation: passed.
+- Backend test suite: 28 passed, 4 live-PostgreSQL tests skipped because no `TEST_DATABASE_URL` was supplied.
+- Frontend build and tests: passed (22 tests).
+- Frontend build check found no database/credential/secret identifiers.

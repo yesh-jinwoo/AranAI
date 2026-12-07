@@ -47,6 +47,11 @@ export interface Completeness {
 }
 
 export interface Incident {
+  capabilities?: { pdf: boolean; uploads: boolean };
+  conversationState?: import('./chat').ConversationState;
+  nextField?: IncidentFieldKey | null;
+  progress?: import('./chat').ChatProgress;
+  classification?: import('./chat').ClassificationProposal | null;
   id: string;
   reference: string;
   status: IncidentStatus;

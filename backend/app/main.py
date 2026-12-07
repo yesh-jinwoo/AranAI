@@ -9,6 +9,7 @@ from app.core.config import Settings, get_settings
 from app.core.errors import error_response, http_exception_handler, unhandled_exception_handler, validation_exception_handler
 from app.db.session import configure_database
 from app.schemas.common import HealthResponse
+from sqlalchemy.exc import SQLAlchemyError
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings(); configure_database(settings.database_url)
@@ -19,7 +20,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def body_limit(request: Request, call_next: Callable[[Request], Awaitable[JSONResponse]]):
         length = request.headers.get("content-length")
         if length and length.isdigit() and int(length) > settings.max_request_bytes: return error_response(413, "payload_too_large", "The request body is too large.")
+        chunks = []
+        size = 0
+        async for chunk in request.stream():
+            size += len(chunk)
+            if size > settings.max_request_bytes:
+                return error_response(413, 'payload_too_large', 'The request body is too large.')
+            chunks.append(chunk)
+        request._body = b''.join(chunks)
         return await call_next(request)
+    async def database_error(request, exc):
+        return error_response(503, 'database_unavailable', 'The service database is currently unavailable.')
+    app.add_exception_handler(SQLAlchemyError, database_error)
     app.add_exception_handler(RequestValidationError, validation_exception_handler)
     app.add_exception_handler(StarletteHTTPException, http_exception_handler)
     app.add_exception_handler(Exception, unhandled_exception_handler)

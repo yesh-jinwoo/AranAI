@@ -3,6 +3,7 @@ import { chatService } from '@/services/chatService';
 import { incidentService } from '@/services/incidentService';
 import { isFieldFilled, mergeIncident, requiredFieldKeys } from '@/lib/incident';
 import { toUserMessage } from '@/lib/errors';
+import { env } from '@/lib/env';
 import type {
   ChatMessage,
   ChatProgress,
@@ -21,6 +22,7 @@ function newId(): string {
 }
 
 function proposalFor(incident: Incident): ClassificationProposal | null {
+  if (!env.isMock) return incident.classification ?? null;
   const value = incident.category.value;
   if (!value) return null;
   const confirmed = incident.category.provenance !== 'ai_suggested';
@@ -91,6 +93,7 @@ export function useChatSession(incidentId: string) {
   }, [load]);
 
   const pendingField = useMemo<IncidentFieldKey | null>(() => {
+    if (!env.isMock) return incident?.nextField ?? null;
     if (!incident) return null;
     if (incident.category.provenance === 'ai_suggested') return null;
     const required = requiredFieldKeys(incident.category.value?.code);
@@ -98,6 +101,7 @@ export function useChatSession(incidentId: string) {
   }, [incident]);
 
   const conversationState = useMemo<ConversationState>(() => {
+    if (!env.isMock) return incident?.conversationState ?? 'collecting';
     if (!incident?.category.value) return 'collecting';
     if (incident.category.provenance === 'ai_suggested') return 'awaiting_confirmation';
     if (incident.completeness.percent >= 100) return 'ready_for_review';
@@ -105,6 +109,7 @@ export function useChatSession(incidentId: string) {
   }, [incident]);
 
   const progress = useMemo<ChatProgress | null>(() => {
+    if (!env.isMock) return incident?.progress ?? null;
     if (!incident) return null;
     let stage: ChatProgress['stage'] = 'describe';
     if (incident.category.value) {
@@ -122,18 +127,18 @@ export function useChatSession(incidentId: string) {
   }, [incident]);
 
   const applyTurn = useCallback((turn: ChatTurnResult) => {
-    setMessages((previous) => [...previous, ...turn.messages]);
-    setIncident((previous) => (previous ? mergeIncident(previous, turn.incidentPatch) : previous));
+    setMessages((previous) => [...previous.map(m => m.id === turn.userMessage?.id ? { ...m, content: turn.userMessage.content } : m), ...turn.messages.filter(m => !previous.some(p => p.id === m.id))]);
+    setIncident((previous) => (previous ? env.isMock ? mergeIncident(previous, turn.incidentPatch) : { ...previous, ...turn.incidentPatch } : previous));
     setClassification(turn.classification);
     setSendError(null);
   }, []);
 
   const send = useCallback(
-    async (content: string) => {
+    async (content: string, retryId?: string) => {
       const text = content.trim();
       if (!text || sendingRef.current) return;
 
-      const clientMessageId = newId();
+      const clientMessageId = retryId ?? newId();
       const optimistic: ChatMessage = {
         id: clientMessageId,
         role: 'user',
@@ -170,7 +175,7 @@ export function useChatSession(incidentId: string) {
   const retry = useCallback(
     async (messageId: string, content: string) => {
       setMessages((previous) => previous.filter((message) => message.id !== messageId));
-      await send(content);
+      await send(content, messageId);
     },
     [send],
   );

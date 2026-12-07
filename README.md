@@ -1,5 +1,17 @@
 # ARAN AI — Cyber Crime Reporting Assistant
 
+Phase 3 update: real conversations now run in API mode and persist in PostgreSQL.
+Anonymous session cookies control access. The deterministic engine supports category
+confirmation, follow-up questions, corrections, unknown/skipped answers, and deletion.
+See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the implemented architecture,
+test results and limitations. Earlier demo/PDF descriptions below describe mock mode;
+API-mode PDF generation and evidence processing are deferred.
+
+Run the current stack with `docker compose up --build -d`, then open
+http://localhost:5173. To run tests, use `cd backend && .venv/bin/python -m pytest`
+and `cd frontend && npm test -- --run`. Supply an isolated TEST_DATABASE_URL to run
+PostgreSQL tests, as documented in backend/README.md.
+
 **ARAN AI** is an AI-assisted cybercrime reporting workspace designed to help victims document online incidents clearly, receive immediate safety guidance, avoid sharing sensitive credentials, and prepare structured incident reports for official reporting channels (such as [cybercrime.gov.in](https://cybercrime.gov.in/) and India's `1930` financial fraud helpline).
 
 ---
@@ -144,10 +156,9 @@ cyber_ai_project/
 
 2. **Configure environment variables:**
    ```bash
-   cp backend/.env.example backend/.env
-   cp frontend/.env.example frontend/.env
+   cp .env.example .env
    ```
-   Edit `backend/.env` and replace `change-me` in `DATABASE_URL` with your local PostgreSQL password.
+   Edit the root `.env` and set your local PostgreSQL credentials. The frontend, backend, and Docker Compose load this centralized file.
 
 3. **Install frontend dependencies:**
    ```bash
@@ -171,13 +182,9 @@ cyber_ai_project/
 
 6. **Start PostgreSQL (via Docker):**
    ```bash
-   docker run -d --name aran-postgres -p 5432:5432 \
-     -e POSTGRES_DB=aran_ai \
-     -e POSTGRES_USER=aran_app \
-     -e POSTGRES_PASSWORD=your-local-password \
-     postgres:16
+   docker compose up -d postgres
    ```
-   *(Ensure `your-local-password` matches `backend/.env`.)*
+   *(Credentials are read from the root `.env`.)*
 
 7. **Run database migrations:**
    ```bash
@@ -211,7 +218,7 @@ To run PostgreSQL, the FastAPI backend (with automatic Alembic migrations), and 
    ```bash
    cp .env.example .env
    ```
-   Update `POSTGRES_PASSWORD` in `.env` before starting.
+   Update `POSTGRES_PASSWORD` in the root `.env` before starting.
 
 2. **Start all services:**
    ```bash
@@ -263,7 +270,7 @@ Currently implemented Phase 2 endpoints:
 
 **Interactive Swagger UI:**
 - Disabled by default (`ARAN_DEBUG=false`).
-- To enable Swagger UI locally, set `ARAN_DEBUG=true` in `backend/.env`, restart Uvicorn, and open `http://localhost:8000/docs`.
+   - To enable Swagger UI locally, set `ARAN_DEBUG=true` in the root `.env`, restart Uvicorn, and open `http://localhost:8000/docs`.
 
 ---
 

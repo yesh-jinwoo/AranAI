@@ -15,7 +15,7 @@ def error_response(status_code: int, code: str, message: str, details: Sequence[
 
 
 def _details(errors: Sequence[dict[str, Any]]) -> list[dict[str, str]]:
-    return [{"field": ".".join(map(str, item.get("loc", ()))) or "request", "message": item.get("msg", "Invalid value.")} for item in errors[:20]]
+    return [{"field": "request", "message": "Invalid or missing value."} for item in errors[:20]]
 
 
 async def validation_exception_handler(_: Request, exc: RequestValidationError) -> JSONResponse:

@@ -228,7 +228,7 @@ export function ChatConversationPage() {
     }
   }
 
-  const canReport = Boolean(progress && progress.percent >= 100);
+  const canReport = Boolean(progress && progress.percent >= 100 && incident?.capabilities?.pdf !== false);
   const showSummary =
     Boolean(incident) &&
     (conversationState === 'ready_for_review' || incident?.status === 'report_generated');
@@ -353,7 +353,7 @@ export function ChatConversationPage() {
                 ? 'Add a detail, or ask what to do next…'
                 : 'Describe what happened, or answer the question above…'
             }
-            onAttach={incident ? () => evidenceInputRef.current?.click() : undefined}
+            onAttach={incident && incident.capabilities?.uploads !== false ? () => evidenceInputRef.current?.click() : undefined}
             attaching={attaching}
             attachedCount={incident?.evidence.length}
           />
@@ -467,7 +467,7 @@ export function ChatConversationPage() {
           <ConfirmDialog
             open={clearChatOpen}
             title="Clear this conversation?"
-            description="The messages in this conversation will be removed from this browser. The incident details and any report already downloaded to your device are kept."
+            description="The messages in this conversation will be deleted. The incident details and any report already downloaded to your device are kept."
             confirmLabel="Clear conversation"
             tone="danger"
             loading={clearing}

@@ -75,7 +75,7 @@ export function IncidentSummaryCard({
           <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-ink-3">
             {generated
               ? 'Check the facts once more, then download the PDF. Nothing has been sent to any authority.'
-              : 'Check every fact below and correct anything the assistant recorded incorrectly. The report is generated locally.'}
+              : 'Check every fact below and correct anything the assistant recorded incorrectly. PDF export is not yet available in API mode.'}
           </p>
         </div>
         <span className="font-mono text-[10.5px] text-ink-3">{incident.reference}</span>
@@ -145,6 +145,7 @@ export function IncidentSummaryCard({
           variant="secondary"
           size="sm"
           onClick={onAttach}
+          disabled={!incident.capabilities?.uploads && incident.capabilities !== undefined}
           icon={<Paperclip className="size-3.5" />}
         >
           Attach evidence
@@ -175,6 +176,7 @@ export function IncidentSummaryCard({
             <Button
               size="sm"
               onClick={onGenerate}
+              disabled={incident.capabilities?.pdf === false}
               loading={generating}
               icon={<FileCheck2 className="size-3.5" />}
             >

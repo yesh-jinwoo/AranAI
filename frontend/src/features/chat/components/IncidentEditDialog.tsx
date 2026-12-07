@@ -161,7 +161,7 @@ export function IncidentEditDialog({
 
     setSaving(true);
     try {
-      const updated = await incidentService.update(incident.id, buildEdit());
+      const updated = await incidentService.update(incident.id, buildEdit(), incident.version);
       onSaved(updated);
       toast({
         tone: 'success',

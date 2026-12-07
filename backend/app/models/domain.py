@@ -32,6 +32,7 @@ class Incident(Base):
     reference: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
     status: Mapped[IncidentStatus] = mapped_column(Enum(IncidentStatus, native_enum=False), default=IncidentStatus.draft, nullable=False)
     version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    conversation_context: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
     owner_session: Mapped[AnonymousSession] = relationship(back_populates="incidents")
@@ -62,6 +63,7 @@ class Message(Base):
     role: Mapped[MessageRole] = mapped_column(Enum(MessageRole, native_enum=False), nullable=False)
     kind: Mapped[MessageKind] = mapped_column(Enum(MessageKind, native_enum=False), default=MessageKind.text, nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
+    turn_result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     incident: Mapped[Incident] = relationship(back_populates="messages")
 
