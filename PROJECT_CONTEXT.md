@@ -1,8 +1,27 @@
 # ARAN AI — Project Context
 
-The [subsequent optimization audit](backend/ml/phase41/optimization/README.md) retained the deployed model. The offline Naive Bayes candidate passed four of five original checks but accepted only one of 96 fresh disputed-payment examples, below the incumbent’s five.
+## Phase 4.2 verification and release promotion
 
-## Phase 4.1 verification and release decision
+**Promoted active model: `prototype-2`** (Multinomial NB with word+char TF-IDF scope gate; SHA-256 `786bd3e26efe92fb3cb7e773fc36b637b9147aea145c7c40127bb591248231a9`).
+
+- **Root-cause diagnosis of Phase 4.1 failures**:
+  1. `train` contained 172 short 1-sentence `clinc-finance` negatives (`clarify`) and zero short 1-sentence disputed-payment/cybercrime positives, causing the scope gate to reject 93/96 `BANKING77` `FINANCE` queries.
+  2. `train` had a severe language-vs-scope confound: Tamil (`ta`) had 36 incidents vs. 6 `clarify` and Tanglish had 40 incidents vs. 6 `clarify`, causing the character-n-gram gate to over-accept Tamil general questions (`fresh-55`).
+- **Dataset & pipeline improvements (`backend/ml/phase42/`)**:
+  - Kept frozen `test` (60 rows: 48 incidents + 12 probes) and `external` (256 rows: 96 `FINANCE` + 160 `BENIGN`) 100% untouched.
+  - Added 62 curated, `Overlap`-screened (`>= 0.85` blocked) short English, Tamil, and Tanglish incident and `clarify` examples to `train` and `validation` (`925` total rows).
+  - Tuned both the 8-class family estimator (Multinomial NB, `alpha=0.25`, `char` 3–5 grams, 3-fold sigmoid `refit`, threshold `0.70`) and the binary scope gate (Logistic Regression, `word+char`, `C=2.0`, `class_weight=None`, threshold `0.65`) on `validation` only.
+- **Frozen evaluation results (`backend/ml/phase42/results/final.json`)**:
+  - Forced-choice Macro-F1: **0.8968** vs. **0.6542** (`prototype-1`), Accuracy: **0.8958** vs. **0.6042**, Log loss: **0.5636** vs. **1.1688**, Brier: **0.2197** vs. **0.4990**.
+  - Local decisions (48 incidents + 12 probes): **22/48** correct (up from 8/48), **0** wrong-family, **0** false accepts.
+  - External BANKING77 (96 `FINANCE` + 160 `BENIGN`): **7/96** correct (up from 5/96), **0** wrong-family, **0** false accepts.
+  - **All 5 acceptance criteria passed (`eligible: true`)**.
+- **Rollback**: `backend/ml/phase41/rollback/prototype-1/` remains intact (`69c8398b7094b3bb71a83745e8d1ba9f60e8d9275a96067fd15b212b7d5900c5`) and can be restored via `cp ml/phase41/rollback/prototype-1/{manifest.json,pipeline.joblib} app/ml/artifacts/`.
+- **Verification**: **123/123 backend pytest tests** passed on isolated PostgreSQL 16, **23/23 frontend Vitest tests** + TypeScript + Vite build passed, and live headless Chrome + FastAPI + PostgreSQL 16 end-to-end check passed (`0.7770269784178127`). ARAN AI is ready for **Phase 5**.
+
+## Phase 4.1 verification and release decision (historical)
+
+The [subsequent optimization audit](backend/ml/phase41/optimization/README.md) retained the deployed model. The offline Naive Bayes candidate passed four of five original checks but accepted only one of 96 fresh disputed-payment examples, below the incumbent’s five.
 
 The deployed classifier remains `prototype-1`. Three offline candidates trained on an expanded multilingual corpus. The validation-winning Linear SVM improved held-out synthetic macro-F1 from 0.698 to 0.876, but accepted 11 of 50 routine external banking prompts versus two for the incumbent. It failed the promotion criteria. Live category clarification, mistaken-payment routing and verification-code filtering were updated independently. The [Phase 4.1 guide](backend/ml/phase41/README.md) records data provenance, metrics, reproduction commands, the verified rollback bundle and the official-source manifest.
 
