@@ -36,7 +36,8 @@ def test_manifest_source_boundaries_and_release():
     assert set(data[data.source == "clinc"].split) == {"train"}
     assert set(data[data.source == "banking77"].split) == {"external"}
     assert len(data[data.split == "test"].query("label != 'clarify'")) == 48
-    assert sha256((RELEASE / "pipeline.joblib").read_bytes()).hexdigest() == "69c8398b7094b3bb71a83745e8d1ba9f60e8d9275a96067fd15b212b7d5900c5"
+    rollback = ROOT / "rollback" / "prototype-1" / "pipeline.joblib"
+    assert sha256(rollback.read_bytes()).hexdigest() == "69c8398b7094b3bb71a83745e8d1ba9f60e8d9275a96067fd15b212b7d5900c5"
 
 
 def test_duplicate_conflict_missing_and_redaction():

@@ -5,6 +5,7 @@ import numpy as np
 
 from app.ml.classifier import RELEASE
 from ml.phase41.experiment import promotion
+from ml.phase41.prepare import ROOT as P41_ROOT
 from ml.phase41.optimization.data import Overlap
 from ml.phase41.optimization.run import OUT, apply, corpus
 
@@ -35,7 +36,8 @@ def test_release_selection_and_original_acceptance_contract():
     freeze = json.loads((OUT / "selection.json").read_text())
     assert sha256((OUT / "candidate.joblib").read_bytes()).hexdigest() == freeze["sha256"]
     assert sha256((OUT / "selection.json").read_bytes()).hexdigest() == result["selection_sha256"]
-    assert sha256((RELEASE / "pipeline.joblib").read_bytes()).hexdigest() == "69c8398b7094b3bb71a83745e8d1ba9f60e8d9275a96067fd15b212b7d5900c5"
+    rollback = P41_ROOT / "rollback" / "prototype-1" / "pipeline.joblib"
+    assert sha256(rollback.read_bytes()).hexdigest() == "69c8398b7094b3bb71a83745e8d1ba9f60e8d9275a96067fd15b212b7d5900c5"
     base, new = result["metrics"]["prototype-1"], result["metrics"]["optimized"]
     assert result["checks"] == promotion(base, new, base["external"], new["external"])
     assert result["eligible"] == all(result["checks"].values())
