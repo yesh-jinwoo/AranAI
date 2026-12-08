@@ -1,0 +1,139 @@
+{
+  "dataset_version": "experiment-4.1",
+  "files": {
+    "clinc": {
+      "url": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json",
+      "revision": "828f8093932c8fe6ca7936c3d2e52903b1c523de",
+      "licence": "CC-BY-3.0",
+      "original": 23700,
+      "download_date": "2026-12-08",
+      "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+      "origin": "public annotated benchmark; individual examples are not verified victim reports",
+      "accepted": 109,
+      "rejected": 23591,
+      "languages": {
+        "en": 109
+      },
+      "labels": {
+        "clarify": 109
+      }
+    },
+    "banking77": {
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv",
+      "revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+      "licence": "CC-BY-4.0",
+      "original": 3080,
+      "download_date": "2026-12-08",
+      "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+      "origin": "public annotated benchmark; individual examples are not verified victim reports",
+      "accepted": 80,
+      "rejected": 3000,
+      "languages": {
+        "en": 80
+      },
+      "labels": {
+        "clarify": 50,
+        "financial_fraud": 30
+      }
+    },
+    "incidents": {
+      "url": "data/incidents.tsv",
+      "licence": "Project-authored; no separate redistribution licence",
+      "origin": "AI-authored synthetic",
+      "revision": "prototype-1",
+      "download_date": null,
+      "original": 200,
+      "sha256": "ba675e318ba140807b8e1171cd9be896f4087aa09b68d36ea886b6aeadff1e5b",
+      "accepted": 200,
+      "rejected": 0,
+      "languages": {
+        "en": 160,
+        "tanglish": 40
+      },
+      "labels": {
+        "financial_fraud": 25,
+        "phishing": 25,
+        "social_media_hacking": 25,
+        "email_hacking": 25,
+        "identity_theft": 25,
+        "online_harassment": 25,
+        "fake_website": 25,
+        "other": 25
+      }
+    },
+    "clarify": {
+      "url": "data/clarify.tsv",
+      "licence": "Project-authored; no separate redistribution licence",
+      "origin": "AI-authored synthetic",
+      "revision": "prototype-1",
+      "download_date": null,
+      "original": 28,
+      "sha256": "9cf02b07a79918b5322356dffbc620f83c53ab43c4f97ba9b82a7d3db1eb29cc",
+      "accepted": 28,
+      "rejected": 0,
+      "languages": {
+        "en": 26,
+        "tanglish": 2
+      },
+      "labels": {
+        "clarify": 28
+      }
+    },
+    "cases": {
+      "url": "phase41/cases.tsv",
+      "licence": "Project-authored; no separate redistribution licence",
+      "origin": "AI-authored synthetic",
+      "revision": "experiment-4.1",
+      "download_date": null,
+      "original": 136,
+      "sha256": "f56496070a491fdd9ccf1cc5a09b52bd1ad87e3191e3e8488b34c37cf146283c",
+      "accepted": 136,
+      "rejected": 0,
+      "languages": {
+        "ta": 56,
+        "tanglish": 40,
+        "en": 40
+      },
+      "labels": {
+        "financial_fraud": 17,
+        "phishing": 17,
+        "social_media_hacking": 17,
+        "email_hacking": 17,
+        "identity_theft": 17,
+        "online_harassment": 17,
+        "fake_website": 17,
+        "other": 17
+      }
+    },
+    "probes": {
+      "url": "phase41/probes.tsv",
+      "licence": "Project-authored; no separate redistribution licence",
+      "origin": "AI-authored synthetic",
+      "revision": "experiment-4.1",
+      "download_date": null,
+      "original": 25,
+      "sha256": "766b894f08bcb47a3f53cc8129335368f9d5eef8c73efd4c53319085cddebc87",
+      "accepted": 25,
+      "rejected": 0,
+      "languages": {
+        "en": 13,
+        "ta": 7,
+        "tanglish": 5
+      },
+      "labels": {
+        "clarify": 25
+      }
+    }
+  },
+  "cleaning_exclusions": {
+    "duplicate": 11
+  },
+  "sha256": "c9a21d7b6d1ca27496cf924a5b32ed411f9aa15c850a4a44053eedc9306b3c99",
+  "splits": {
+    "train": 279,
+    "historical": 92,
+    "external": 80,
+    "validation": 71,
+    "test": 56
+  }
+}

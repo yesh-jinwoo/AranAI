@@ -1,0 +1,137 @@
+case_id	split	language	label	text
+financial_fraud-v2-0	train	ta	financial_fraud	எனக்குத் தெரியாமல் என் அட்டையில் பணம் எடுத்திருக்கிறார்கள்
+financial_fraud-v2-1	train	ta	financial_fraud	லாபம் தருவதாகச் சொல்லி முதலீட்டுப் பணத்தை எடுத்துக்கொண்டு போய்விட்டார்கள்
+financial_fraud-v2-2	train	ta	financial_fraud	பணம் பெறுவேன் என்று நினைத்து ஒப்புதல் கொடுத்தேன் ஆனால் என் கணக்கில் பணம் குறைந்தது
+financial_fraud-v2-3	train	ta	financial_fraud	நான் வீட்டில் இருந்தபோது வேறு ஊர் ஏடிஎம்மில் பணம் எடுக்கப்பட்டதாக செய்தி வந்தது
+financial_fraud-v2-4	train	tanglish	financial_fraud	En card veetla irukku aana kadaiyila swipe aagirukku
+financial_fraud-v2-5	train	tanglish	financial_fraud	Trading group la profit kaatti deposit eduthuttu ellarum kaanom
+financial_fraud-v2-6	train	en	financial_fraud	A loan app insisted on an insurance fee and disappeared with it
+financial_fraud-v2-7	train	en	financial_fraud	I found three petrol purchases on the card I never took out of my drawer
+financial_fraud-v2-8	validation	ta	financial_fraud	பரிசு தருவதாக ஏமாற்றி என்னிடம் கட்டணம் வாங்கினார்கள்
+financial_fraud-v2-9	validation	tanglish	financial_fraud	Bank statement la theriyadha beneficiary ku kaasu poirukku
+financial_fraud-v2-10	validation	en	financial_fraud	The supposed adviser withdrew the fund instead of investing it
+financial_fraud-v2-11	test	ta	financial_fraud	என் சம்மதம் இல்லாமல் கணக்கிலிருந்து வேறு ஒருவருக்கு பணம் சென்றுள்ளது
+financial_fraud-v2-12	test	ta	financial_fraud	வேலை தருவதற்கு முன்பணம் கேட்டவர் பணம் பெற்றதும் தொடர்பைத் துண்டித்தார்
+financial_fraud-v2-13	test	tanglish	financial_fraud	ATM card enkitta thaan irukku withdrawal alert vandhirukku
+financial_fraud-v2-14	test	tanglish	financial_fraud	Refund varum nu nambi scan pannen balance koranjuthu
+financial_fraud-v2-15	test	en	financial_fraud	Someone billed my saved card for rides in another city overnight
+financial_fraud-v2-16	test	en	financial_fraud	I paid a refundable fee to release a loan and the agent vanished
+phishing-v2-0	train	ta	phishing	வங்கியின் பெயரில் வந்த செய்தி ஒரு இணைப்பில் கடவுச்சொல்லை உள்ளிடச் சொல்கிறது
+phishing-v2-1	train	ta	phishing	பரிசு பெற ரகசிய எண்ணைச் சொல்லுங்கள் என்று அழைத்தார்கள்
+phishing-v2-2	train	ta	phishing	வரி திருப்பித் தருவதாக வந்த மின்னஞ்சல் போலியான உள்நுழைவு பக்கத்தை திறக்கிறது
+phishing-v2-3	train	ta	phishing	என் கணக்கு முடக்கப்படும் என்று பயமுறுத்தி ஒரு படிவத்தை நிரப்பச் சொல்கிறார்கள்
+phishing-v2-4	train	tanglish	phishing	Courier nu solli link la card details type panna sonnaanga
+phishing-v2-5	train	tanglish	phishing	Office IT maari mail vandhu signin kekkudhu
+phishing-v2-6	train	en	phishing	A caller pretending to be my card issuer asked me to read back a code
+phishing-v2-7	train	en	phishing	This scholarship form links to a lookalike campus login
+phishing-v2-8	validation	ta	phishing	கூரியர் கட்டணம் என்று குறுஞ்செய்தி அனுப்பி வங்கி விவரம் கேட்கிறார்கள்
+phishing-v2-9	validation	tanglish	phishing	Mail password expire aagumam indha link use pannungannu solludhu
+phishing-v2-10	validation	en	phishing	Someone posing as a colleague sent a fake sign-in invitation
+phishing-v2-11	test	ta	phishing	ஓய்வூதியத்தைப் புதுப்பிக்க வேண்டும் என்று வந்த இணைப்பு என் ரகசிய எண்ணைக் கேட்கிறது
+phishing-v2-12	test	ta	phishing	பள்ளியின் பெயரைப் போலவே உள்ள தளத்தில் உள்நுழையும்படி செய்தி வந்தது
+phishing-v2-13	test	tanglish	phishing	KYC mudiyudhu nu solli password ketkara SMS vandhuchu
+phishing-v2-14	test	tanglish	phishing	Survey reward ku card number fill panna solraanga but click pannala
+phishing-v2-15	test	en	phishing	A text claiming my train refund expires today wants my banking login
+phishing-v2-16	test	en	phishing	A caller posing as the helpline asked for the code from my authenticator
+social_media_hacking-v2-0	train	ta	social_media_hacking	என் இன்ஸ்டாகிராம் கணக்கில் வேறு யாரோ படங்கள் போடுகிறார்கள்
+social_media_hacking-v2-1	train	ta	social_media_hacking	முகநூலில் என் பக்கத்தின் நிர்வாக உரிமையை மற்றவர் எடுத்துவிட்டார்
+social_media_hacking-v2-2	train	ta	social_media_hacking	என் வாட்ஸ்ஆப்பிலிருந்து நண்பர்களுக்கு நான் அனுப்பாத செய்திகள் செல்கின்றன
+social_media_hacking-v2-3	train	ta	social_media_hacking	சமூக வலைத்தள கணக்கின் கடவுச்சொல்லை மாற்றி என்னை வெளியேற்றிவிட்டார்கள்
+social_media_hacking-v2-4	train	tanglish	social_media_hacking	Insta bio change aayiduchu yaaro en followers ku msg panraanga
+social_media_hacking-v2-5	train	tanglish	social_media_hacking	Facebook page admin list la en peyar thookitaanga
+social_media_hacking-v2-6	train	en	social_media_hacking	Someone else is running ads from the page I used to manage
+social_media_hacking-v2-7	train	en	social_media_hacking	My gaming friends saw my Discord account promoting a sale while I was offline
+social_media_hacking-v2-8	validation	ta	social_media_hacking	என் முகநூல் கணக்கில் நான் எழுதாத பதிவுகள் வந்துள்ளன
+social_media_hacking-v2-9	validation	tanglish	social_media_hacking	Yaaro en TikTok channel la live poraanga login mudiyala
+social_media_hacking-v2-10	validation	en	social_media_hacking	My followers are seeing a livestream from my profile that I never started
+social_media_hacking-v2-11	test	ta	social_media_hacking	என் சமூக ஊடகப் பக்கத்தில் வேறு ஒருவர் விளம்பரம் வெளியிட்டு என்னைத் தடுத்துவிட்டார்
+social_media_hacking-v2-12	test	ta	social_media_hacking	என் இன்ஸ்டாகிராம் கணக்கின் மீட்பு எண்ணை அனுமதியின்றி மாற்றிவிட்டார்கள்
+social_media_hacking-v2-13	test	tanglish	social_media_hacking	WhatsApp la en status mathi potanga naa phone open pannave illa
+social_media_hacking-v2-14	test	tanglish	social_media_hacking	En snap profile yaaro control la irukku old chats ku reply panraanga
+social_media_hacking-v2-15	test	en	social_media_hacking	An unfamiliar administrator removed me from my own Facebook group page
+social_media_hacking-v2-16	test	en	social_media_hacking	My photo sharing handle was renamed and the new owner is contacting my followers
+email_hacking-v2-0	train	ta	email_hacking	என் மின்னஞ்சல் பெட்டியில் இருந்த கடிதங்களை யாரோ அழித்துவிட்டார்கள்
+email_hacking-v2-1	train	ta	email_hacking	நான் அனுப்பாத மின்னஞ்சல்கள் அனுப்பியவை பட்டியலில் உள்ளன
+email_hacking-v2-2	train	ta	email_hacking	என் ஜிமெயில் கணக்கில் தெரியாத கருவி உள்நுழைந்துள்ளது
+email_hacking-v2-3	train	ta	email_hacking	அலுவலக மின்னஞ்சலை இன்னொரு முகவரிக்கு தானாக அனுப்புமாறு யாரோ மாற்றியுள்ளனர்
+email_hacking-v2-4	train	tanglish	email_hacking	Mail settings la backup address change aayiduchu ennaala login mudiyala
+email_hacking-v2-5	train	tanglish	email_hacking	En inbox la letters padichadha kaatudhu naa open pannala
+email_hacking-v2-6	train	en	email_hacking	A stranger has been reading and archiving the messages in my mailbox
+email_hacking-v2-7	train	en	email_hacking	My email auto-reply advertises a business I've never heard of
+email_hacking-v2-8	validation	ta	email_hacking	எனது மின்னஞ்சல் முகவரியின் மீட்பு விவரங்கள் எனக்குத் தெரியாமல் மாறியுள்ளன
+email_hacking-v2-9	validation	tanglish	email_hacking	Gmail la yaaro en reply chain la invoice anupirukkaanga
+email_hacking-v2-10	validation	en	email_hacking	Someone signed into my webmail and created an inbox rule
+email_hacking-v2-11	test	ta	email_hacking	என் மின்னஞ்சலிலிருந்து வாடிக்கையாளர்களுக்குப் போலியான ரசீதுகள் சென்றிருக்கின்றன
+email_hacking-v2-12	test	ta	email_hacking	நான் தூங்கும்போது எனது அஞ்சல் பெட்டியில் புதிய உள்நுழைவும் அழிக்கப்பட்ட கடிதங்களும் உள்ளன
+email_hacking-v2-13	test	tanglish	email_hacking	Outlook mailbox la enakku theriyama mail forward aaguthu
+email_hacking-v2-14	test	tanglish	email_hacking	Yahoo mail en control la illa recovery phone unknown
+email_hacking-v2-15	test	en	email_hacking	My personal inbox is suddenly shared with an address I didn't invite
+email_hacking-v2-16	test	en	email_hacking	Replies are going out from my email even after I close the mail app
+identity_theft-v2-0	train	ta	identity_theft	என் அடையாள ஆவணத்தை வைத்து யாரோ கடன் வாங்கியுள்ளனர்
+identity_theft-v2-1	train	ta	identity_theft	என் புகைப்படத்தைப் பயன்படுத்தி வேறு கணக்கு தொடங்கி என்னைப் போல் பேசுகிறார்கள்
+identity_theft-v2-2	train	ta	identity_theft	என் பெயரில் எனக்குத் தெரியாத சிம் பதிவு செய்யப்பட்டுள்ளது
+identity_theft-v2-3	train	ta	identity_theft	ஒருவர் என் விவரங்களை வைத்து ஒரு நிறுவனத்தைப் பதிவு செய்துள்ளார்
+identity_theft-v2-4	train	tanglish	identity_theft	En ID copy vachu vera oorla loan eduthutaanga
+identity_theft-v2-5	train	tanglish	identity_theft	Duplicate profile en photo use panni relatives kitta donation kekkudhu
+identity_theft-v2-6	train	en	identity_theft	Someone signed a rental agreement using a scan of my identity papers
+identity_theft-v2-7	train	en	identity_theft	A stranger is using my name and qualifications to apply for jobs
+identity_theft-v2-8	validation	ta	identity_theft	என் படத்தை வைத்து உருவாக்கப்பட்ட போலி சுயவிவரம் நண்பர்களை அணுகுகிறது
+identity_theft-v2-9	validation	tanglish	identity_theft	En peyar la postpaid connection irukku naa vaangala
+identity_theft-v2-10	validation	en	identity_theft	I received arrears for a credit line opened under my identity
+identity_theft-v2-11	test	ta	identity_theft	என் பெயரில் மருத்துவக் காப்பீட்டுக்கு வேறு ஒருவர் விண்ணப்பித்திருக்கிறார்
+identity_theft-v2-12	test	ta	identity_theft	என்னைப் போல நடித்து என் புகைப்படத்துடன் நன்கொடை கேட்கிறார்கள்
+identity_theft-v2-13	test	tanglish	identity_theft	Aadhaar copy misuse panni SIM activate pannitaanga
+identity_theft-v2-14	test	tanglish	identity_theft	Naa sign pannadha agreement en ID la irukku
+identity_theft-v2-15	test	en	identity_theft	My passport copy was used to enrol a stranger in a service
+identity_theft-v2-16	test	en	identity_theft	A second profile with my face is convincing my colleagues that it belongs to me
+online_harassment-v2-0	train	ta	online_harassment	என்னைப் பற்றித் தினமும் இழிவான செய்திகளை அனுப்புகிறார்கள்
+online_harassment-v2-1	train	ta	online_harassment	என் தனிப்பட்ட படங்களை வெளியிடுவதாக மிரட்டுகிறார்கள்
+online_harassment-v2-2	train	ta	online_harassment	தடுத்த பின்னரும் புதிய கணக்குகளில் இருந்து தொடர்ந்து தொந்தரவு செய்கிறார்
+online_harassment-v2-3	train	ta	online_harassment	இணையத்தில் என் இருப்பிடத்தை வெளியிட்டு என்னைப் பின்தொடர்கிறார்கள்
+online_harassment-v2-4	train	tanglish	online_harassment	Class group la daily enna asingama pesi miratturaanga
+online_harassment-v2-5	train	tanglish	online_harassment	Block panna pudhu id la vandhu torture panraanga
+online_harassment-v2-6	train	en	online_harassment	A stranger sends targeted abuse every time I join the school chat
+online_harassment-v2-7	train	en	online_harassment	Someone keeps threatening to send intimate pictures to my colleagues
+online_harassment-v2-8	validation	ta	online_harassment	விளையாட்டு அரட்டையில் என் குடும்பத்தைத் தொடர்ந்து மிரட்டுகிறார்கள்
+online_harassment-v2-9	validation	tanglish	online_harassment	Yaaro daily en location post panni bayamurutharaanga
+online_harassment-v2-10	validation	en	online_harassment	I asked them to stop but the unwanted messages now come from another handle
+online_harassment-v2-11	test	ta	online_harassment	என் நண்பர்களுக்கு என் தனிப்பட்ட படங்களை அனுப்புவதாகப் பணம் கேட்டு மிரட்டுகிறார்
+online_harassment-v2-12	test	ta	online_harassment	குழுவிலிருந்து வெளியேறிய பிறகும் என்னைக் குறிவைத்து அவதூறு பதிவுகள் வருகின்றன
+online_harassment-v2-13	test	tanglish	online_harassment	Night full ah voice notes la threat panraanga
+online_harassment-v2-14	test	tanglish	online_harassment	En photo edit panni daily group la insult panraanga
+online_harassment-v2-15	test	en	online_harassment	An ex keeps tagging my workplace in posts threatening to hurt me
+online_harassment-v2-16	test	en	online_harassment	I receive targeted slurs on every stream despite blocking the sender
+fake_website-v2-0	train	ta	fake_website	இணையக் கடையில் பணம் செலுத்தினேன் பொருள் வரவில்லை கடையும் மறைந்துவிட்டது
+fake_website-v2-1	train	ta	fake_website	கைபேசிக்கு பதிலாக வெற்றுப் பெட்டியை அனுப்பி விற்பனையாளர் என்னைத் தடுத்தார்
+fake_website-v2-2	train	ta	fake_website	நிகழ்ச்சிக்காக வாங்கிய இணைய நுழைவுச்சீட்டு போலியானது என்று சொல்கிறார்கள்
+fake_website-v2-3	train	ta	fake_website	மலிவு விலையில் மடிக்கணினி தருவதாகப் பணம் வாங்கிய கடையை இப்போது காணவில்லை
+fake_website-v2-4	train	tanglish	fake_website	Online boutique advance vaangitu en order ku tracking tharala page delete
+fake_website-v2-5	train	tanglish	fake_website	Concert ticket book pannen gate la duplicate nu solraanga
+fake_website-v2-6	train	en	fake_website	Ordered a washing machine from a cloned outlet and the seller disappeared
+fake_website-v2-7	train	en	fake_website	The parcel from an online reseller contained pebbles instead of the camera
+fake_website-v2-8	validation	ta	fake_website	பணம் பெற்ற பிறகு விற்பனையாளர் தளத்தையும் தொடர்பு எண்ணையும் நீக்கிவிட்டார்
+fake_website-v2-9	validation	tanglish	fake_website	Shoes vaanguna website fake nu therinjuthu parcel innum varala
+fake_website-v2-10	validation	en	fake_website	My online furniture seller left a fake tracking receipt and blocked my number
+fake_website-v2-11	test	ta	fake_website	விளம்பரத்தைக் கண்டு புத்தகம் வாங்கினேன் பணம் சென்றதும் அந்தக் கடையின் பக்கம் மறைந்தது
+fake_website-v2-12	test	ta	fake_website	இணையத்தில் வாங்கிய பயணச் சீட்டின் பதிவு எண்ணே போலியானது
+fake_website-v2-13	test	tanglish	fake_website	Bike spare order ku seller waste paper anuppi block pannitaru
+fake_website-v2-14	test	tanglish	fake_website	Dress order pannina page address um tracking um fake
+fake_website-v2-15	test	en	fake_website	My marketplace order was marked shipped with a tracking code belonging to another buyer and the vendor vanished
+fake_website-v2-16	test	en	fake_website	The discount appliance store took my payment then erased its catalogue and contact page
+other-v2-0	train	ta	other	என் கணினியில் எல்லாக் கோப்புகளும் பூட்டப்பட்டு மீட்க பணம் கேட்கிறது
+other-v2-1	train	ta	other	எங்கள் பள்ளி இணையதளத்தின் முகப்பை யாரோ மாற்றிவிட்டார்கள்
+other-v2-2	train	ta	other	கணினியில் தீங்குநிரல் பரவி ஆவணங்கள் சேதமடைந்தன
+other-v2-3	train	ta	other	எங்கள் தரவுத்தளத்திலிருந்து அனுமதியின்றித் தகவல்கள் நகலெடுக்கப்பட்டுள்ளன
+other-v2-4	train	tanglish	other	Office PC la ransom note varudhu files open aagala
+other-v2-5	train	tanglish	other	Website front page yaaro maathi vera message potutaanga
+other-v2-6	train	en	other	Our research files were scrambled and a demand appeared on the screen
+other-v2-7	train	en	other	My laptop is running a coin miner I didn't install
+other-v2-8	validation	ta	other	எங்கள் தளத்தின் சேவை தொடர்ந்து வரும் தேவையற்ற கோரிக்கைகளால் முடங்கியது
+other-v2-9	validation	tanglish	other	Shared drive la virus vandhu backup um corrupt aayiduchu
+other-v2-10	validation	en	other	The community homepage now displays vandalism in place of our event schedule
+other-v2-11	test	ta	other	என் படக்கோப்புகளைப் பூட்டிவிட்டு திறக்கக் கட்டணம் செலுத்துமாறு திரையில் காட்டுகிறது
+other-v2-12	test	ta	other	அனுமதியில்லாத மென்பொருள் என் கணினியின் இயக்கத்தை எடுத்துக்கொண்டது
+other-v2-13	test	tanglish	other	Server la irundha confidential files yaaro copy eduthirukkaanga
+other-v2-14	test	tanglish	other	Browser moodinaalum laptop la crypto miner odudhu
+other-v2-15	test	en	other	Someone tampered with our society website and replaced the members' noticeboard
+other-v2-16	test	en	other	Our family archive has new file extensions and a note demanding payment for access

@@ -1,0 +1,42 @@
+split	text
+train	My debit card expires next spring. Does a replacement cost extra?
+train	The courier tracker for the new bank card still says dispatched.
+train	I recognise the restaurant bill but what is that service fee underneath it?
+train	Our card machine charged the advertised convenience fee. Where can I see the fee schedule?
+train	I approved a transfer before checking my available balance. Can I call it back?
+train	The ATM dispensed my cash. Why was there also a withdrawal charge?
+train	Do transfers to relatives overseas have a flat fee or a percentage fee?
+train	I meant to buy the subscription but would like to turn off its renewal.
+train	I have my order. Can the merchant resend the warranty paperwork?
+train	The shop delivered two shirts. How do I return one that doesn't fit?
+train	The statement uses the parent company's name. I've now identified the purchase.
+train	I set the wrong delivery address for the card that I ordered.
+train	Can you help me track a parcel containing my replacement payment card?
+train	I moved my own savings yesterday. How long will it take to clear?
+train	My ATM card hasn't come in the post. Has the bank mailed it?
+train	Why do petrol stations put a temporary hold on my debit card?
+train	How much will it cost to send funds in a different currency?
+train	What is the annual charge for an additional payment card?
+train	I used my card abroad and noticed an exchange fee. Is there a cheaper option?
+train	Is it possible to withdraw the rent payment I just scheduled?
+train	I need a duplicate invoice for the shopping order I received intact.
+train	My sister paid me back but her bank uses a different transfer reference.
+train	Mail has run out of storage and I am comparing subscription prices.
+train	I want to rename my own social account before I open it to the public.
+train	I forgot the password to my old inbox and still have my recovery number.
+train	வங்கியில் புதிய அட்டை கேட்டேன் தபாலில் வர எத்தனை நாட்கள் ஆகும்
+train	நானே வாங்கிய பொருளுக்கு வரி ரசீது மறுபடியும் வேண்டும்
+train	பணம் அனுப்பியபோது வங்கி வசூலித்த சேவைக் கட்டணம் எவ்வளவு
+train	Card request panni rendu naal aachu tracking epdi paakaradhu
+train	Naan swipe pannadhu sari thaan aana service charge details venum
+train	En mail space full aayiduchu extra storage evlo
+validation	The payment itself is mine. Does the bank charge extra for paying in euros?
+validation	My new savings account is open. When do they normally ship the plastic?
+validation	Please stop tomorrow's standing order that I set up today.
+validation	There is a monthly maintenance cost on my account. Can I switch plans?
+validation	How can I exchange a gift I received from the real store?
+validation	என் பழைய அட்டைக்கு பதிலாக அனுப்பும் புதிய அட்டை எப்போது வரும்
+validation	Order correct ah vandhuchu bill la tax split venum
+validation	My chat account works. Where can I download my old conversations?
+validation	I made a cash withdrawal myself but need another copy of the slip.
+validation	I paid the correct business and need proof for an expense claim.

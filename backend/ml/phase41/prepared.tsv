@@ -1,0 +1,579 @@
+case_id	split	language	label	text	source
+financial_fraud-01	train	en	financial_fraud	A debit I never authorised appeared on my bank statement	incidents
+financial_fraud-02	train	en	financial_fraud	Money went out through UPI while my phone was with me	incidents
+financial_fraud-03	train	en	financial_fraud	My card shows a cash withdrawal I did not make	incidents
+financial_fraud-04	train	en	financial_fraud	They promised investment returns then ran off with my savings	incidents
+financial_fraud-05	train	en	financial_fraud	I approved a collect request thinking it was a refund	incidents
+financial_fraud-06	train	tanglish	financial_fraud	En account la panam pochu unknown UPI transfer irukku	incidents
+financial_fraud-07	train	en	financial_fraud	A stranger persuaded me to pay a fee for a nonexistent loan	incidents
+financial_fraud-08	train	en	financial_fraud	My wallet balance fell after scanning their QR code	incidents
+financial_fraud-09	train	en	financial_fraud	Bank charged me twice for transfers made by somebody else	incidents
+financial_fraud-10	train	en	financial_fraud	Unauthorised card payment at a place I've never visited	incidents
+financial_fraud-11	train	tanglish	financial_fraud	OTP kudukkala aana bank balance koranjiduchu	incidents
+financial_fraud-12	train	en	financial_fraud	My pension was moved to a beneficiary I don't recognise	incidents
+financial_fraud-13	validation	en	financial_fraud	The payment app says I sent cash but I never opened it	incidents
+financial_fraud-14	validation	tanglish	financial_fraud	En debit card la unknown charge vandhudhu	incidents
+financial_fraud-15	validation	en	financial_fraud	A broker took my money and disappeared with the deposit	incidents
+financial_fraud-16	validation	en	financial_fraud	The UPI refund actually debited my wallet	incidents
+financial_fraud-17	historical	en	financial_fraud	There is an unrecognised withdrawal on today's statement	incidents
+financial_fraud-18	historical	tanglish	financial_fraud	UPI la refund nu sonnaanga panam eduthutaanga	incidents
+financial_fraud-19	historical	en	financial_fraud	Someone spent the balance on my prepaid card without permission	incidents
+financial_fraud-20	historical	en	financial_fraud	I transferred my savings to an investment scheme that vanished	incidents
+phishing-01	train	en	phishing	A text pretending to be my bank wants me to verify a login	incidents
+phishing-02	train	en	phishing	The courier sent a suspicious link asking for card details	incidents
+phishing-03	train	en	phishing	Someone emailed a fake password reset page	incidents
+phishing-04	train	tanglish	phishing	KYC update link vandhudhu details ketkuraanga	incidents
+phishing-05	train	en	phishing	A caller claiming to be support wants my one time code	incidents
+phishing-06	train	en	phishing	Did not click the message asking for mailbox verification	incidents
+phishing-07	train	en	phishing	A QR sticker opens a page asking for my sign in	incidents
+phishing-08	train	en	phishing	Fake email threatens closure unless I enter credentials	incidents
+phishing-09	train	en	phishing	A phising text says my parcel needs a fee	incidents
+phishing-10	train	en	phishing	They posed as payroll and sent a form for my password	incidents
+phishing-11	train	en	phishing	Prize claim page wants my bank login before showing the reward	incidents
+phishing-12	train	tanglish	phishing	Mail la suspicious signin link irukku click pannala	incidents
+phishing-13	validation	en	phishing	There is a fake tax refund link in my inbox	incidents
+phishing-14	validation	en	phishing	They say verify your identity through this password form	incidents
+phishing-15	validation	tanglish	phishing	KYC expiry SMS vandhuchu link suspicious ah irukku	incidents
+phishing-16	validation	en	phishing	The sender imitated IT and requested my login details	incidents
+phishing-17	historical	en	phishing	An unexpected verification message asks for credentials for delivery	incidents
+phishing-18	historical	en	phishing	The bank logo is on a page requesting [sensitive value removed] tonight	incidents
+phishing-19	historical	tanglish	phishing	Enakku prize link vandhuchu OTP kekraanga	incidents
+phishing-20	historical	en	phishing	I received a scam email but my account still works	incidents
+social_media_hacking-01	train	en	social_media_hacking	My Instagram is posting stories without me	incidents
+social_media_hacking-02	train	en	social_media_hacking	Friends are getting messages from my stolen Facebook account	incidents
+social_media_hacking-03	train	en	social_media_hacking	Can't get into my WhatsApp and someone changed my profile photo	incidents
+social_media_hacking-04	train	tanglish	social_media_hacking	Insta account vera yaaro use panraanga	incidents
+social_media_hacking-05	train	en	social_media_hacking	Someone took over my social media page and removed me as admin	incidents
+social_media_hacking-06	train	en	social_media_hacking	Strangers are live streaming from my TikTok profile	incidents
+social_media_hacking-07	train	en	social_media_hacking	My snap account keeps sending spam without my permission	incidents
+social_media_hacking-08	train	en	social_media_hacking	Facebook login email got replaced and I'm locked out	incidents
+social_media_hacking-09	train	tanglish	social_media_hacking	En Instagram la reels podraanga naan illa	incidents
+social_media_hacking-10	train	en	social_media_hacking	My followers are getting loan requests from my hijacked profile	incidents
+social_media_hacking-11	train	en	social_media_hacking	I lost control of my verified social handle overnight	incidents
+social_media_hacking-12	train	en	social_media_hacking	Instgram says someone changed my recovery phone	incidents
+social_media_hacking-13	validation	en	social_media_hacking	My WhatsApp was taken over and contacts got payment requests	incidents
+social_media_hacking-14	validation	en	social_media_hacking	Someone deleted the posts on my Facebook page and locked me out	incidents
+social_media_hacking-15	validation	tanglish	social_media_hacking	Insta password maathitaanga log in panna mudiyala	incidents
+social_media_hacking-16	validation	en	social_media_hacking	Unknown person is messaging followers from my own handle	incidents
+social_media_hacking-17	historical	en	social_media_hacking	My old social profile is selling tickets without my involvement	incidents
+social_media_hacking-18	historical	tanglish	social_media_hacking	Yaaro en Facebook account la photo podraanga	incidents
+social_media_hacking-19	historical	en	social_media_hacking	I got signed out of Instagram and my bio was changed	incidents
+social_media_hacking-20	historical	en	social_media_hacking	Friends say my WhatsApp is asking them for money while I'm locked out	incidents
+email_hacking-01	train	en	email_hacking	Mail from my inbox has been forwarded to a stranger	incidents
+email_hacking-02	train	en	email_hacking	My Gmail password changed and I can't get back in	incidents
+email_hacking-03	train	en	email_hacking	Unknown sign in to my Outlook mailbox	incidents
+email_hacking-04	train	tanglish	email_hacking	Email la sent folder paatha naan anuppadha mail irukku	incidents
+email_hacking-05	train	en	email_hacking	Somebody added a recovery address to my mail account	incidents
+email_hacking-06	train	en	email_hacking	Letters in my inbox are being read and deleted	incidents
+email_hacking-07	train	en	email_hacking	My webmail is sending spam while I sleep	incidents
+email_hacking-08	train	tanglish	email_hacking	Gmail la vera device login irukku en device illa	incidents
+email_hacking-09	train	en	email_hacking	Someone has been replying to work messages from my mailbox	incidents
+email_hacking-10	train	en	email_hacking	My email account was taken over and the backup phone changed	incidents
+email_hacking-11	train	en	email_hacking	Can't access yahoo mail since a password change I didn't request	incidents
+email_hacking-12	train	en	email_hacking	A stranger set forwarding rules on my office email	incidents
+email_hacking-13	validation	en	email_hacking	Mail recovery settings changed after an unfamiliar sign in	incidents
+email_hacking-14	validation	tanglish	email_hacking	Outlook la enakku login aagala password maathitaanga	incidents
+email_hacking-15	validation	en	email_hacking	There's a reply in my sent mail which I never wrote	incidents
+email_hacking-16	validation	en	email_hacking	My Gmail inbox is empty and an unknown device is connected	incidents
+email_hacking-17	historical	en	email_hacking	A new forwarding destination appeared in my mailbox overnight	incidents
+email_hacking-18	historical	tanglish	email_hacking	En mail account la yaaro messages delete panraanga	incidents
+email_hacking-19	historical	en	email_hacking	I have lost access to the email address used for all my bills	incidents
+email_hacking-20	historical	en	email_hacking	An intruder has been sending invoices from my work inbox	incidents
+identity_theft-01	train	en	identity_theft	Someone used my name to take out a loan	incidents
+identity_theft-02	train	en	identity_theft	There is a fake profile using my photos and identity	incidents
+identity_theft-03	train	tanglish	identity_theft	En documents use panni SIM vaangitaanga	incidents
+identity_theft-04	train	en	identity_theft	I found a credit account opened using my ID without consent	incidents
+identity_theft-05	train	en	identity_theft	A stranger is impersonating me to ask friends for donations	incidents
+identity_theft-06	train	en	identity_theft	A driver's licence scan was used to register a phone in my name	incidents
+identity_theft-07	train	en	identity_theft	My employer received a forged application with my details	incidents
+identity_theft-08	train	en	identity_theft	They copied my pictures to pose as me on a dating site	incidents
+identity_theft-09	train	tanglish	identity_theft	En peru la loan eduthutaanga naan apply pannala	incidents
+identity_theft-10	train	en	identity_theft	My identity was used to register a business I don't own	incidents
+identity_theft-11	train	en	identity_theft	Counterfeit account claims to be me but my own login works	incidents
+identity_theft-12	train	en	identity_theft	Someone signed a contract with a copy of my identity document	incidents
+identity_theft-13	validation	en	identity_theft	A loan recovery team called about a debt taken under my name	incidents
+identity_theft-14	validation	en	identity_theft	They made another profile using my face and surname	incidents
+identity_theft-15	validation	tanglish	identity_theft	En ID vachu pudhu number register pannitaanga	incidents
+identity_theft-16	validation	en	identity_theft	Somebody is pretending to be me to get work	incidents
+identity_theft-17	historical	en	identity_theft	A tax account was set up with my stolen identity papers	incidents
+identity_theft-18	historical	en	identity_theft	My portrait appears on a second profile claiming to be mine	incidents
+identity_theft-19	historical	tanglish	identity_theft	En peyar la credit card apply pannirukaanga	incidents
+identity_theft-20	historical	en	identity_theft	I never opened the phone line listed against my ID	incidents
+online_harassment-01	train	en	online_harassment	A user keeps sending threatening messages after I blocked them	incidents
+online_harassment-02	train	en	online_harassment	Someone is blackmailing me with private photos	incidents
+online_harassment-03	train	en	online_harassment	Daily abusive comments on every post have made me afraid	incidents
+online_harassment-04	train	tanglish	online_harassment	Enakku online la thodarndhu mirattal varudhu	incidents
+online_harassment-05	train	en	online_harassment	Someone is tracking me through different chat accounts	incidents
+online_harassment-06	train	en	online_harassment	My class group is targeting me with humiliating posts	incidents
+online_harassment-07	train	en	online_harassment	An ex is repeatedly sending unwanted messages online	incidents
+online_harassment-08	train	en	online_harassment	They threatened to publish my pictures unless I reply	incidents
+online_harassment-09	train	en	online_harassment	Repeated slurs in a gaming chat are directed at me	incidents
+online_harassment-10	train	tanglish	online_harassment	Block pannalum vera number la abuse panraanga	incidents
+online_harassment-11	train	en	online_harassment	A stranger is stalking my movements and posting my location	incidents
+online_harassment-12	train	en	online_harassment	I'm getting harrassing voice notes from several profiles	incidents
+online_harassment-13	validation	en	online_harassment	An anonymous handle keeps threatening my family in DMs	incidents
+online_harassment-14	validation	en	online_harassment	Blackmail messages say they will share my private pictures	incidents
+online_harassment-15	validation	tanglish	online_harassment	Online la ennai asingama comment panraanga daily	incidents
+online_harassment-16	validation	en	online_harassment	Someone follows me across apps even after I tell them to stop	incidents
+online_harassment-17	historical	en	online_harassment	I keep receiving abusive direct messages from new accounts	incidents
+online_harassment-18	historical	en	online_harassment	They want money to stop publishing humiliating photos of me	incidents
+online_harassment-19	historical	tanglish	online_harassment	Enna miratti daily chat la message panraanga	incidents
+online_harassment-20	historical	en	online_harassment	A person is monitoring my location and threatening me on forums	incidents
+fake_website-01	train	en	fake_website	I paid a web shop and the order never arrived	incidents
+fake_website-02	train	en	fake_website	A fake online store took payment for shoes and vanished	incidents
+fake_website-03	train	tanglish	fake_website	Order panninen seller block pannitaar parcel varala	incidents
+fake_website-04	train	en	fake_website	The shopping site shows tracking for a different city then disappeared	incidents
+fake_website-05	train	en	fake_website	A seller sent an empty box instead of my phone	incidents
+fake_website-06	train	en	fake_website	I bought concert tickets on a counterfeit booking website	incidents
+fake_website-07	train	en	fake_website	The furniture shop closed its page after taking my deposit	incidents
+fake_website-08	train	en	fake_website	A marketplace vendor blocked me as soon as I paid	incidents
+fake_website-09	train	tanglish	fake_website	Online la dress vaanginen aana delivery varave illa	incidents
+fake_website-10	train	en	fake_website	My shopping receipt links to a store that no longer exists	incidents
+fake_website-11	train	en	fake_website	They advertised a laptop but shipped scrap in the parcel	incidents
+fake_website-12	train	en	fake_website	The shop used stolen product pictures and ignored my order	incidents
+fake_website-13	validation	en	fake_website	Bought a camera and the seller vanished before delivery	incidents
+fake_website-14	validation	en	fake_website	Fake shopping app kept my payment and cancelled every order	incidents
+fake_website-15	validation	tanglish	fake_website	Site la order pannadhukku badhil empty packet vandhuchu	incidents
+fake_website-16	validation	en	fake_website	A bogus ticket seller sent a booking that the venue rejected	incidents
+fake_website-17	historical	en	fake_website	The store disappeared after checkout and my parcel never came	incidents
+fake_website-18	historical	en	fake_website	I received a brick instead of the tablet from an online seller	incidents
+fake_website-19	historical	tanglish	fake_website	Seller kaasu vaangitu delivery pannala block pannitaar	incidents
+fake_website-20	historical	en	fake_website	The web shop charged for groceries but the address is made up	incidents
+other-01	train	en	other	All my files are encrypted and a ransom note appeared	incidents
+other-02	train	en	other	Malware on my laptop keeps opening windows by itself	incidents
+other-03	train	en	other	Somebody vandalised the website for our local club	incidents
+other-04	train	tanglish	other	En computer files lock aayiduchu ransom kekkudhu	incidents
+other-05	train	en	other	Our server is down after a flood of unwanted traffic	incidents
+other-06	train	en	other	My private database was copied without authorisation	incidents
+other-07	train	en	other	A program is mining coins on my computer without permission	incidents
+other-08	train	en	other	Someone defaced our school's home page	incidents
+other-09	train	en	other	A virus has corrupted the files on my external drive	incidents
+other-10	train	tanglish	other	Office system la malware irukku files open aagala	incidents
+other-11	train	en	other	A stranger remotely controlled my desktop without asking	incidents
+other-12	train	en	other	My backups are unreadable after a ransomware infection	incidents
+other-13	validation	en	other	Our website has been replaced with a stranger's message	incidents
+other-14	validation	en	other	Files locked on startup and a note demands payment to unlock	incidents
+other-15	validation	tanglish	other	Laptop la virus vandhu documents damage aayiduchu	incidents
+other-16	validation	en	other	Our service went offline under a wave of junk requests	incidents
+other-17	historical	en	other	A ransomware screen says our family albums are encrypted	incidents
+other-18	historical	en	other	Someone copied the company's data from a restricted server	incidents
+other-19	historical	tanglish	other	Computer la malware install aayirukku without permission	incidents
+other-20	historical	en	other	Unknown software has been controlling my mouse and opening files	incidents
+financial_fraud-21	historical	en	financial_fraud	My salary landed yesterday and today there are three card payments I never agreed to	incidents
+financial_fraud-22	historical	en	financial_fraud	The person offering double returns has kept the whole investment	incidents
+financial_fraud-23	historical	tanglish	financial_fraud	En wallet balance kaanom payment history la transfer irukku	incidents
+financial_fraud-24	historical	en	financial_fraud	UPI debit notification while both my phones were switched off	incidents
+financial_fraud-25	historical	en	financial_fraud	I sent an advance for a promised loan and the agent stopped answering	incidents
+phishing-21	historical	en	phishing	A message posing as university IT asks me to confirm my mailbox password	incidents
+phishing-22	historical	en	phishing	The renewal notice takes me to a login form with a misspelled bank name	incidents
+phishing-23	historical	tanglish	phishing	Mobile tower offer nu oru link anuppi bank details kettaanga	incidents
+phishing-24	historical	en	phishing	A caller said my card would be suspended unless I read the verification code	incidents
+phishing-25	historical	en	phishing	Is the parcel text trying to trick me into giving my card details	incidents
+social_media_hacking-21	historical	en	social_media_hacking	My sister spotted ads appearing as posts on my Instagram while I was asleep	incidents
+social_media_hacking-22	historical	en	social_media_hacking	My Facebook page has a new administrator and I can't remove them	incidents
+social_media_hacking-23	historical	tanglish	social_media_hacking	En snap la vera yaaro friends ku message anuppuranga	incidents
+social_media_hacking-24	historical	en	social_media_hacking	Lost my TikTok login and somebody is broadcasting under my username	incidents
+social_media_hacking-25	historical	en	social_media_hacking	My social followers received messages I didn't write and my recovery number is gone	incidents
+email_hacking-21	historical	en	email_hacking	The rules in my business mailbox now forward every invoice to someone else	incidents
+email_hacking-22	historical	en	email_hacking	My sent items include letters to clients that I never drafted	incidents
+email_hacking-23	historical	en	email_hacking	An unknown recovery phone is stopping me getting back into Outlook	incidents
+email_hacking-24	historical	tanglish	email_hacking	Gmail la yaaro login panni en mails ellam padichirukaanga	incidents
+email_hacking-25	historical	en	email_hacking	Even after signing out my webmail shows an active session overseas	incidents
+identity_theft-21	historical	en	identity_theft	A lender thinks I borrowed money because they were shown my identity papers	incidents
+identity_theft-22	historical	en	identity_theft	Two accounts use my photo but only one belongs to me	incidents
+identity_theft-23	historical	tanglish	identity_theft	En aadhaar copy use panni vera aal loan vaangirukkaar	incidents
+identity_theft-24	historical	en	identity_theft	They used my name and picture to pose as a charity organiser	incidents
+identity_theft-25	historical	en	identity_theft	I received a bill for a line someone registered with my stolen documents	incidents
+online_harassment-21	historical	en	online_harassment	Each time I block the sender another handle posts threats about me	incidents
+online_harassment-22	historical	en	online_harassment	A stranger says they will circulate personal photos to my classmates	incidents
+online_harassment-23	historical	tanglish	online_harassment	Game lobby la daily thittitu miratturaanga	incidents
+online_harassment-24	historical	en	online_harassment	Someone keeps publishing where I am and asking followers to find me	incidents
+online_harassment-25	historical	en	online_harassment	I've asked them to stop but abusive voice messages keep coming	incidents
+fake_website-21	historical	en	fake_website	The seller took full payment for a used lens then removed the listing and blocked me	incidents
+fake_website-22	historical	en	fake_website	I ordered a cot online and the parcel contained worthless packing foam	incidents
+fake_website-23	historical	tanglish	fake_website	Kadai website la order pannen parcel um illa refund um illa	incidents
+fake_website-24	historical	en	fake_website	The festival ticket I bought online was rejected as counterfeit at the gate	incidents
+fake_website-25	historical	en	fake_website	The merchant's contact number and delivery tracking are both fictitious	incidents
+other-21	historical	en	other	The home screen demands a ransom before I can open my photographs	incidents
+other-22	historical	en	other	A malicious program has wiped all the spreadsheets on our shared drive	incidents
+other-23	historical	tanglish	other	En desktop la files encrypt aagi ransom notice varudhu	incidents
+other-24	historical	en	other	Somebody replaced our community website with a defaced page	incidents
+other-25	historical	en	other	Our machines are being used to mine coins without our approval	incidents
+old-probe-0	validation	en	clarify	Good evening how does this service work	clarify
+old-probe-1	validation	en	clarify	I want to change my address on a bank form	clarify
+old-probe-2	validation	en	clarify	My parcel arrived safely thank you	clarify
+old-probe-3	validation	en	clarify	I am learning to use email for homework	clarify
+old-probe-4	validation	en	clarify	They took my money and my inbox and I don't know which to describe	clarify
+old-probe-5	validation	en	clarify	The seller and the login alert might be separate things	clarify
+old-probe-6	validation	en	clarify	Something happened on my mobile	clarify
+old-probe-7	validation	en	clarify	Can you recommend a movie	clarify
+old-probe-8	historical	en	clarify	I forgot what time the library opens	clarify
+old-probe-9	historical	tanglish	clarify	Enakku konjam help venum please	clarify
+old-probe-10	historical	en	clarify	My debit card expires next month how do I renew it	clarify
+old-probe-11	historical	en	clarify	I'm making a shopping list for the weekend	clarify
+old-probe-12	historical	en	clarify	My email and my identity are both involved but I don't know how	clarify
+old-probe-13	historical	en	clarify	A transfer and a threatening chat may be two different incidents	clarify
+old-probe-14	historical	en	clarify	I have a screenshot what do I do	clarify
+old-probe-15	historical	en	clarify	Please explain what the internet is	clarify
+old-probe-16	historical	en	clarify	How do I switch the language of the website	clarify
+old-probe-17	historical	tanglish	clarify	Naan just bank opening time kekkaren	clarify
+old-probe-18	historical	en	clarify	Our school wants a presentation on online safety	clarify
+old-probe-19	historical	en	clarify	I ordered my textbooks and they arrived early	clarify
+old-probe-20	historical	en	clarify	My email works and I only want a larger inbox	clarify
+old-probe-21	historical	en	clarify	I need a suggestion for a birthday present	clarify
+old-probe-22	historical	en	clarify	Can I save this chat on my phone	clarify
+old-probe-23	historical	en	clarify	Someone told me there was a problem but didn't explain	clarify
+old-probe-24	historical	en	clarify	I am comparing two UPI apps for everyday use	clarify
+old-probe-25	historical	en	clarify	The shop complaint and the copied profile are about different people	clarify
+old-probe-26	historical	en	clarify	I'm unsure if this is about a weird email or a missing order	clarify
+old-probe-27	historical	en	clarify	My neighbour lost a paper receipt at the market	clarify
+financial_fraud-v2-0	train	ta	financial_fraud	எனக்குத் தெரியாமல் என் அட்டையில் பணம் எடுத்திருக்கிறார்கள்	cases
+financial_fraud-v2-1	train	ta	financial_fraud	லாபம் தருவதாகச் சொல்லி முதலீட்டுப் பணத்தை எடுத்துக்கொண்டு போய்விட்டார்கள்	cases
+financial_fraud-v2-2	train	ta	financial_fraud	பணம் பெறுவேன் என்று நினைத்து ஒப்புதல் கொடுத்தேன் ஆனால் என் கணக்கில் பணம் குறைந்தது	cases
+financial_fraud-v2-3	train	ta	financial_fraud	நான் வீட்டில் இருந்தபோது வேறு ஊர் ஏடிஎம்மில் பணம் எடுக்கப்பட்டதாக செய்தி வந்தது	cases
+financial_fraud-v2-4	train	tanglish	financial_fraud	En card veetla irukku aana kadaiyila swipe aagirukku	cases
+financial_fraud-v2-5	train	tanglish	financial_fraud	Trading group la profit kaatti deposit eduthuttu ellarum kaanom	cases
+financial_fraud-v2-6	train	en	financial_fraud	A loan app insisted on an insurance fee and disappeared with it	cases
+financial_fraud-v2-7	train	en	financial_fraud	I found three petrol purchases on the card I never took out of my drawer	cases
+financial_fraud-v2-8	validation	ta	financial_fraud	பரிசு தருவதாக ஏமாற்றி என்னிடம் கட்டணம் வாங்கினார்கள்	cases
+financial_fraud-v2-9	validation	tanglish	financial_fraud	Bank statement la theriyadha beneficiary ku kaasu poirukku	cases
+financial_fraud-v2-10	validation	en	financial_fraud	The supposed adviser withdrew the fund instead of investing it	cases
+financial_fraud-v2-11	test	ta	financial_fraud	என் சம்மதம் இல்லாமல் கணக்கிலிருந்து வேறு ஒருவருக்கு பணம் சென்றுள்ளது	cases
+financial_fraud-v2-12	test	ta	financial_fraud	வேலை தருவதற்கு முன்பணம் கேட்டவர் பணம் பெற்றதும் தொடர்பைத் துண்டித்தார்	cases
+financial_fraud-v2-13	test	tanglish	financial_fraud	ATM card enkitta thaan irukku withdrawal alert vandhirukku	cases
+financial_fraud-v2-14	test	tanglish	financial_fraud	Refund varum nu nambi scan pannen balance koranjuthu	cases
+financial_fraud-v2-15	test	en	financial_fraud	Someone billed my saved card for rides in another city overnight	cases
+financial_fraud-v2-16	test	en	financial_fraud	I paid a refundable fee to release a loan and the agent vanished	cases
+phishing-v2-0	train	ta	phishing	வங்கியின் பெயரில் வந்த செய்தி ஒரு இணைப்பில் கடவுச்சொல்லை உள்ளிடச் சொல்கிறது	cases
+phishing-v2-1	train	ta	phishing	பரிசு பெற ரகசிய எண்ணைச் சொல்லுங்கள் என்று அழைத்தார்கள்	cases
+phishing-v2-2	train	ta	phishing	வரி திருப்பித் தருவதாக வந்த மின்னஞ்சல் போலியான உள்நுழைவு பக்கத்தை திறக்கிறது	cases
+phishing-v2-3	train	ta	phishing	என் கணக்கு முடக்கப்படும் என்று பயமுறுத்தி ஒரு படிவத்தை நிரப்பச் சொல்கிறார்கள்	cases
+phishing-v2-4	train	tanglish	phishing	Courier nu solli link la card details type panna sonnaanga	cases
+phishing-v2-5	train	tanglish	phishing	Office IT maari mail vandhu signin kekkudhu	cases
+phishing-v2-6	train	en	phishing	A caller pretending to be my card issuer asked me to read back a code	cases
+phishing-v2-7	train	en	phishing	This scholarship form links to a lookalike campus login	cases
+phishing-v2-8	validation	ta	phishing	கூரியர் கட்டணம் என்று குறுஞ்செய்தி அனுப்பி வங்கி விவரம் கேட்கிறார்கள்	cases
+phishing-v2-9	validation	tanglish	phishing	Mail password expire aagumam indha link use pannungannu solludhu	cases
+phishing-v2-10	validation	en	phishing	Someone posing as a colleague sent a fake sign-in invitation	cases
+phishing-v2-11	test	ta	phishing	ஓய்வூதியத்தைப் புதுப்பிக்க வேண்டும் என்று வந்த இணைப்பு என் ரகசிய எண்ணைக் கேட்கிறது	cases
+phishing-v2-12	test	ta	phishing	பள்ளியின் பெயரைப் போலவே உள்ள தளத்தில் உள்நுழையும்படி செய்தி வந்தது	cases
+phishing-v2-13	test	tanglish	phishing	KYC mudiyudhu nu solli password ketkara SMS vandhuchu	cases
+phishing-v2-14	test	tanglish	phishing	Survey reward ku card number fill panna solraanga but click pannala	cases
+phishing-v2-15	test	en	phishing	A text claiming my train refund expires today wants my banking login	cases
+phishing-v2-16	test	en	phishing	A caller posing as the helpline asked for the code from my authenticator	cases
+social_media_hacking-v2-0	train	ta	social_media_hacking	என் இன்ஸ்டாகிராம் கணக்கில் வேறு யாரோ படங்கள் போடுகிறார்கள்	cases
+social_media_hacking-v2-1	train	ta	social_media_hacking	முகநூலில் என் பக்கத்தின் நிர்வாக உரிமையை மற்றவர் எடுத்துவிட்டார்	cases
+social_media_hacking-v2-2	train	ta	social_media_hacking	என் வாட்ஸ்ஆப்பிலிருந்து நண்பர்களுக்கு நான் அனுப்பாத செய்திகள் செல்கின்றன	cases
+social_media_hacking-v2-3	train	ta	social_media_hacking	சமூக வலைத்தள கணக்கின் கடவுச்சொல்லை மாற்றி என்னை வெளியேற்றிவிட்டார்கள்	cases
+social_media_hacking-v2-4	train	tanglish	social_media_hacking	Insta bio change aayiduchu yaaro en followers ku msg panraanga	cases
+social_media_hacking-v2-5	train	tanglish	social_media_hacking	Facebook page admin list la en peyar thookitaanga	cases
+social_media_hacking-v2-6	train	en	social_media_hacking	Someone else is running ads from the page I used to manage	cases
+social_media_hacking-v2-7	train	en	social_media_hacking	My gaming friends saw my Discord account promoting a sale while I was offline	cases
+social_media_hacking-v2-8	validation	ta	social_media_hacking	என் முகநூல் கணக்கில் நான் எழுதாத பதிவுகள் வந்துள்ளன	cases
+social_media_hacking-v2-9	validation	tanglish	social_media_hacking	Yaaro en TikTok channel la live poraanga login mudiyala	cases
+social_media_hacking-v2-10	validation	en	social_media_hacking	My followers are seeing a livestream from my profile that I never started	cases
+social_media_hacking-v2-11	test	ta	social_media_hacking	என் சமூக ஊடகப் பக்கத்தில் வேறு ஒருவர் விளம்பரம் வெளியிட்டு என்னைத் தடுத்துவிட்டார்	cases
+social_media_hacking-v2-12	test	ta	social_media_hacking	என் இன்ஸ்டாகிராம் கணக்கின் மீட்பு எண்ணை அனுமதியின்றி மாற்றிவிட்டார்கள்	cases
+social_media_hacking-v2-13	test	tanglish	social_media_hacking	WhatsApp la en status mathi potanga naa phone open pannave illa	cases
+social_media_hacking-v2-14	test	tanglish	social_media_hacking	En snap profile yaaro control la irukku old chats ku reply panraanga	cases
+social_media_hacking-v2-15	test	en	social_media_hacking	An unfamiliar administrator removed me from my own Facebook group page	cases
+social_media_hacking-v2-16	test	en	social_media_hacking	My photo sharing handle was renamed and the new owner is contacting my followers	cases
+email_hacking-v2-0	train	ta	email_hacking	என் மின்னஞ்சல் பெட்டியில் இருந்த கடிதங்களை யாரோ அழித்துவிட்டார்கள்	cases
+email_hacking-v2-1	train	ta	email_hacking	நான் அனுப்பாத மின்னஞ்சல்கள் அனுப்பியவை பட்டியலில் உள்ளன	cases
+email_hacking-v2-2	train	ta	email_hacking	என் ஜிமெயில் கணக்கில் தெரியாத கருவி உள்நுழைந்துள்ளது	cases
+email_hacking-v2-3	train	ta	email_hacking	அலுவலக மின்னஞ்சலை இன்னொரு முகவரிக்கு தானாக அனுப்புமாறு யாரோ மாற்றியுள்ளனர்	cases
+email_hacking-v2-4	train	tanglish	email_hacking	Mail settings la backup address change aayiduchu ennaala login mudiyala	cases
+email_hacking-v2-5	train	tanglish	email_hacking	En inbox la letters padichadha kaatudhu naa open pannala	cases
+email_hacking-v2-6	train	en	email_hacking	A stranger has been reading and archiving the messages in my mailbox	cases
+email_hacking-v2-7	train	en	email_hacking	My email auto-reply advertises a business I've never heard of	cases
+email_hacking-v2-8	validation	ta	email_hacking	எனது மின்னஞ்சல் முகவரியின் மீட்பு விவரங்கள் எனக்குத் தெரியாமல் மாறியுள்ளன	cases
+email_hacking-v2-9	validation	tanglish	email_hacking	Gmail la yaaro en reply chain la invoice anupirukkaanga	cases
+email_hacking-v2-10	validation	en	email_hacking	Someone signed into my webmail and created an inbox rule	cases
+email_hacking-v2-11	test	ta	email_hacking	என் மின்னஞ்சலிலிருந்து வாடிக்கையாளர்களுக்குப் போலியான ரசீதுகள் சென்றிருக்கின்றன	cases
+email_hacking-v2-12	test	ta	email_hacking	நான் தூங்கும்போது எனது அஞ்சல் பெட்டியில் புதிய உள்நுழைவும் அழிக்கப்பட்ட கடிதங்களும் உள்ளன	cases
+email_hacking-v2-13	test	tanglish	email_hacking	Outlook mailbox la enakku theriyama mail forward aaguthu	cases
+email_hacking-v2-14	test	tanglish	email_hacking	Yahoo mail en control la illa recovery phone unknown	cases
+email_hacking-v2-15	test	en	email_hacking	My personal inbox is suddenly shared with an address I didn't invite	cases
+email_hacking-v2-16	test	en	email_hacking	Replies are going out from my email even after I close the mail app	cases
+identity_theft-v2-0	train	ta	identity_theft	என் அடையாள ஆவணத்தை வைத்து யாரோ கடன் வாங்கியுள்ளனர்	cases
+identity_theft-v2-1	train	ta	identity_theft	என் புகைப்படத்தைப் பயன்படுத்தி வேறு கணக்கு தொடங்கி என்னைப் போல் பேசுகிறார்கள்	cases
+identity_theft-v2-2	train	ta	identity_theft	என் பெயரில் எனக்குத் தெரியாத சிம் பதிவு செய்யப்பட்டுள்ளது	cases
+identity_theft-v2-3	train	ta	identity_theft	ஒருவர் என் விவரங்களை வைத்து ஒரு நிறுவனத்தைப் பதிவு செய்துள்ளார்	cases
+identity_theft-v2-4	train	tanglish	identity_theft	En ID copy vachu vera oorla loan eduthutaanga	cases
+identity_theft-v2-5	train	tanglish	identity_theft	Duplicate profile en photo use panni relatives kitta donation kekkudhu	cases
+identity_theft-v2-6	train	en	identity_theft	Someone signed a rental agreement using a scan of my identity papers	cases
+identity_theft-v2-7	train	en	identity_theft	A stranger is using my name and qualifications to apply for jobs	cases
+identity_theft-v2-8	validation	ta	identity_theft	என் படத்தை வைத்து உருவாக்கப்பட்ட போலி சுயவிவரம் நண்பர்களை அணுகுகிறது	cases
+identity_theft-v2-9	validation	tanglish	identity_theft	En peyar la postpaid connection irukku naa vaangala	cases
+identity_theft-v2-10	validation	en	identity_theft	I received arrears for a credit line opened under my identity	cases
+identity_theft-v2-11	test	ta	identity_theft	என் பெயரில் மருத்துவக் காப்பீட்டுக்கு வேறு ஒருவர் விண்ணப்பித்திருக்கிறார்	cases
+identity_theft-v2-12	test	ta	identity_theft	என்னைப் போல நடித்து என் புகைப்படத்துடன் நன்கொடை கேட்கிறார்கள்	cases
+identity_theft-v2-13	test	tanglish	identity_theft	Aadhaar copy misuse panni SIM activate pannitaanga	cases
+identity_theft-v2-14	test	tanglish	identity_theft	Naa sign pannadha agreement en ID la irukku	cases
+identity_theft-v2-15	test	en	identity_theft	My passport copy was used to enrol a stranger in a service	cases
+identity_theft-v2-16	test	en	identity_theft	A second profile with my face is convincing my colleagues that it belongs to me	cases
+online_harassment-v2-0	train	ta	online_harassment	என்னைப் பற்றித் தினமும் இழிவான செய்திகளை அனுப்புகிறார்கள்	cases
+online_harassment-v2-1	train	ta	online_harassment	என் தனிப்பட்ட படங்களை வெளியிடுவதாக மிரட்டுகிறார்கள்	cases
+online_harassment-v2-2	train	ta	online_harassment	தடுத்த பின்னரும் புதிய கணக்குகளில் இருந்து தொடர்ந்து தொந்தரவு செய்கிறார்	cases
+online_harassment-v2-3	train	ta	online_harassment	இணையத்தில் என் இருப்பிடத்தை வெளியிட்டு என்னைப் பின்தொடர்கிறார்கள்	cases
+online_harassment-v2-4	train	tanglish	online_harassment	Class group la daily enna asingama pesi miratturaanga	cases
+online_harassment-v2-5	train	tanglish	online_harassment	Block panna pudhu id la vandhu torture panraanga	cases
+online_harassment-v2-6	train	en	online_harassment	A stranger sends targeted abuse every time I join the school chat	cases
+online_harassment-v2-7	train	en	online_harassment	Someone keeps threatening to send intimate pictures to my colleagues	cases
+online_harassment-v2-8	validation	ta	online_harassment	விளையாட்டு அரட்டையில் என் குடும்பத்தைத் தொடர்ந்து மிரட்டுகிறார்கள்	cases
+online_harassment-v2-9	validation	tanglish	online_harassment	Yaaro daily en location post panni bayamurutharaanga	cases
+online_harassment-v2-10	validation	en	online_harassment	I asked them to stop but the unwanted messages now come from another handle	cases
+online_harassment-v2-11	test	ta	online_harassment	என் நண்பர்களுக்கு என் தனிப்பட்ட படங்களை அனுப்புவதாகப் பணம் கேட்டு மிரட்டுகிறார்	cases
+online_harassment-v2-12	test	ta	online_harassment	குழுவிலிருந்து வெளியேறிய பிறகும் என்னைக் குறிவைத்து அவதூறு பதிவுகள் வருகின்றன	cases
+online_harassment-v2-13	test	tanglish	online_harassment	Night full ah voice notes la threat panraanga	cases
+online_harassment-v2-14	test	tanglish	online_harassment	En photo edit panni daily group la insult panraanga	cases
+online_harassment-v2-15	test	en	online_harassment	An ex keeps tagging my workplace in posts threatening to hurt me	cases
+online_harassment-v2-16	test	en	online_harassment	I receive targeted slurs on every stream despite blocking the sender	cases
+fake_website-v2-0	train	ta	fake_website	இணையக் கடையில் பணம் செலுத்தினேன் பொருள் வரவில்லை கடையும் மறைந்துவிட்டது	cases
+fake_website-v2-1	train	ta	fake_website	கைபேசிக்கு பதிலாக வெற்றுப் பெட்டியை அனுப்பி விற்பனையாளர் என்னைத் தடுத்தார்	cases
+fake_website-v2-2	train	ta	fake_website	நிகழ்ச்சிக்காக வாங்கிய இணைய நுழைவுச்சீட்டு போலியானது என்று சொல்கிறார்கள்	cases
+fake_website-v2-3	train	ta	fake_website	மலிவு விலையில் மடிக்கணினி தருவதாகப் பணம் வாங்கிய கடையை இப்போது காணவில்லை	cases
+fake_website-v2-4	train	tanglish	fake_website	Online boutique advance vaangitu en order ku tracking tharala page delete	cases
+fake_website-v2-5	train	tanglish	fake_website	Concert ticket book pannen gate la duplicate nu solraanga	cases
+fake_website-v2-6	train	en	fake_website	Ordered a washing machine from a cloned outlet and the seller disappeared	cases
+fake_website-v2-7	train	en	fake_website	The parcel from an online reseller contained pebbles instead of the camera	cases
+fake_website-v2-8	validation	ta	fake_website	பணம் பெற்ற பிறகு விற்பனையாளர் தளத்தையும் தொடர்பு எண்ணையும் நீக்கிவிட்டார்	cases
+fake_website-v2-9	validation	tanglish	fake_website	Shoes vaanguna website fake nu therinjuthu parcel innum varala	cases
+fake_website-v2-10	validation	en	fake_website	My online furniture seller left a fake tracking receipt and blocked my number	cases
+fake_website-v2-11	test	ta	fake_website	விளம்பரத்தைக் கண்டு புத்தகம் வாங்கினேன் பணம் சென்றதும் அந்தக் கடையின் பக்கம் மறைந்தது	cases
+fake_website-v2-12	test	ta	fake_website	இணையத்தில் வாங்கிய பயணச் சீட்டின் பதிவு எண்ணே போலியானது	cases
+fake_website-v2-13	test	tanglish	fake_website	Bike spare order ku seller waste paper anuppi block pannitaru	cases
+fake_website-v2-14	test	tanglish	fake_website	Dress order pannina page address um tracking um fake	cases
+fake_website-v2-15	test	en	fake_website	My marketplace order was marked shipped with a tracking code belonging to another buyer and the vendor vanished	cases
+fake_website-v2-16	test	en	fake_website	The discount appliance store took my payment then erased its catalogue and contact page	cases
+other-v2-0	train	ta	other	என் கணினியில் எல்லாக் கோப்புகளும் பூட்டப்பட்டு மீட்க பணம் கேட்கிறது	cases
+other-v2-1	train	ta	other	எங்கள் பள்ளி இணையதளத்தின் முகப்பை யாரோ மாற்றிவிட்டார்கள்	cases
+other-v2-2	train	ta	other	கணினியில் தீங்குநிரல் பரவி ஆவணங்கள் சேதமடைந்தன	cases
+other-v2-3	train	ta	other	எங்கள் தரவுத்தளத்திலிருந்து அனுமதியின்றித் தகவல்கள் நகலெடுக்கப்பட்டுள்ளன	cases
+other-v2-4	train	tanglish	other	Office PC la ransom note varudhu files open aagala	cases
+other-v2-5	train	tanglish	other	Website front page yaaro maathi vera message potutaanga	cases
+other-v2-6	train	en	other	Our research files were scrambled and a demand appeared on the screen	cases
+other-v2-7	train	en	other	My laptop is running a coin miner I didn't install	cases
+other-v2-8	validation	ta	other	எங்கள் தளத்தின் சேவை தொடர்ந்து வரும் தேவையற்ற கோரிக்கைகளால் முடங்கியது	cases
+other-v2-9	validation	tanglish	other	Shared drive la virus vandhu backup um corrupt aayiduchu	cases
+other-v2-10	validation	en	other	The community homepage now displays vandalism in place of our event schedule	cases
+other-v2-11	test	ta	other	என் படக்கோப்புகளைப் பூட்டிவிட்டு திறக்கக் கட்டணம் செலுத்துமாறு திரையில் காட்டுகிறது	cases
+other-v2-12	test	ta	other	அனுமதியில்லாத மென்பொருள் என் கணினியின் இயக்கத்தை எடுத்துக்கொண்டது	cases
+other-v2-13	test	tanglish	other	Server la irundha confidential files yaaro copy eduthirukkaanga	cases
+other-v2-14	test	tanglish	other	Browser moodinaalum laptop la crypto miner odudhu	cases
+other-v2-15	test	en	other	Someone tampered with our society website and replaced the members' noticeboard	cases
+other-v2-16	test	en	other	Our family archive has new file extensions and a note demanding payment for access	cases
+accidental-1	train	en	clarify	I approved the transfer but typed the wrong beneficiary by mistake	probes
+accidental-2	train	tanglish	clarify	Naan thaan pay pannen thappa vera friend select pannitten	probes
+accidental-3	train	ta	clarify	நானே அனுப்பினேன் ஆனால் தவறான எண்ணுக்குப் பணம் சென்றது	probes
+routine-1	train	ta	clarify	வங்கியின் வேலை நேரம் என்ன	probes
+routine-2	train	en	clarify	How do I download the invoice for my last order	probes
+general-1	train	en	clarify	What does phishing mean in our computer science lesson	probes
+general-2	train	ta	clarify	கடவுச்சொல்லை பாதுகாப்பாக உருவாக்குவது எப்படி	probes
+unclear-1	train	tanglish	clarify	Phone la oru notification puriyala help pannunga	probes
+overlap-1	train	en	clarify	Someone is threatening me and posing as me on another profile which one should I describe	probes
+unrelated-1	train	en	clarify	Please help plan a cricket practice session	probes
+accidental-4	validation	en	clarify	I meant to pay the plumber and accidentally paid the electrician myself	probes
+accidental-5	validation	ta	clarify	தவறுதலாக நானே நண்பருக்கு இரண்டு முறை பணம் அனுப்பினேன்	probes
+routine-3	validation	tanglish	clarify	Debit card renew panna enna form venum	probes
+general-3	validation	en	clarify	Can you explain why two factor authentication helps	probes
+unclear-2	validation	ta	clarify	ஒரு செய்தி வந்தது என்னவென்று தெரியவில்லை	probes
+overlap-2	validation	en	clarify	My mailbox was taken over and someone also opened a loan in my name	probes
+unrelated-2	validation	en	clarify	Where do I get a library membership	probes
+accidental-6	test	en	clarify	It was me who sent the rent to the wrong contact can the bank reverse it	probes
+accidental-7	test	tanglish	clarify	UPI la naaney amount enter panni wrong person ku anuppiten	probes
+accidental-8	test	ta	clarify	விலை தவறாகப் பார்த்ததால் நானே அதிகத் தொகையைச் செலுத்தினேன்	probes
+routine-4	test	en	clarify	My parcel was delivered correctly and I would like another copy of the receipt	probes
+general-4	test	en	clarify	What is the difference between malware and spam for my school quiz	probes
+unclear-3	test	ta	clarify	நேற்று ஏதோ நடந்தது விவரம் கிடைக்கவில்லை	probes
+overlap-3	test	en	clarify	A fake profile is impersonating me and my Gmail account was hacked as well	probes
+unrelated-3	test	tanglish	clarify	Innikki bus eppo varum theriyuma	probes
+clinc-meaning_of_life-400	train	en	clarify	does life have meaning	clinc
+clinc-meaning_of_life-401	train	en	clarify	is being alive the meaning of life	clinc
+clinc-meaning_of_life-402	train	en	clarify	what is the real meaning of life	clinc
+clinc-meaning_of_life-403	train	en	clarify	what is the answer to the meaning of life	clinc
+clinc-meaning_of_life-404	train	en	clarify	is there really an answer to the meaning of life	clinc
+clinc-meaning_of_life-406	train	en	clarify	who can tell me if there's any meaning to life	clinc
+clinc-meaning_of_life-407	train	en	clarify	what makes life have any meaning	clinc
+clinc-meaning_of_life-408	train	en	clarify	why do you think we're here	clinc
+clinc-meaning_of_life-409	train	en	clarify	what's the answer to existence	clinc
+clinc-change_language-1100	train	en	clarify	adjust your language setting to english	clinc
+clinc-change_language-1103	train	en	clarify	make your preferred language english	clinc
+clinc-change_language-1104	train	en	clarify	i would like to have language set to spanish, please	clinc
+clinc-change_language-1105	train	en	clarify	please give me your responses only in french from now on	clinc
+clinc-change_language-1106	train	en	clarify	can we speak in english rather than zulu	clinc
+clinc-change_language-1107	train	en	clarify	i would like to change your language from portuguese to italian	clinc
+clinc-change_language-1108	train	en	clarify	change the response language to french please	clinc
+clinc-change_language-1109	train	en	clarify	what languages can i switch to for your responses	clinc
+clinc-restaurant_reservation-2400	train	en	clarify	you need to call the melt in lakewood for a table for at 2:00, monday, the first week in march	clinc
+clinc-restaurant_reservation-2401	train	en	clarify	hey computer, make a reservation for 2 for my parents at red lobster on wednseday next, 2:00pm if possible	clinc
+clinc-restaurant_reservation-2402	train	en	clarify	i think we should reserve dad's regular table friday for 6 people, use his name, make that close to 4:00 pm at the club	clinc
+clinc-restaurant_reservation-2403	train	en	clarify	listen i need to get a reservation for , me and teresa at georgetown cafe on tuesday at 7:00 pm	clinc
+clinc-restaurant_reservation-2404	train	en	clarify	can you make me a reservation for 4 pm on the 22nd at ruth's	clinc
+clinc-restaurant_reservation-2405	train	en	clarify	i need a reservation at 8 on the 22nd of november at ruth's	clinc
+clinc-restaurant_reservation-2406	train	en	clarify	can i make a reservation for 6 pm on the 21st at sidetracks	clinc
+clinc-restaurant_reservation-2407	train	en	clarify	please reserve me a table at hell's kitchen on may 3rd at 8 pm	clinc
+clinc-restaurant_reservation-2408	train	en	clarify	please reserve me a table for 2 pm at maxwell's on the 14th	clinc
+clinc-restaurant_reservation-2409	train	en	clarify	can you make a reservation for me at the restaurant	clinc
+clinc-balance-2500	train	en	clarify	savings account balance at chase bank please	clinc
+clinc-balance-2501	train	en	clarify	check chase bank for my checking balance	clinc
+clinc-balance-2502	train	en	clarify	what is my checking account balance at chase	clinc
+clinc-balance-2503	train	en	clarify	i want my checking balance at chase	clinc
+clinc-balance-2504	train	en	clarify	what's my savings balance at chase	clinc
+clinc-balance-2505	train	en	clarify	do i have enough money in my chime bank account to take ashley to the movies tuesday	clinc
+clinc-balance-2506	train	en	clarify	check my visa account and see if i have enough money for dinner tonight	clinc
+clinc-balance-2507	train	en	clarify	is tehre enough in my bluebird account for groceries this week	clinc
+clinc-balance-2508	train	en	clarify	do i have enough in my sears account to buy a new dishwasher	clinc
+clinc-balance-2509	train	en	clarify	is there enough money in my discover account for a new pair of jeans	clinc
+clinc-calendar-5600	train	en	clarify	does my calendar have anything for january 1st	clinc
+clinc-calendar-5601	train	en	clarify	what is there on january 1st on my calendar	clinc
+clinc-calendar-5602	train	en	clarify	are there any events on my calendar for january 1st	clinc
+clinc-calendar-5603	train	en	clarify	what do i have to do on january 1st	clinc
+clinc-calendar-5604	train	en	clarify	do i have anything scheduled on january 1st	clinc
+clinc-calendar-5605	train	en	clarify	what items do i have on my calendar for easter	clinc
+clinc-calendar-5606	train	en	clarify	what do i have on my calendar today, the 3rd	clinc
+clinc-calendar-5607	train	en	clarify	what've i got set for friday, the 13th, of next year	clinc
+clinc-calendar-5608	train	en	clarify	is my daughter's birthday on my calendar	clinc
+clinc-calendar-5609	train	en	clarify	did i had my wife and mine anniversary to my calendar	clinc
+clinc-cook_time-6800	train	en	clarify	how long will the turkey take to cook	clinc
+clinc-cook_time-6801	train	en	clarify	so how long do you think the chicken will take	clinc
+clinc-cook_time-6802	train	en	clarify	how long does pizza take to cook	clinc
+clinc-cook_time-6803	train	en	clarify	how long is the chicken gonna take	clinc
+clinc-cook_time-6805	train	en	clarify	how long does it take to cook roast beef	clinc
+clinc-cook_time-6806	train	en	clarify	how long does it take to boil an egg	clinc
+clinc-cook_time-6807	train	en	clarify	how long does it take to bake a pork loin	clinc
+clinc-cook_time-6808	train	en	clarify	how long does it take to make roast chicken	clinc
+clinc-alarm-7300	train	en	clarify	wake me up at noon tomorrow	clinc
+clinc-alarm-7301	train	en	clarify	set my alarm for getting up	clinc
+clinc-alarm-7302	train	en	clarify	make sure my alarm is set for three thirty in the morning	clinc
+clinc-alarm-7303	train	en	clarify	please set an alarm for mid day	clinc
+clinc-alarm-7304	train	en	clarify	have an alarm set for three in the morning	clinc
+clinc-alarm-7305	train	en	clarify	you need to set alarm for me	clinc
+clinc-alarm-7307	train	en	clarify	set the alarm for me	clinc
+clinc-alarm-7308	train	en	clarify	can you set alarm for me	clinc
+clinc-alarm-7309	train	en	clarify	please set alarm for me	clinc
+clinc-bill_due-7700	train	en	clarify	when should i pay my bill by	clinc
+clinc-bill_due-7701	train	en	clarify	when is my car insurance due	clinc
+clinc-bill_due-7702	train	en	clarify	when's the gas bill due	clinc
+clinc-bill_due-7703	train	en	clarify	when do i pay the utilities	clinc
+clinc-bill_due-7704	train	en	clarify	do i pay my rent this week	clinc
+clinc-bill_due-7705	train	en	clarify	i need to know when i must pay my car bill	clinc
+clinc-bill_due-7706	train	en	clarify	how much is my water bill	clinc
+clinc-bill_due-7707	train	en	clarify	is my bill due this week	clinc
+clinc-bill_due-7708	train	en	clarify	how much time left to pay my bill	clinc
+clinc-exchange_rate-8700	train	en	clarify	how many pesos can i get for one dollar	clinc
+clinc-exchange_rate-8701	train	en	clarify	what is the current going rate for exchanging dollars for pesos	clinc
+clinc-exchange_rate-8702	train	en	clarify	tell me the exchange rate between dollars and pesos	clinc
+clinc-exchange_rate-8703	train	en	clarify	let me know what the exchange rate between dollars and pesos is	clinc
+clinc-exchange_rate-8705	train	en	clarify	whats dollars won in 15	clinc
+clinc-exchange_rate-8707	train	en	clarify	whats pesos australian dollars in 20	clinc
+clinc-exchange_rate-8708	train	en	clarify	whats rupees dollars in 30	clinc
+clinc-exchange_rate-8709	train	en	clarify	whats euros kroner in 25	clinc
+clinc-weather-10800	train	en	clarify	what are the conditions like in orlando	clinc
+clinc-weather-10801	train	en	clarify	what's the temperature like in tampa	clinc
+clinc-weather-10802	train	en	clarify	what's the forecast like for pittsburgh	clinc
+clinc-weather-10804	train	en	clarify	what's the climate like in chicago	clinc
+clinc-weather-10805	train	en	clarify	what will the temperature be tomorrow	clinc
+clinc-weather-10806	train	en	clarify	will it rain today	clinc
+clinc-weather-10807	train	en	clarify	will it freeze tonight	clinc
+clinc-weather-10808	train	en	clarify	give me the 7 day forecast	clinc
+clinc-weather-10809	train	en	clarify	is it hot outside	clinc
+clinc-book_flight-12500	train	en	clarify	what's the cheapest fares from lax to sfo for round trip flights leaving april 1st and returning april 7th	clinc
+clinc-book_flight-12501	train	en	clarify	for the dates april 1st to the 7th, find me round trip air tickets from la to sfo	clinc
+clinc-book_flight-12502	train	en	clarify	what southwest flights are there for lax to sfo arriving april 1st and returning april 7th	clinc
+clinc-book_flight-12503	train	en	clarify	what airlines have flights round trip on april 1st to april 7th from lax to sfo	clinc
+clinc-book_flight-12504	train	en	clarify	find me round trip flights out of lax to sfox	clinc
+clinc-book_flight-12505	train	en	clarify	find me a flight from tijuana to guadalajara on volaris	clinc
+clinc-book_flight-12506	train	en	clarify	i need a flight to be booked from san diego to boston through frontier	clinc
+clinc-book_flight-12507	train	en	clarify	i want a flight booked from new york to san francisco with continental	clinc
+clinc-book_flight-12508	train	en	clarify	get me a flight booked from houston to phoenix with american airlines	clinc
+clinc-book_flight-12509	train	en	clarify	i want to fly southwest from dallas to phoenix	clinc
+clinc-traffic-14700	train	en	clarify	is there any traffic congestion on my way to the closest whole foods	clinc
+clinc-traffic-14701	train	en	clarify	how bad is traffic to the closet atm machine	clinc
+clinc-traffic-14702	train	en	clarify	is traffic bad on my way to the next mcdonalds	clinc
+clinc-traffic-14703	train	en	clarify	what will traffic be like at 5:00 going towards the mall	clinc
+clinc-traffic-14704	train	en	clarify	is the traffic bad at 5:00 if i'm going to the mall	clinc
+clinc-traffic-14705	train	en	clarify	will i be able to get to the mall at 5:00, or will there be a lot of traffic	clinc
+clinc-traffic-14706	train	en	clarify	if i'm heading to the mall at 5:00, what will the traffic be like	clinc
+clinc-traffic-14708	train	en	clarify	what is the traffic like on the way to north shore	clinc
+clinc-traffic-14709	train	en	clarify	what is the traffic like on the way to makaha	clinc
+banking77-card_arrival-0	external	en	clarify	How do I locate my card?	banking77
+banking77-card_arrival-1	external	en	clarify	I still have not received my new card, I ordered over a week ago.	banking77
+banking77-card_arrival-2	external	en	clarify	I ordered a card but it has not arrived. Help please!	banking77
+banking77-card_arrival-3	external	en	clarify	Is there a way to know when my card will arrive?	banking77
+banking77-card_arrival-4	external	en	clarify	My card has not arrived yet.	banking77
+banking77-card_arrival-5	external	en	clarify	When will I get my card?	banking77
+banking77-card_arrival-6	external	en	clarify	Do you know if there is a tracking number for the new card you sent me?	banking77
+banking77-card_arrival-7	external	en	clarify	i have not received my card	banking77
+banking77-card_arrival-8	external	en	clarify	still waiting on that card	banking77
+banking77-card_arrival-9	external	en	clarify	Is it normal to have to wait over a week for my new card?	banking77
+banking77-exchange_rate-80	external	en	clarify	I need to know your exchange rates.	banking77
+banking77-exchange_rate-81	external	en	clarify	What exchange rates do you offer?	banking77
+banking77-exchange_rate-82	external	en	clarify	How did you come up with your exchange rates?	banking77
+banking77-exchange_rate-83	external	en	clarify	Where do you guys acquire your exchange rate?	banking77
+banking77-exchange_rate-84	external	en	clarify	How do I find the exchange rate?	banking77
+banking77-exchange_rate-85	external	en	clarify	What are your international exchange rates?	banking77
+banking77-exchange_rate-86	external	en	clarify	How often do your exchange rates change	banking77
+banking77-exchange_rate-87	external	en	clarify	Please advise what is the exchange rate	banking77
+banking77-exchange_rate-88	external	en	clarify	How are exchange rates calculated?	banking77
+banking77-exchange_rate-89	external	en	clarify	what are exchange rates based on	banking77
+banking77-cancel_transfer-680	external	en	clarify	I made a transaction this morning and would like to revert it.	banking77
+banking77-cancel_transfer-681	external	en	clarify	Can i cancel a charge?	banking77
+banking77-cancel_transfer-682	external	en	clarify	Can I cancel my transaction?	banking77
+banking77-cancel_transfer-683	external	en	clarify	I made a transaction but did it to the wrong account.	banking77
+banking77-cancel_transfer-684	external	en	clarify	Tell me how to cancel a transfer.	banking77
+banking77-cancel_transfer-685	external	en	clarify	I need you to cancel a transfer that I made.  It is the wrong account number and the app won't let me stop the transaction.  Please stop it!	banking77
+banking77-cancel_transfer-686	external	en	clarify	I need to cancel my recent transfer immediately, I made a mistake there, please help quickly before it goes through	banking77
+banking77-cancel_transfer-687	external	en	clarify	I would like to revert a transaction I did this morning	banking77
+banking77-cancel_transfer-688	external	en	clarify	If I make a transaction can I cancel it?	banking77
+banking77-cancel_transfer-689	external	en	clarify	How can I cancel a transfer?	banking77
+banking77-card_payment_fee_charged-800	external	en	clarify	I payed with a card and was charged an extra fee	banking77
+banking77-card_payment_fee_charged-801	external	en	clarify	I was charged a fee after using my card and I shouldn't have been.	banking77
+banking77-card_payment_fee_charged-802	external	en	clarify	Is there a reason I was charged a fee for using my card as payment? I've never had an extra fee before.	banking77
+banking77-card_payment_fee_charged-803	external	en	clarify	I show another charge on my card from when I used it, why?	banking77
+banking77-card_payment_fee_charged-804	external	en	clarify	Why do I get charged additional fees on some payments, but not others?	banking77
+banking77-card_payment_fee_charged-805	external	en	clarify	I used my card for a purchase and was charged a fee	banking77
+banking77-card_payment_fee_charged-806	external	en	clarify	Why was I charged for card payment?	banking77
+banking77-card_payment_fee_charged-807	external	en	clarify	There is an unauthorized fee.	banking77
+banking77-card_payment_fee_charged-808	external	en	clarify	I would appreciate that someone let me know when there is an extra charge for payments. I was checking the app earlier and saying a charge on one of my payments that was additional that no one made me aware of before.	banking77
+banking77-card_payment_fee_charged-809	external	en	clarify	Why was I charged an extra fee when paying with my card?	banking77
+banking77-card_payment_not_recognised-1080	external	en	financial_fraud	I have a strange payment in my statement	banking77
+banking77-card_payment_not_recognised-1081	external	en	financial_fraud	There is a charge on my card that I did not make	banking77
+banking77-card_payment_not_recognised-1082	external	en	financial_fraud	I saw a payment i did not do	banking77
+banking77-card_payment_not_recognised-1083	external	en	financial_fraud	There is a payment that is not mine in the app.  Please advise/	banking77
+banking77-card_payment_not_recognised-1084	external	en	financial_fraud	An unauthorized payment is in my app	banking77
+banking77-card_payment_not_recognised-1085	external	en	financial_fraud	I did not make this card payment.	banking77
+banking77-card_payment_not_recognised-1086	external	en	financial_fraud	What should I do if I see a payment I didn't make?	banking77
+banking77-card_payment_not_recognised-1087	external	en	financial_fraud	I found an unauthorized card payment	banking77
+banking77-card_payment_not_recognised-1088	external	en	financial_fraud	there is a transaction on my account that i didnt make	banking77
+banking77-card_payment_not_recognised-1089	external	en	financial_fraud	I don't recall making that payment?	banking77
+banking77-direct_debit_payment_not_recognised-1480	external	en	financial_fraud	Help me.  There is a Direct Debit that I didn't make.	banking77
+banking77-direct_debit_payment_not_recognised-1481	external	en	financial_fraud	There is a direct debit that's not mine.	banking77
+banking77-direct_debit_payment_not_recognised-1482	external	en	financial_fraud	I have a strange direct debit in my statement	banking77
+banking77-direct_debit_payment_not_recognised-1483	external	en	financial_fraud	I don't understand where this debit came from and want it removed.	banking77
+banking77-direct_debit_payment_not_recognised-1484	external	en	financial_fraud	what is this charge on my account	banking77
+banking77-direct_debit_payment_not_recognised-1485	external	en	financial_fraud	im so mad right now. theres several charges that I think my x boyfriend made on my card. the companys on the website wouldn't refund me my money, they told me to contact my bank. DO something please.	banking77
+banking77-direct_debit_payment_not_recognised-1486	external	en	financial_fraud	someone stole my money	banking77
+banking77-direct_debit_payment_not_recognised-1487	external	en	financial_fraud	There's a Direct Debit payment in my account that I didn't make	banking77
+banking77-direct_debit_payment_not_recognised-1488	external	en	financial_fraud	There's a debit on my account that I didn't do.	banking77
+banking77-direct_debit_payment_not_recognised-1489	external	en	financial_fraud	I may have a fraud charge on my debit statement.	banking77
+banking77-cash_withdrawal_not_recognised-2720	external	en	financial_fraud	Think someone has took money out with my card. What shall I do?	banking77
+banking77-cash_withdrawal_not_recognised-2721	external	en	financial_fraud	There is a withdrawal that isn't mind in the app.	banking77
+banking77-cash_withdrawal_not_recognised-2722	external	en	financial_fraud	I just lost my wallet and I see that they are already withdrawing money from my account. How can I stop this?	banking77
+banking77-cash_withdrawal_not_recognised-2723	external	en	financial_fraud	I didn't get cash from an ATM, but the app says I did	banking77
+banking77-cash_withdrawal_not_recognised-2724	external	en	financial_fraud	My app shows some cash I didn't get.	banking77
+banking77-cash_withdrawal_not_recognised-2725	external	en	financial_fraud	Why is there a random withdrawal in my app?	banking77
+banking77-cash_withdrawal_not_recognised-2726	external	en	financial_fraud	There is a suspicious cash withdraw on the account.	banking77
+banking77-cash_withdrawal_not_recognised-2727	external	en	financial_fraud	I didn't get cash from an ATM, but according to the app a transaction was made when i didn't make it.	banking77
+banking77-cash_withdrawal_not_recognised-2728	external	en	financial_fraud	The app said I withdrew cash at an ATM and I didn't	banking77
+banking77-cash_withdrawal_not_recognised-2729	external	en	financial_fraud	My app says that I received cash from an ATM and I didn't.	banking77
+banking77-card_about_to_expire-2920	external	en	clarify	Am I able to order a new card and have it sent to me in China?	banking77
+banking77-card_about_to_expire-2921	external	en	clarify	Will you be able to send the new card to China?	banking77
+banking77-card_about_to_expire-2922	external	en	clarify	When my card expires what happens to my account?	banking77
+banking77-card_about_to_expire-2923	external	en	clarify	What do I do when my card expires?	banking77
+banking77-card_about_to_expire-2924	external	en	clarify	The expiration date on my card is coming up	banking77
+banking77-card_about_to_expire-2925	external	en	clarify	My card's expiring, what happens now?	banking77
+banking77-card_about_to_expire-2926	external	en	clarify	My card is about to expire. What do I need to do?	banking77
+banking77-card_about_to_expire-2927	external	en	clarify	how long and how much does it cost for new card	banking77
+banking77-card_about_to_expire-2928	external	en	clarify	What do I do if my card is expiring soon?	banking77
+banking77-card_about_to_expire-2929	external	en	clarify	How much does it cost to get a new card?  Mine is almost expired.  How fast does it come?	banking77

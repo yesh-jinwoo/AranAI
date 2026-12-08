@@ -32,7 +32,7 @@ export function ClassificationCard({
           <h2 id="classification-heading" className="mt-1.5 text-[15px] font-semibold text-ink">
             {classification.category.label}
           </h2>
-          {classification.confidence !== null ? <ConfidenceMeter confidence={classification.confidence} className="mt-2" /> : <p className="mt-2 text-xs text-ink-3">Rule-based suggestion · please confirm</p>}
+          {classification.confidence !== null ? <ConfidenceMeter confidence={classification.confidence} className="mt-2" /> : <p className="mt-2 text-xs text-ink-3">{classification.rationale[0] ?? 'Please confirm this suggestion.'}</p>}
         </div>
       </div>
 

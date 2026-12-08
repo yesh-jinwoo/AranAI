@@ -13,6 +13,8 @@ export interface SensitiveMatch {
 
 const CARD_NUMBER = /(?<!\d)(?:\d[ -]?){13,19}(?!\d)/;
 
+const VERIFICATION_CODE = /\b(?:(?:one[-\s]?time|verification|authentication|security|login|2fa|mfa)\s+(?:verification\s+)?code|otp)\b\s*(?:(?:is|was)\s*)?[:=\-]?\s*\d(?:[ \-]?\d){3,7}(?!\d)/gi;
+
 const SECRET_WITH_VALUE =
   /\b(otp|one[-\s]?time password|upi pin|atm pin|transaction pin|pin|cvv|password|passcode)\b\s*(?:is|was|:|=|-)?\s*\d{3,8}\b/i;
 
@@ -23,7 +25,7 @@ const ACCOUNT_WITH_VALUE =
   /\b(aadhaar|aadhar|account number|bank account|card number)\b\s*(?:is|was|:|=|-)?\s*\d{8,18}\b/i;
 
 export function detectSensitiveInput(text: string): SensitiveMatch | null {
-  if (SECRET_WITH_VALUE.test(text)) {
+  if (text.match(VERIFICATION_CODE) || SECRET_WITH_VALUE.test(text)) {
     return {
       kind: 'otp',
       label:
@@ -64,6 +66,7 @@ export function detectSensitiveInput(text: string): SensitiveMatch | null {
  */
 export function redactSensitive(text: string): string {
   return text
+    .replace(VERIFICATION_CODE, '[removed]')
     .replace(/(?<!\d)(?:\d[ -]?){13,19}(?!\d)/g, '[card number removed]')
     .replace(
       /\b(otp|one[-\s]?time password|upi pin|atm pin|transaction pin|pin|cvv|password|passcode)\b(\s*(?:is|was|:|=|-)?\s*)\d{3,8}\b/gi,

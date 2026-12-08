@@ -1,0 +1,201 @@
+case_id	split	label	text
+financial_fraud-01	train	financial_fraud	A debit I never authorised appeared on my bank statement
+financial_fraud-02	train	financial_fraud	Money went out through UPI while my phone was with me
+financial_fraud-03	train	financial_fraud	My card shows a cash withdrawal I did not make
+financial_fraud-04	train	financial_fraud	They promised investment returns then ran off with my savings
+financial_fraud-05	train	financial_fraud	I approved a collect request thinking it was a refund
+financial_fraud-06	train	financial_fraud	En account la panam pochu unknown UPI transfer irukku
+financial_fraud-07	train	financial_fraud	A stranger persuaded me to pay a fee for a nonexistent loan
+financial_fraud-08	train	financial_fraud	My wallet balance fell after scanning their QR code
+financial_fraud-09	train	financial_fraud	Bank charged me twice for transfers made by somebody else
+financial_fraud-10	train	financial_fraud	Unauthorised card payment at a place I've never visited
+financial_fraud-11	train	financial_fraud	OTP kudukkala aana bank balance koranjiduchu
+financial_fraud-12	train	financial_fraud	My pension was moved to a beneficiary I don't recognise
+financial_fraud-13	validation	financial_fraud	The payment app says I sent cash but I never opened it
+financial_fraud-14	validation	financial_fraud	En debit card la unknown charge vandhudhu
+financial_fraud-15	validation	financial_fraud	A broker took my money and disappeared with the deposit
+financial_fraud-16	validation	financial_fraud	The UPI refund actually debited my wallet
+financial_fraud-17	pilot	financial_fraud	There is an unrecognised withdrawal on today's statement
+financial_fraud-18	pilot	financial_fraud	UPI la refund nu sonnaanga panam eduthutaanga
+financial_fraud-19	pilot	financial_fraud	Someone spent the balance on my prepaid card without permission
+financial_fraud-20	pilot	financial_fraud	I transferred my savings to an investment scheme that vanished
+phishing-01	train	phishing	A text pretending to be my bank wants me to verify a login
+phishing-02	train	phishing	The courier sent a suspicious link asking for card details
+phishing-03	train	phishing	Someone emailed a fake password reset page
+phishing-04	train	phishing	KYC update link vandhudhu details ketkuraanga
+phishing-05	train	phishing	A caller claiming to be support wants my one time code
+phishing-06	train	phishing	Did not click the message asking for mailbox verification
+phishing-07	train	phishing	A QR sticker opens a page asking for my sign in
+phishing-08	train	phishing	Fake email threatens closure unless I enter credentials
+phishing-09	train	phishing	A phising text says my parcel needs a fee
+phishing-10	train	phishing	They posed as payroll and sent a form for my password
+phishing-11	train	phishing	Prize claim page wants my bank login before showing the reward
+phishing-12	train	phishing	Mail la suspicious signin link irukku click pannala
+phishing-13	validation	phishing	There is a fake tax refund link in my inbox
+phishing-14	validation	phishing	They say verify your identity through this password form
+phishing-15	validation	phishing	KYC expiry SMS vandhuchu link suspicious ah irukku
+phishing-16	validation	phishing	The sender imitated IT and requested my login details
+phishing-17	pilot	phishing	An unexpected verification message asks for credentials for delivery
+phishing-18	pilot	phishing	The bank logo is on a page requesting my password by tonight
+phishing-19	pilot	phishing	Enakku prize link vandhuchu OTP kekraanga
+phishing-20	pilot	phishing	I received a scam email but my account still works
+social_media_hacking-01	train	social_media_hacking	My Instagram is posting stories without me
+social_media_hacking-02	train	social_media_hacking	Friends are getting messages from my stolen Facebook account
+social_media_hacking-03	train	social_media_hacking	Can't get into my WhatsApp and someone changed my profile photo
+social_media_hacking-04	train	social_media_hacking	Insta account vera yaaro use panraanga
+social_media_hacking-05	train	social_media_hacking	Someone took over my social media page and removed me as admin
+social_media_hacking-06	train	social_media_hacking	Strangers are live streaming from my TikTok profile
+social_media_hacking-07	train	social_media_hacking	My snap account keeps sending spam without my permission
+social_media_hacking-08	train	social_media_hacking	Facebook login email got replaced and I'm locked out
+social_media_hacking-09	train	social_media_hacking	En Instagram la reels podraanga naan illa
+social_media_hacking-10	train	social_media_hacking	My followers are getting loan requests from my hijacked profile
+social_media_hacking-11	train	social_media_hacking	I lost control of my verified social handle overnight
+social_media_hacking-12	train	social_media_hacking	Instgram says someone changed my recovery phone
+social_media_hacking-13	validation	social_media_hacking	My WhatsApp was taken over and contacts got payment requests
+social_media_hacking-14	validation	social_media_hacking	Someone deleted the posts on my Facebook page and locked me out
+social_media_hacking-15	validation	social_media_hacking	Insta password maathitaanga log in panna mudiyala
+social_media_hacking-16	validation	social_media_hacking	Unknown person is messaging followers from my own handle
+social_media_hacking-17	pilot	social_media_hacking	My old social profile is selling tickets without my involvement
+social_media_hacking-18	pilot	social_media_hacking	Yaaro en Facebook account la photo podraanga
+social_media_hacking-19	pilot	social_media_hacking	I got signed out of Instagram and my bio was changed
+social_media_hacking-20	pilot	social_media_hacking	Friends say my WhatsApp is asking them for money while I'm locked out
+email_hacking-01	train	email_hacking	Mail from my inbox has been forwarded to a stranger
+email_hacking-02	train	email_hacking	My Gmail password changed and I can't get back in
+email_hacking-03	train	email_hacking	Unknown sign in to my Outlook mailbox
+email_hacking-04	train	email_hacking	Email la sent folder paatha naan anuppadha mail irukku
+email_hacking-05	train	email_hacking	Somebody added a recovery address to my mail account
+email_hacking-06	train	email_hacking	Letters in my inbox are being read and deleted
+email_hacking-07	train	email_hacking	My webmail is sending spam while I sleep
+email_hacking-08	train	email_hacking	Gmail la vera device login irukku en device illa
+email_hacking-09	train	email_hacking	Someone has been replying to work messages from my mailbox
+email_hacking-10	train	email_hacking	My email account was taken over and the backup phone changed
+email_hacking-11	train	email_hacking	Can't access yahoo mail since a password change I didn't request
+email_hacking-12	train	email_hacking	A stranger set forwarding rules on my office email
+email_hacking-13	validation	email_hacking	Mail recovery settings changed after an unfamiliar sign in
+email_hacking-14	validation	email_hacking	Outlook la enakku login aagala password maathitaanga
+email_hacking-15	validation	email_hacking	There's a reply in my sent mail which I never wrote
+email_hacking-16	validation	email_hacking	My Gmail inbox is empty and an unknown device is connected
+email_hacking-17	pilot	email_hacking	A new forwarding destination appeared in my mailbox overnight
+email_hacking-18	pilot	email_hacking	En mail account la yaaro messages delete panraanga
+email_hacking-19	pilot	email_hacking	I have lost access to the email address used for all my bills
+email_hacking-20	pilot	email_hacking	An intruder has been sending invoices from my work inbox
+identity_theft-01	train	identity_theft	Someone used my name to take out a loan
+identity_theft-02	train	identity_theft	There is a fake profile using my photos and identity
+identity_theft-03	train	identity_theft	En documents use panni SIM vaangitaanga
+identity_theft-04	train	identity_theft	I found a credit account opened using my ID without consent
+identity_theft-05	train	identity_theft	A stranger is impersonating me to ask friends for donations
+identity_theft-06	train	identity_theft	A driver's licence scan was used to register a phone in my name
+identity_theft-07	train	identity_theft	My employer received a forged application with my details
+identity_theft-08	train	identity_theft	They copied my pictures to pose as me on a dating site
+identity_theft-09	train	identity_theft	En peru la loan eduthutaanga naan apply pannala
+identity_theft-10	train	identity_theft	My identity was used to register a business I don't own
+identity_theft-11	train	identity_theft	Counterfeit account claims to be me but my own login works
+identity_theft-12	train	identity_theft	Someone signed a contract with a copy of my identity document
+identity_theft-13	validation	identity_theft	A loan recovery team called about a debt taken under my name
+identity_theft-14	validation	identity_theft	They made another profile using my face and surname
+identity_theft-15	validation	identity_theft	En ID vachu pudhu number register pannitaanga
+identity_theft-16	validation	identity_theft	Somebody is pretending to be me to get work
+identity_theft-17	pilot	identity_theft	A tax account was set up with my stolen identity papers
+identity_theft-18	pilot	identity_theft	My portrait appears on a second profile claiming to be mine
+identity_theft-19	pilot	identity_theft	En peyar la credit card apply pannirukaanga
+identity_theft-20	pilot	identity_theft	I never opened the phone line listed against my ID
+online_harassment-01	train	online_harassment	A user keeps sending threatening messages after I blocked them
+online_harassment-02	train	online_harassment	Someone is blackmailing me with private photos
+online_harassment-03	train	online_harassment	Daily abusive comments on every post have made me afraid
+online_harassment-04	train	online_harassment	Enakku online la thodarndhu mirattal varudhu
+online_harassment-05	train	online_harassment	Someone is tracking me through different chat accounts
+online_harassment-06	train	online_harassment	My class group is targeting me with humiliating posts
+online_harassment-07	train	online_harassment	An ex is repeatedly sending unwanted messages online
+online_harassment-08	train	online_harassment	They threatened to publish my pictures unless I reply
+online_harassment-09	train	online_harassment	Repeated slurs in a gaming chat are directed at me
+online_harassment-10	train	online_harassment	Block pannalum vera number la abuse panraanga
+online_harassment-11	train	online_harassment	A stranger is stalking my movements and posting my location
+online_harassment-12	train	online_harassment	I'm getting harrassing voice notes from several profiles
+online_harassment-13	validation	online_harassment	An anonymous handle keeps threatening my family in DMs
+online_harassment-14	validation	online_harassment	Blackmail messages say they will share my private pictures
+online_harassment-15	validation	online_harassment	Online la ennai asingama comment panraanga daily
+online_harassment-16	validation	online_harassment	Someone follows me across apps even after I tell them to stop
+online_harassment-17	pilot	online_harassment	I keep receiving abusive direct messages from new accounts
+online_harassment-18	pilot	online_harassment	They want money to stop publishing humiliating photos of me
+online_harassment-19	pilot	online_harassment	Enna miratti daily chat la message panraanga
+online_harassment-20	pilot	online_harassment	A person is monitoring my location and threatening me on forums
+fake_website-01	train	fake_website	I paid a web shop and the order never arrived
+fake_website-02	train	fake_website	A fake online store took payment for shoes and vanished
+fake_website-03	train	fake_website	Order panninen seller block pannitaar parcel varala
+fake_website-04	train	fake_website	The shopping site shows tracking for a different city then disappeared
+fake_website-05	train	fake_website	A seller sent an empty box instead of my phone
+fake_website-06	train	fake_website	I bought concert tickets on a counterfeit booking website
+fake_website-07	train	fake_website	The furniture shop closed its page after taking my deposit
+fake_website-08	train	fake_website	A marketplace vendor blocked me as soon as I paid
+fake_website-09	train	fake_website	Online la dress vaanginen aana delivery varave illa
+fake_website-10	train	fake_website	My shopping receipt links to a store that no longer exists
+fake_website-11	train	fake_website	They advertised a laptop but shipped scrap in the parcel
+fake_website-12	train	fake_website	The shop used stolen product pictures and ignored my order
+fake_website-13	validation	fake_website	Bought a camera and the seller vanished before delivery
+fake_website-14	validation	fake_website	Fake shopping app kept my payment and cancelled every order
+fake_website-15	validation	fake_website	Site la order pannadhukku badhil empty packet vandhuchu
+fake_website-16	validation	fake_website	A bogus ticket seller sent a booking that the venue rejected
+fake_website-17	pilot	fake_website	The store disappeared after checkout and my parcel never came
+fake_website-18	pilot	fake_website	I received a brick instead of the tablet from an online seller
+fake_website-19	pilot	fake_website	Seller kaasu vaangitu delivery pannala block pannitaar
+fake_website-20	pilot	fake_website	The web shop charged for groceries but the address is made up
+other-01	train	other	All my files are encrypted and a ransom note appeared
+other-02	train	other	Malware on my laptop keeps opening windows by itself
+other-03	train	other	Somebody vandalised the website for our local club
+other-04	train	other	En computer files lock aayiduchu ransom kekkudhu
+other-05	train	other	Our server is down after a flood of unwanted traffic
+other-06	train	other	My private database was copied without authorisation
+other-07	train	other	A program is mining coins on my computer without permission
+other-08	train	other	Someone defaced our school's home page
+other-09	train	other	A virus has corrupted the files on my external drive
+other-10	train	other	Office system la malware irukku files open aagala
+other-11	train	other	A stranger remotely controlled my desktop without asking
+other-12	train	other	My backups are unreadable after a ransomware infection
+other-13	validation	other	Our website has been replaced with a stranger's message
+other-14	validation	other	Files locked on startup and a note demands payment to unlock
+other-15	validation	other	Laptop la virus vandhu documents damage aayiduchu
+other-16	validation	other	Our service went offline under a wave of junk requests
+other-17	pilot	other	A ransomware screen says our family albums are encrypted
+other-18	pilot	other	Someone copied the company's data from a restricted server
+other-19	pilot	other	Computer la malware install aayirukku without permission
+other-20	pilot	other	Unknown software has been controlling my mouse and opening files
+financial_fraud-21	test	financial_fraud	My salary landed yesterday and today there are three card payments I never agreed to
+financial_fraud-22	test	financial_fraud	The person offering double returns has kept the whole investment
+financial_fraud-23	test	financial_fraud	En wallet balance kaanom payment history la transfer irukku
+financial_fraud-24	test	financial_fraud	UPI debit notification while both my phones were switched off
+financial_fraud-25	test	financial_fraud	I sent an advance for a promised loan and the agent stopped answering
+phishing-21	test	phishing	A message posing as university IT asks me to confirm my mailbox password
+phishing-22	test	phishing	The renewal notice takes me to a login form with a misspelled bank name
+phishing-23	test	phishing	Mobile tower offer nu oru link anuppi bank details kettaanga
+phishing-24	test	phishing	A caller said my card would be suspended unless I read the verification code
+phishing-25	test	phishing	Is the parcel text trying to trick me into giving my card details
+social_media_hacking-21	test	social_media_hacking	My sister spotted ads appearing as posts on my Instagram while I was asleep
+social_media_hacking-22	test	social_media_hacking	My Facebook page has a new administrator and I can't remove them
+social_media_hacking-23	test	social_media_hacking	En snap la vera yaaro friends ku message anuppuranga
+social_media_hacking-24	test	social_media_hacking	Lost my TikTok login and somebody is broadcasting under my username
+social_media_hacking-25	test	social_media_hacking	My social followers received messages I didn't write and my recovery number is gone
+email_hacking-21	test	email_hacking	The rules in my business mailbox now forward every invoice to someone else
+email_hacking-22	test	email_hacking	My sent items include letters to clients that I never drafted
+email_hacking-23	test	email_hacking	An unknown recovery phone is stopping me getting back into Outlook
+email_hacking-24	test	email_hacking	Gmail la yaaro login panni en mails ellam padichirukaanga
+email_hacking-25	test	email_hacking	Even after signing out my webmail shows an active session overseas
+identity_theft-21	test	identity_theft	A lender thinks I borrowed money because they were shown my identity papers
+identity_theft-22	test	identity_theft	Two accounts use my photo but only one belongs to me
+identity_theft-23	test	identity_theft	En aadhaar copy use panni vera aal loan vaangirukkaar
+identity_theft-24	test	identity_theft	They used my name and picture to pose as a charity organiser
+identity_theft-25	test	identity_theft	I received a bill for a line someone registered with my stolen documents
+online_harassment-21	test	online_harassment	Each time I block the sender another handle posts threats about me
+online_harassment-22	test	online_harassment	A stranger says they will circulate personal photos to my classmates
+online_harassment-23	test	online_harassment	Game lobby la daily thittitu miratturaanga
+online_harassment-24	test	online_harassment	Someone keeps publishing where I am and asking followers to find me
+online_harassment-25	test	online_harassment	I've asked them to stop but abusive voice messages keep coming
+fake_website-21	test	fake_website	The seller took full payment for a used lens then removed the listing and blocked me
+fake_website-22	test	fake_website	I ordered a cot online and the parcel contained worthless packing foam
+fake_website-23	test	fake_website	Kadai website la order pannen parcel um illa refund um illa
+fake_website-24	test	fake_website	The festival ticket I bought online was rejected as counterfeit at the gate
+fake_website-25	test	fake_website	The merchant's contact number and delivery tracking are both fictitious
+other-21	test	other	The home screen demands a ransom before I can open my photographs
+other-22	test	other	A malicious program has wiped all the spreadsheets on our shared drive
+other-23	test	other	En desktop la files encrypt aagi ransom notice varudhu
+other-24	test	other	Somebody replaced our community website with a defaced page
+other-25	test	other	Our machines are being used to mine coins without our approval

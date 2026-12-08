@@ -1,0 +1,4930 @@
+{
+  "winner": "Multinomial NB",
+  "family": 0.6,
+  "scope": 0.7,
+  "seed": 41,
+  "dataset": "e195680ad34ca23537ef1d6f63f2205a3f18df2fda5dc5bd722feca8af7438a6",
+  "sha256": "33beeabeb3ec457ac054bad9a4391e8f1310fc0ce7dfbe69bcd3cd23e94327be",
+  "candidates": {
+    "Logistic Regression": {
+      "config": {
+        "trials": [
+          {
+            "features": "word",
+            "C": 1,
+            "cv_macro_f1": 0.4402983296946145
+          },
+          {
+            "features": "word",
+            "C": 4,
+            "cv_macro_f1": 0.47946081696081694
+          },
+          {
+            "features": "char",
+            "C": 1,
+            "cv_macro_f1": 0.5169817497603876
+          },
+          {
+            "features": "char",
+            "C": 4,
+            "cv_macro_f1": 0.5670747349056172
+          },
+          {
+            "features": "word+char",
+            "C": 1,
+            "cv_macro_f1": 0.5177780552780552
+          },
+          {
+            "features": "word+char",
+            "C": 4,
+            "cv_macro_f1": 0.5147133367721604
+          }
+        ],
+        "chosen": {
+          "features": "char",
+          "C": 4,
+          "cv_macro_f1": 0.5670747349056172
+        },
+        "calibration": "refit",
+        "validation_log_losses": {
+          "refit": 0.7345935813454442,
+          "fold_ensemble": 0.9271643859054894
+        }
+      },
+      "chosen": {
+        "family": 0.55,
+        "scope": 0.7,
+        "incidents": 56,
+        "probes": 69,
+        "correct": 25,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 31
+      },
+      "grid": [
+        {
+          "family": 0.35,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 7,
+          "false_accept": 11,
+          "abstained": 6
+        },
+        {
+          "family": 0.35,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 42,
+          "wrong": 7,
+          "false_accept": 9,
+          "abstained": 7
+        },
+        {
+          "family": 0.35,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 42,
+          "wrong": 7,
+          "false_accept": 7,
+          "abstained": 7
+        },
+        {
+          "family": 0.35,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 41,
+          "wrong": 6,
+          "false_accept": 5,
+          "abstained": 9
+        },
+        {
+          "family": 0.35,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 5,
+          "false_accept": 4,
+          "abstained": 16
+        },
+        {
+          "family": 0.35,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 32,
+          "wrong": 5,
+          "false_accept": 2,
+          "abstained": 19
+        },
+        {
+          "family": 0.35,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 4,
+          "false_accept": 2,
+          "abstained": 22
+        },
+        {
+          "family": 0.35,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 3,
+          "false_accept": 2,
+          "abstained": 30
+        },
+        {
+          "family": 0.35,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 2,
+          "false_accept": 2,
+          "abstained": 40
+        },
+        {
+          "family": 0.35,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 1,
+          "false_accept": 1,
+          "abstained": 52
+        },
+        {
+          "family": 0.35,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.4,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 4,
+          "false_accept": 9,
+          "abstained": 9
+        },
+        {
+          "family": 0.4,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 42,
+          "wrong": 4,
+          "false_accept": 7,
+          "abstained": 10
+        },
+        {
+          "family": 0.4,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 42,
+          "wrong": 4,
+          "false_accept": 6,
+          "abstained": 10
+        },
+        {
+          "family": 0.4,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 41,
+          "wrong": 3,
+          "false_accept": 4,
+          "abstained": 12
+        },
+        {
+          "family": 0.4,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 2,
+          "false_accept": 3,
+          "abstained": 19
+        },
+        {
+          "family": 0.4,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 32,
+          "wrong": 2,
+          "false_accept": 1,
+          "abstained": 22
+        },
+        {
+          "family": 0.4,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 2,
+          "false_accept": 1,
+          "abstained": 24
+        },
+        {
+          "family": 0.4,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 1,
+          "false_accept": 1,
+          "abstained": 32
+        },
+        {
+          "family": 0.4,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 42
+        },
+        {
+          "family": 0.4,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 53
+        },
+        {
+          "family": 0.4,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.45,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 41,
+          "wrong": 0,
+          "false_accept": 9,
+          "abstained": 15
+        },
+        {
+          "family": 0.45,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 40,
+          "wrong": 0,
+          "false_accept": 7,
+          "abstained": 16
+        },
+        {
+          "family": 0.45,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 40,
+          "wrong": 0,
+          "false_accept": 6,
+          "abstained": 16
+        },
+        {
+          "family": 0.45,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 39,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 17
+        },
+        {
+          "family": 0.45,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 33,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 23
+        },
+        {
+          "family": 0.45,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 26
+        },
+        {
+          "family": 0.45,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 28
+        },
+        {
+          "family": 0.45,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 21,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 35
+        },
+        {
+          "family": 0.45,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 12,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 44
+        },
+        {
+          "family": 0.45,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 54
+        },
+        {
+          "family": 0.45,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.5,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 37,
+          "wrong": 0,
+          "false_accept": 6,
+          "abstained": 19
+        },
+        {
+          "family": 0.5,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 36,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 20
+        },
+        {
+          "family": 0.5,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 36,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 20
+        },
+        {
+          "family": 0.5,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 21
+        },
+        {
+          "family": 0.5,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 26
+        },
+        {
+          "family": 0.5,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 27,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 29
+        },
+        {
+          "family": 0.5,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 25,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 31
+        },
+        {
+          "family": 0.5,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 19,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 37
+        },
+        {
+          "family": 0.5,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 11,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 45
+        },
+        {
+          "family": 0.5,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.5,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.55,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 21
+        },
+        {
+          "family": 0.55,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 34,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 22
+        },
+        {
+          "family": 0.55,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 34,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 22
+        },
+        {
+          "family": 0.55,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 33,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 23
+        },
+        {
+          "family": 0.55,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 28
+        },
+        {
+          "family": 0.55,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 25,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 31
+        },
+        {
+          "family": 0.55,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 33
+        },
+        {
+          "family": 0.55,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 17,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 39
+        },
+        {
+          "family": 0.55,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 9,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 47
+        },
+        {
+          "family": 0.55,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.55,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.6,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 28
+        },
+        {
+          "family": 0.6,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 28
+        },
+        {
+          "family": 0.6,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 28
+        },
+        {
+          "family": 0.6,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 27,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 29
+        },
+        {
+          "family": 0.6,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 33
+        },
+        {
+          "family": 0.6,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 21,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 35
+        },
+        {
+          "family": 0.6,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 19,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 37
+        },
+        {
+          "family": 0.6,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 15,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 41
+        },
+        {
+          "family": 0.6,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 9,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 47
+        },
+        {
+          "family": 0.6,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.6,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.65,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 18,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 38
+        },
+        {
+          "family": 0.65,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 18,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 38
+        },
+        {
+          "family": 0.65,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 18,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 38
+        },
+        {
+          "family": 0.65,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 17,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 39
+        },
+        {
+          "family": 0.65,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 42
+        },
+        {
+          "family": 0.65,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 12,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 44
+        },
+        {
+          "family": 0.65,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 10,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 46
+        },
+        {
+          "family": 0.65,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 6,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 50
+        },
+        {
+          "family": 0.65,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.65,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.65,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.7,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 10,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 46
+        },
+        {
+          "family": 0.7,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 10,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 46
+        },
+        {
+          "family": 0.7,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 10,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 46
+        },
+        {
+          "family": 0.7,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 10,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 46
+        },
+        {
+          "family": 0.7,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 8,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 48
+        },
+        {
+          "family": 0.7,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 7,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 49
+        },
+        {
+          "family": 0.7,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 6,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 50
+        },
+        {
+          "family": 0.7,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 53
+        },
+        {
+          "family": 0.7,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.7,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.7,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.75,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.75,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.75,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.75,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.75,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.75,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 53
+        },
+        {
+          "family": 0.75,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.75,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.75,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.75,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.75,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        }
+      ],
+      "validation": {
+        "accuracy": 0.8214285714285714,
+        "classes": {
+          "email_hacking": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9230769230769231,
+            "support": 7.0
+          },
+          "fake_website": {
+            "precision": 0.7777777777777778,
+            "recall": 1.0,
+            "f1-score": 0.875,
+            "support": 7.0
+          },
+          "financial_fraud": {
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7142857142857143,
+            "support": 7.0
+          },
+          "identity_theft": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7692307692307693,
+            "support": 7.0
+          },
+          "online_harassment": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9230769230769231,
+            "support": 7.0
+          },
+          "other": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8,
+            "support": 7.0
+          },
+          "phishing": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.75,
+            "support": 7.0
+          },
+          "social_media_hacking": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.8333333333333334,
+            "support": 7.0
+          },
+          "accuracy": 0.8214285714285714,
+          "macro avg": {
+            "precision": 0.8427579365079365,
+            "recall": 0.8214285714285714,
+            "f1-score": 0.8235004578754579,
+            "support": 56.0
+          },
+          "weighted avg": {
+            "precision": 0.8427579365079365,
+            "recall": 0.8214285714285714,
+            "f1-score": 0.8235004578754579,
+            "support": 56.0
+          }
+        },
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "log_loss": 0.7345935813454442,
+        "brier": 0.3274203886932648,
+        "median_ms": 1.821846499979074,
+        "p95_ms": 2.154288650046965
+      }
+    },
+    "Multinomial NB": {
+      "config": {
+        "trials": [
+          {
+            "features": "word",
+            "alpha": 0.1,
+            "cv_macro_f1": 0.4471017952635599
+          },
+          {
+            "features": "word",
+            "alpha": 1,
+            "cv_macro_f1": 0.43090774965774964
+          },
+          {
+            "features": "char",
+            "alpha": 0.1,
+            "cv_macro_f1": 0.489254093859357
+          },
+          {
+            "features": "char",
+            "alpha": 1,
+            "cv_macro_f1": 0.47557205651245904
+          },
+          {
+            "features": "word+char",
+            "alpha": 0.1,
+            "cv_macro_f1": 0.46822855113296286
+          },
+          {
+            "features": "word+char",
+            "alpha": 1,
+            "cv_macro_f1": 0.4579992311609959
+          }
+        ],
+        "chosen": {
+          "features": "char",
+          "alpha": 0.1,
+          "cv_macro_f1": 0.489254093859357
+        },
+        "calibration": "refit",
+        "validation_log_losses": {
+          "refit": 0.7081071810238518,
+          "fold_ensemble": 0.9011003384251034
+        }
+      },
+      "chosen": {
+        "family": 0.6,
+        "scope": 0.7,
+        "incidents": 56,
+        "probes": 69,
+        "correct": 26,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 30
+      },
+      "grid": [
+        {
+          "family": 0.35,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 45,
+          "wrong": 4,
+          "false_accept": 11,
+          "abstained": 7
+        },
+        {
+          "family": 0.35,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 44,
+          "wrong": 4,
+          "false_accept": 9,
+          "abstained": 8
+        },
+        {
+          "family": 0.35,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 44,
+          "wrong": 4,
+          "false_accept": 7,
+          "abstained": 8
+        },
+        {
+          "family": 0.35,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 3,
+          "false_accept": 5,
+          "abstained": 10
+        },
+        {
+          "family": 0.35,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 37,
+          "wrong": 3,
+          "false_accept": 4,
+          "abstained": 16
+        },
+        {
+          "family": 0.35,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 33,
+          "wrong": 3,
+          "false_accept": 2,
+          "abstained": 20
+        },
+        {
+          "family": 0.35,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 31,
+          "wrong": 3,
+          "false_accept": 2,
+          "abstained": 22
+        },
+        {
+          "family": 0.35,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 24,
+          "wrong": 2,
+          "false_accept": 2,
+          "abstained": 30
+        },
+        {
+          "family": 0.35,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 15,
+          "wrong": 1,
+          "false_accept": 2,
+          "abstained": 40
+        },
+        {
+          "family": 0.35,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 52
+        },
+        {
+          "family": 0.35,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.4,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 44,
+          "wrong": 2,
+          "false_accept": 9,
+          "abstained": 10
+        },
+        {
+          "family": 0.4,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 2,
+          "false_accept": 7,
+          "abstained": 11
+        },
+        {
+          "family": 0.4,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 2,
+          "false_accept": 6,
+          "abstained": 11
+        },
+        {
+          "family": 0.4,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 42,
+          "wrong": 2,
+          "false_accept": 4,
+          "abstained": 12
+        },
+        {
+          "family": 0.4,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 36,
+          "wrong": 2,
+          "false_accept": 3,
+          "abstained": 18
+        },
+        {
+          "family": 0.4,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 32,
+          "wrong": 2,
+          "false_accept": 1,
+          "abstained": 22
+        },
+        {
+          "family": 0.4,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 2,
+          "false_accept": 1,
+          "abstained": 24
+        },
+        {
+          "family": 0.4,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 24,
+          "wrong": 2,
+          "false_accept": 1,
+          "abstained": 30
+        },
+        {
+          "family": 0.4,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 15,
+          "wrong": 1,
+          "false_accept": 1,
+          "abstained": 40
+        },
+        {
+          "family": 0.4,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.4,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.45,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 42,
+          "wrong": 1,
+          "false_accept": 7,
+          "abstained": 13
+        },
+        {
+          "family": 0.45,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 41,
+          "wrong": 1,
+          "false_accept": 5,
+          "abstained": 14
+        },
+        {
+          "family": 0.45,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 41,
+          "wrong": 1,
+          "false_accept": 4,
+          "abstained": 14
+        },
+        {
+          "family": 0.45,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 40,
+          "wrong": 1,
+          "false_accept": 2,
+          "abstained": 15
+        },
+        {
+          "family": 0.45,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 34,
+          "wrong": 1,
+          "false_accept": 1,
+          "abstained": 21
+        },
+        {
+          "family": 0.45,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 1,
+          "false_accept": 0,
+          "abstained": 25
+        },
+        {
+          "family": 0.45,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 1,
+          "false_accept": 0,
+          "abstained": 27
+        },
+        {
+          "family": 0.45,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 22,
+          "wrong": 1,
+          "false_accept": 0,
+          "abstained": 33
+        },
+        {
+          "family": 0.45,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 13,
+          "wrong": 1,
+          "false_accept": 0,
+          "abstained": 42
+        },
+        {
+          "family": 0.45,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.45,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.5,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 39,
+          "wrong": 0,
+          "false_accept": 5,
+          "abstained": 17
+        },
+        {
+          "family": 0.5,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 38,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 18
+        },
+        {
+          "family": 0.5,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 38,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 18
+        },
+        {
+          "family": 0.5,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 37,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 19
+        },
+        {
+          "family": 0.5,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 32,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 24
+        },
+        {
+          "family": 0.5,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 29,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 27
+        },
+        {
+          "family": 0.5,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 27,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 29
+        },
+        {
+          "family": 0.5,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 21,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 35
+        },
+        {
+          "family": 0.5,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 12,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 44
+        },
+        {
+          "family": 0.5,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 53
+        },
+        {
+          "family": 0.5,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.55,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 38,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 18
+        },
+        {
+          "family": 0.55,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 37,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 19
+        },
+        {
+          "family": 0.55,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 37,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 19
+        },
+        {
+          "family": 0.55,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 36,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 20
+        },
+        {
+          "family": 0.55,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 31,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 25
+        },
+        {
+          "family": 0.55,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 28
+        },
+        {
+          "family": 0.55,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 26,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 30
+        },
+        {
+          "family": 0.55,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 20,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 36
+        },
+        {
+          "family": 0.55,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 11,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 45
+        },
+        {
+          "family": 0.55,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 53
+        },
+        {
+          "family": 0.55,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.6,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 36,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 20
+        },
+        {
+          "family": 0.6,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 21
+        },
+        {
+          "family": 0.6,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 21
+        },
+        {
+          "family": 0.6,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 34,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 22
+        },
+        {
+          "family": 0.6,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 29,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 27
+        },
+        {
+          "family": 0.6,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 26,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 30
+        },
+        {
+          "family": 0.6,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 24,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 32
+        },
+        {
+          "family": 0.6,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 18,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 38
+        },
+        {
+          "family": 0.6,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 9,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 47
+        },
+        {
+          "family": 0.6,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.6,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.65,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 28
+        },
+        {
+          "family": 0.65,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 28
+        },
+        {
+          "family": 0.65,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 28,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 28
+        },
+        {
+          "family": 0.65,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 27,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 29
+        },
+        {
+          "family": 0.65,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 22,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 34
+        },
+        {
+          "family": 0.65,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 20,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 36
+        },
+        {
+          "family": 0.65,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 18,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 38
+        },
+        {
+          "family": 0.65,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 12,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 44
+        },
+        {
+          "family": 0.65,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 6,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 50
+        },
+        {
+          "family": 0.65,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.65,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.7,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 33
+        },
+        {
+          "family": 0.7,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 33
+        },
+        {
+          "family": 0.7,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 33
+        },
+        {
+          "family": 0.7,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 22,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 34
+        },
+        {
+          "family": 0.7,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 20,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 36
+        },
+        {
+          "family": 0.7,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 18,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 38
+        },
+        {
+          "family": 0.7,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 16,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 40
+        },
+        {
+          "family": 0.7,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 11,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 45
+        },
+        {
+          "family": 0.7,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 51
+        },
+        {
+          "family": 0.7,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.7,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.75,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 51
+        },
+        {
+          "family": 0.75,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 51
+        },
+        {
+          "family": 0.75,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 51
+        },
+        {
+          "family": 0.75,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 51
+        },
+        {
+          "family": 0.75,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 51
+        },
+        {
+          "family": 0.75,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 51
+        },
+        {
+          "family": 0.75,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.75,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 53
+        },
+        {
+          "family": 0.75,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.75,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.75,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        }
+      ],
+      "validation": {
+        "accuracy": 0.8571428571428571,
+        "classes": {
+          "email_hacking": {
+            "precision": 0.7777777777777778,
+            "recall": 1.0,
+            "f1-score": 0.875,
+            "support": 7.0
+          },
+          "fake_website": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1-score": 0.9333333333333333,
+            "support": 7.0
+          },
+          "financial_fraud": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7692307692307693,
+            "support": 7.0
+          },
+          "identity_theft": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7692307692307693,
+            "support": 7.0
+          },
+          "online_harassment": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 7.0
+          },
+          "other": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8571428571428571,
+            "support": 7.0
+          },
+          "phishing": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8,
+            "support": 7.0
+          },
+          "social_media_hacking": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.8333333333333334,
+            "support": 7.0
+          },
+          "accuracy": 0.8571428571428571,
+          "macro avg": {
+            "precision": 0.8658234126984128,
+            "recall": 0.8571428571428572,
+            "f1-score": 0.8546588827838828,
+            "support": 56.0
+          },
+          "weighted avg": {
+            "precision": 0.8658234126984128,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8546588827838829,
+            "support": 56.0
+          }
+        },
+        "matrix": [
+          [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "log_loss": 0.7081071810238518,
+        "brier": 0.28232544126000897,
+        "median_ms": 2.0469024999556495,
+        "p95_ms": 2.2666120999815575
+      }
+    },
+    "Linear SVM": {
+      "config": {
+        "trials": [
+          {
+            "features": "word",
+            "C": 0.5,
+            "cv_macro_f1": 0.47448246198246197
+          },
+          {
+            "features": "word",
+            "C": 2,
+            "cv_macro_f1": 0.4931160274910275
+          },
+          {
+            "features": "char",
+            "C": 0.5,
+            "cv_macro_f1": 0.5756864050981698
+          },
+          {
+            "features": "char",
+            "C": 2,
+            "cv_macro_f1": 0.5556552244052244
+          },
+          {
+            "features": "word+char",
+            "C": 0.5,
+            "cv_macro_f1": 0.5220200347038582
+          },
+          {
+            "features": "word+char",
+            "C": 2,
+            "cv_macro_f1": 0.5210795196089314
+          }
+        ],
+        "chosen": {
+          "features": "char",
+          "C": 0.5,
+          "cv_macro_f1": 0.5756864050981698
+        },
+        "calibration": "refit",
+        "validation_log_losses": {
+          "refit": 0.7043271360819067,
+          "fold_ensemble": 0.904415670219185
+        }
+      },
+      "chosen": {
+        "family": 0.55,
+        "scope": 0.75,
+        "incidents": 56,
+        "probes": 69,
+        "correct": 24,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 32
+      },
+      "grid": [
+        {
+          "family": 0.35,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 44,
+          "wrong": 4,
+          "false_accept": 10,
+          "abstained": 8
+        },
+        {
+          "family": 0.35,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 4,
+          "false_accept": 8,
+          "abstained": 9
+        },
+        {
+          "family": 0.35,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 4,
+          "false_accept": 7,
+          "abstained": 9
+        },
+        {
+          "family": 0.35,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 41,
+          "wrong": 4,
+          "false_accept": 5,
+          "abstained": 11
+        },
+        {
+          "family": 0.35,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 3,
+          "false_accept": 4,
+          "abstained": 18
+        },
+        {
+          "family": 0.35,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 32,
+          "wrong": 3,
+          "false_accept": 2,
+          "abstained": 21
+        },
+        {
+          "family": 0.35,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 3,
+          "false_accept": 2,
+          "abstained": 23
+        },
+        {
+          "family": 0.35,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 2,
+          "false_accept": 2,
+          "abstained": 31
+        },
+        {
+          "family": 0.35,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 1,
+          "false_accept": 2,
+          "abstained": 41
+        },
+        {
+          "family": 0.35,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 53
+        },
+        {
+          "family": 0.35,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.4,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 44,
+          "wrong": 3,
+          "false_accept": 9,
+          "abstained": 9
+        },
+        {
+          "family": 0.4,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 3,
+          "false_accept": 7,
+          "abstained": 10
+        },
+        {
+          "family": 0.4,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 3,
+          "false_accept": 6,
+          "abstained": 10
+        },
+        {
+          "family": 0.4,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 41,
+          "wrong": 3,
+          "false_accept": 4,
+          "abstained": 12
+        },
+        {
+          "family": 0.4,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 2,
+          "false_accept": 3,
+          "abstained": 19
+        },
+        {
+          "family": 0.4,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 32,
+          "wrong": 2,
+          "false_accept": 1,
+          "abstained": 22
+        },
+        {
+          "family": 0.4,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 2,
+          "false_accept": 1,
+          "abstained": 24
+        },
+        {
+          "family": 0.4,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 1,
+          "false_accept": 1,
+          "abstained": 32
+        },
+        {
+          "family": 0.4,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 42
+        },
+        {
+          "family": 0.4,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 53
+        },
+        {
+          "family": 0.4,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.45,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 43,
+          "wrong": 1,
+          "false_accept": 9,
+          "abstained": 12
+        },
+        {
+          "family": 0.45,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 42,
+          "wrong": 1,
+          "false_accept": 7,
+          "abstained": 13
+        },
+        {
+          "family": 0.45,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 42,
+          "wrong": 1,
+          "false_accept": 6,
+          "abstained": 13
+        },
+        {
+          "family": 0.45,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 41,
+          "wrong": 1,
+          "false_accept": 4,
+          "abstained": 14
+        },
+        {
+          "family": 0.45,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 1,
+          "false_accept": 3,
+          "abstained": 20
+        },
+        {
+          "family": 0.45,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 32,
+          "wrong": 1,
+          "false_accept": 1,
+          "abstained": 23
+        },
+        {
+          "family": 0.45,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 1,
+          "false_accept": 1,
+          "abstained": 25
+        },
+        {
+          "family": 0.45,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 23,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 33
+        },
+        {
+          "family": 0.45,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 42
+        },
+        {
+          "family": 0.45,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 53
+        },
+        {
+          "family": 0.45,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.5,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 37,
+          "wrong": 0,
+          "false_accept": 6,
+          "abstained": 19
+        },
+        {
+          "family": 0.5,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 36,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 20
+        },
+        {
+          "family": 0.5,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 36,
+          "wrong": 0,
+          "false_accept": 4,
+          "abstained": 20
+        },
+        {
+          "family": 0.5,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 21
+        },
+        {
+          "family": 0.5,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 26
+        },
+        {
+          "family": 0.5,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 27,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 29
+        },
+        {
+          "family": 0.5,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 25,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 31
+        },
+        {
+          "family": 0.5,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 19,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 37
+        },
+        {
+          "family": 0.5,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 11,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 45
+        },
+        {
+          "family": 0.5,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.5,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.55,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 36,
+          "wrong": 0,
+          "false_accept": 5,
+          "abstained": 20
+        },
+        {
+          "family": 0.55,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 21
+        },
+        {
+          "family": 0.55,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 35,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 21
+        },
+        {
+          "family": 0.55,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 34,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 22
+        },
+        {
+          "family": 0.55,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 29,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 27
+        },
+        {
+          "family": 0.55,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 26,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 30
+        },
+        {
+          "family": 0.55,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 24,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 32
+        },
+        {
+          "family": 0.55,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 18,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 38
+        },
+        {
+          "family": 0.55,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 10,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 46
+        },
+        {
+          "family": 0.55,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.55,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.6,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 31,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 25
+        },
+        {
+          "family": 0.6,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 26
+        },
+        {
+          "family": 0.6,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 30,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 26
+        },
+        {
+          "family": 0.6,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 29,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 27
+        },
+        {
+          "family": 0.6,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 24,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 32
+        },
+        {
+          "family": 0.6,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 22,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 34
+        },
+        {
+          "family": 0.6,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 20,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 36
+        },
+        {
+          "family": 0.6,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 16,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 40
+        },
+        {
+          "family": 0.6,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 9,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 47
+        },
+        {
+          "family": 0.6,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.6,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.65,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 20,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 36
+        },
+        {
+          "family": 0.65,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 20,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 36
+        },
+        {
+          "family": 0.65,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 20,
+          "wrong": 0,
+          "false_accept": 3,
+          "abstained": 36
+        },
+        {
+          "family": 0.65,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 19,
+          "wrong": 0,
+          "false_accept": 2,
+          "abstained": 37
+        },
+        {
+          "family": 0.65,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 16,
+          "wrong": 0,
+          "false_accept": 1,
+          "abstained": 40
+        },
+        {
+          "family": 0.65,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 42
+        },
+        {
+          "family": 0.65,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 12,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 44
+        },
+        {
+          "family": 0.65,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 8,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 48
+        },
+        {
+          "family": 0.65,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 3,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 53
+        },
+        {
+          "family": 0.65,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.65,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.7,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 42
+        },
+        {
+          "family": 0.7,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 42
+        },
+        {
+          "family": 0.7,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 14,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 42
+        },
+        {
+          "family": 0.7,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 13,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 43
+        },
+        {
+          "family": 0.7,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 10,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 46
+        },
+        {
+          "family": 0.7,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 9,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 47
+        },
+        {
+          "family": 0.7,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 7,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 49
+        },
+        {
+          "family": 0.7,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.7,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.7,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.7,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.75,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 7,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 49
+        },
+        {
+          "family": 0.75,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 7,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 49
+        },
+        {
+          "family": 0.75,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 7,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 49
+        },
+        {
+          "family": 0.75,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 7,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 49
+        },
+        {
+          "family": 0.75,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 6,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 50
+        },
+        {
+          "family": 0.75,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 51
+        },
+        {
+          "family": 0.75,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 52
+        },
+        {
+          "family": 0.75,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 2,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 54
+        },
+        {
+          "family": 0.75,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.75,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 55
+        },
+        {
+          "family": 0.75,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.8,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.85,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.9,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.45,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.5,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.55,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.6,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.65,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.7,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.75,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.8,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.85,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.9,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        },
+        {
+          "family": 0.95,
+          "scope": 0.95,
+          "incidents": 56,
+          "probes": 69,
+          "correct": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "abstained": 56
+        }
+      ],
+      "validation": {
+        "accuracy": 0.8392857142857143,
+        "classes": {
+          "email_hacking": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9230769230769231,
+            "support": 7.0
+          },
+          "fake_website": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1-score": 0.9333333333333333,
+            "support": 7.0
+          },
+          "financial_fraud": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8,
+            "support": 7.0
+          },
+          "identity_theft": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7692307692307693,
+            "support": 7.0
+          },
+          "online_harassment": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.9230769230769231,
+            "support": 7.0
+          },
+          "other": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8,
+            "support": 7.0
+          },
+          "phishing": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.75,
+            "support": 7.0
+          },
+          "social_media_hacking": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.8333333333333334,
+            "support": 7.0
+          },
+          "accuracy": 0.8392857142857143,
+          "macro avg": {
+            "precision": 0.859375,
+            "recall": 0.8392857142857143,
+            "f1-score": 0.8415064102564103,
+            "support": 56.0
+          },
+          "weighted avg": {
+            "precision": 0.859375,
+            "recall": 0.8392857142857143,
+            "f1-score": 0.8415064102564103,
+            "support": 56.0
+          }
+        },
+        "matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "log_loss": 0.7043271360819067,
+        "brier": 0.3085756813781077,
+        "median_ms": 1.24904849997165,
+        "p95_ms": 1.6894104500693174
+      }
+    }
+  }
+}

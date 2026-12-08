@@ -1,20 +1,23 @@
 from datetime import UTC, datetime
-from uuid import uuid4
-from sqlalchemy import select
-from app.models.domain import IncidentField, Provenance
-from app.agent.engine import restore, snapshot, Engine
+from app.models.domain import IncidentField, IncidentStatus, Provenance
+from app.agent.engine import restore, snapshot
 from app.agent.questions import missing, required
 from app.agent.detector import CATEGORIES
+from app.agent.privacy import sanitize, sanitize_tree
 
 FIELDS = ['category', 'description', 'occurredAt', 'timeApprox', 'platform', 'suspects', 'financialLoss', 'actionsTaken']
 
+def utc_iso(value):
+    # SQLite drops the timezone on read; all stored timestamps are UTC.
+    return value.replace(tzinfo=UTC).isoformat() if value.tzinfo is None else value.isoformat()
+
 def represent(incident):
     ctx = restore(incident.conversation_context or {})
-    now = incident.updated_at.isoformat()
+    now = utc_iso(incident.updated_at)
     data = {key: {'value': None, 'provenance': 'system', 'updatedAt': now} for key in FIELDS}
     for key, fact in ctx.facts.items():
         if key in FIELDS:
-            data[key] = {'value': fact.value, 'provenance': 'user', 'updatedAt': now}
+            data[key] = {'value': sanitize_tree(fact.value), 'provenance': 'user', 'updatedAt': now}
     if ctx.category:
         data['category'] = {'value': {'code': ctx.category, 'label': CATEGORIES[ctx.category]},
             'provenance': 'ai_confirmed' if ctx.category_confirmed else 'ai_suggested', 'updatedAt': now}
@@ -22,26 +25,48 @@ def represent(incident):
     req = required(ctx.category)
     progress = {'required': [k for k in req if k in FIELDS], 'completed': [k for k in req if k not in gaps and k in FIELDS], 'percent': round(100*(len(req)-len(gaps))/len(req))}
     state = 'ready_for_review' if not gaps else 'awaiting_confirmation' if ctx.category and not ctx.category_confirmed else 'collecting'
-    proposal = None if not ctx.category else {'category': data['category']['value'], 'confidence': None,
-        'status': 'confirmed' if ctx.category_confirmed else 'proposed', 'rationale': ['Deterministic rules; no ML confidence is available.'], 'alternatives': []}
+    reasons = {
+        "prototype_ml": "Trained on synthetic examples. Please review the category.",
+        "ml_family_rule_subtype": "The model suggested the category family. A keyword identified the subtype.",
+        "user": "Category selected by the user.",
+        "deterministic_rules": "Provisional keyword-based category.",
+    }
+    proposal = None if not ctx.category else {'category': data['category']['value'], 'confidence': ctx.category_confidence,
+        'status': 'confirmed' if ctx.category_confirmed else 'proposed', 'rationale': [reasons.get(ctx.category_method, 'Please review the category.')], 'alternatives': []}
     data.update(id=str(incident.id), reference=incident.reference, version=incident.version,
-        status='ready_for_review' if not gaps else 'collecting', createdAt=incident.created_at.isoformat(), updatedAt=now,
+        status='ready_for_review' if not gaps else 'collecting', createdAt=utc_iso(incident.created_at), updatedAt=now,
         evidence=[], completeness=progress, conversationState=state, nextField=ctx.pending_question,
         classification=proposal, progress={**progress, 'stage': 'review' if not gaps else 'collect'},
         reportReady=not gaps, capabilities={'pdf': False, 'uploads': False})
     return data
 
 def persist_context(db, incident, ctx):
+    previous_facts = (incident.conversation_context or {}).get('facts', {})
     incident.conversation_context = snapshot(ctx)
     incident.version += 1
     incident.updated_at = datetime.now(UTC)
+    incident.status = IncidentStatus.collecting if missing(ctx) else IncidentStatus.ready_for_review
     existing = {f.field_key: f for f in incident.fields}
+    for key in previous_facts.keys() - ctx.facts.keys():
+        if key != 'category' and key in existing:
+            db.delete(existing[key])
     for key, fact in ctx.facts.items():
+        if key == 'category':
+            continue
         field = existing.get(key)
         if field is None:
             field = IncidentField(incident_id=incident.id, field_key=key, provenance=Provenance.user)
             db.add(field)
         field.value = fact.value
+    category = existing.get('category')
+    if ctx.category:
+        if category is None:
+            category = IncidentField(incident_id=incident.id, field_key='category')
+            db.add(category)
+        category.value = {'code': ctx.category, 'label': CATEGORIES[ctx.category]}
+        category.provenance = Provenance.ai_confirmed if ctx.category_confirmed else Provenance.ai_suggested
+    elif category is not None:
+        db.delete(category)
     db.flush()
 
 def response(incident, replies):
@@ -52,4 +77,4 @@ def response(incident, replies):
 
 def message_json(message):
     return {'id': message.client_message_id or str(message.id), 'role': message.role.value,
-            'kind': message.kind.value, 'content': message.content, 'createdAt': message.created_at.isoformat()}
+            'kind': message.kind.value, 'content': sanitize(message.content)[0], 'createdAt': utc_iso(message.created_at)}

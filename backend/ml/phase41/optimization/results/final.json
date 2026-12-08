@@ -1,0 +1,575 @@
+{
+  "checks": {
+    "macro_f1_gain_at_least_0.03": true,
+    "no_class_loses_recall": true,
+    "no_additional_accepted_errors": true,
+    "more_correct_suggestions": true,
+    "external_no_regression": false
+  },
+  "eligible": false,
+  "labels": [
+    "email_hacking",
+    "fake_website",
+    "financial_fraud",
+    "identity_theft",
+    "online_harassment",
+    "other",
+    "phishing",
+    "social_media_hacking"
+  ],
+  "metrics": {
+    "prototype-1": {
+      "accuracy": 0.6041666666666666,
+      "classes": {
+        "email_hacking": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.8,
+          "support": 6.0
+        },
+        "fake_website": {
+          "precision": 0.4444444444444444,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5333333333333333,
+          "support": 6.0
+        },
+        "financial_fraud": {
+          "precision": 0.2222222222222222,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.3333333333333333,
+          "support": 6.0
+        },
+        "identity_theft": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.8,
+          "support": 6.0
+        },
+        "online_harassment": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.8,
+          "support": 6.0
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.5,
+          "support": 6.0
+        },
+        "phishing": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 6.0
+        },
+        "social_media_hacking": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.8,
+          "support": 6.0
+        },
+        "accuracy": 0.6041666666666666,
+        "macro avg": {
+          "precision": 0.8333333333333334,
+          "recall": 0.6041666666666666,
+          "f1-score": 0.6541666666666667,
+          "support": 48.0
+        },
+        "weighted avg": {
+          "precision": 0.8333333333333334,
+          "recall": 0.6041666666666666,
+          "f1-score": 0.6541666666666667,
+          "support": 48.0
+        }
+      },
+      "matrix": [
+        [
+          4,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "log_loss": 1.1688217305569562,
+      "brier": 0.49902390754474607,
+      "median_ms": 2.4880375001430366,
+      "p95_ms": 2.7013630500050567,
+      "decisions": {
+        "incidents": 48,
+        "probes": 12,
+        "correct": 8,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 40
+      },
+      "external": {
+        "incidents": 96,
+        "probes": 160,
+        "correct": 5,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 91
+      },
+      "old_test": {
+        "incidents": 48,
+        "probes": 8,
+        "correct": 7,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 41
+      },
+      "old_external": {
+        "incidents": 30,
+        "probes": 50,
+        "correct": 0,
+        "wrong": 0,
+        "false_accept": 2,
+        "abstained": 30
+      }
+    },
+    "previous-svm": {
+      "accuracy": 0.9166666666666666,
+      "classes": {
+        "email_hacking": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "fake_website": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1-score": 0.8571428571428571,
+          "support": 6.0
+        },
+        "financial_fraud": {
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.7692307692307693,
+          "support": 6.0
+        },
+        "identity_theft": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 6.0
+        },
+        "online_harassment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "phishing": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 6.0
+        },
+        "social_media_hacking": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 6.0
+        },
+        "accuracy": 0.9166666666666666,
+        "macro avg": {
+          "precision": 0.9330357142857143,
+          "recall": 0.9166666666666667,
+          "f1-score": 0.9192057942057943,
+          "support": 48.0
+        },
+        "weighted avg": {
+          "precision": 0.9330357142857143,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.9192057942057942,
+          "support": 48.0
+        }
+      },
+      "matrix": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "log_loss": 0.6310012941557708,
+      "brier": 0.2634269985281055,
+      "median_ms": 2.3486785000841337,
+      "p95_ms": 2.663468650075629,
+      "decisions": {
+        "incidents": 48,
+        "probes": 12,
+        "correct": 35,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 13
+      },
+      "external": {
+        "incidents": 96,
+        "probes": 160,
+        "correct": 45,
+        "wrong": 0,
+        "false_accept": 23,
+        "abstained": 51
+      },
+      "old_test": {
+        "incidents": 48,
+        "probes": 8,
+        "correct": 32,
+        "wrong": 0,
+        "false_accept": 1,
+        "abstained": 16
+      },
+      "old_external": {
+        "incidents": 30,
+        "probes": 50,
+        "correct": 12,
+        "wrong": 0,
+        "false_accept": 11,
+        "abstained": 18
+      }
+    },
+    "optimized": {
+      "accuracy": 0.875,
+      "classes": {
+        "email_hacking": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 6.0
+        },
+        "fake_website": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 6.0
+        },
+        "financial_fraud": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.7272727272727273,
+          "support": 6.0
+        },
+        "identity_theft": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1-score": 0.9230769230769231,
+          "support": 6.0
+        },
+        "online_harassment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "phishing": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.7272727272727273,
+          "support": 6.0
+        },
+        "social_media_hacking": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 6.0
+        },
+        "accuracy": 0.875,
+        "macro avg": {
+          "precision": 0.8904761904761904,
+          "recall": 0.875,
+          "f1-score": 0.8744755244755245,
+          "support": 48.0
+        },
+        "weighted avg": {
+          "precision": 0.8904761904761905,
+          "recall": 0.875,
+          "f1-score": 0.8744755244755243,
+          "support": 48.0
+        }
+      },
+      "matrix": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "log_loss": 0.6292044369493505,
+      "brier": 0.2565569875889951,
+      "median_ms": 2.1932950000973506,
+      "p95_ms": 2.4596672500820205,
+      "decisions": {
+        "incidents": 48,
+        "probes": 12,
+        "correct": 26,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 22
+      },
+      "external": {
+        "incidents": 96,
+        "probes": 160,
+        "correct": 1,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 95
+      },
+      "old_test": {
+        "incidents": 48,
+        "probes": 8,
+        "correct": 19,
+        "wrong": 0,
+        "false_accept": 1,
+        "abstained": 29
+      },
+      "old_external": {
+        "incidents": 30,
+        "probes": 50,
+        "correct": 1,
+        "wrong": 0,
+        "false_accept": 0,
+        "abstained": 29
+      }
+    }
+  },
+  "selection_sha256": "0badb10c9ca1b5d9f4312dcfb9c45c81783cbe4cfdd09ac9f35448de7a76663d"
+}

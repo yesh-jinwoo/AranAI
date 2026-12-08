@@ -1,0 +1,61 @@
+label	language	text
+financial_fraud	en	The payment history shows a midnight toll payment. My car and card were both at home.
+financial_fraud	en	I handed over a booking deposit for an investment consultation and they emptied the rest of my wallet.
+financial_fraud	ta	என்னிடம் அட்டை இருக்கும்போதே வேறு மாவட்டத்தில் என் பணம் எடுக்கப்பட்டிருக்கிறது
+financial_fraud	ta	வீட்டிலிருந்து வேலை செய்யலாம் என்று பதிவு கட்டணம் வாங்கியவர் பிறகு தொடர்பில் இல்லை
+financial_fraud	tanglish	Naa endha recharge um pannala aana bank la moonu debit kaatuthu
+financial_fraud	tanglish	Bonus return kedaikkumnu savings kuduthen agent phone switch off
+phishing	en	A supposed HR officer sent a benefits renewal form that asks for my email password.
+phishing	en	The message says my toll account is blocked and links to a payment page with a different domain.
+phishing	ta	வங்கி மேலாளர் என்று ஒருவர் பேசி என் கைபேசிக்கு வந்த ரகசியக் குறியீட்டைக் கேட்டார்
+phishing	ta	நூலக அட்டை காலாவதியாகிவிட்டதாக ஒரு இணைப்பில் என் உள்நுழைவு விவரம் கேட்கிறார்கள்
+phishing	tanglish	Parcel return aagum nu bayamuruthi link la PIN kekkuraanga
+phishing	tanglish	Support team nu oru SMS vandhirukku username type panna solraanga
+email_hacking	en	My mail account now copies my correspondence to a forwarding address in another country.
+email_hacking	en	The mailbox says I approved a device overnight and there are replies to clients I didn't send.
+email_hacking	ta	என் மின்னஞ்சலில் நான் உருவாக்காத தானியங்கி பதில் எல்லோருக்கும் செல்கிறது
+email_hacking	ta	அஞ்சல் பெட்டியின் மீட்பு முகவரி மாறி என் பழைய கடவுச்சொல் வேலை செய்யவில்லை
+email_hacking	tanglish	Gmail settings la unknown delegate irukku mails avarum padikkiraaru
+email_hacking	tanglish	Mail anuppina madhiri sent folder la kaatudhu naa net la illa
+social_media_hacking	en	My public Instagram page advertised a giveaway without me and the recovery phone changed.
+social_media_hacking	en	My friends saw private messages from my social profile after somebody disabled my login.
+social_media_hacking	ta	முகநூல் பக்கத்தின் உரிமையாளராக வேறு பெயர் தெரிகிறது எனது உரிமை நீக்கப்பட்டது
+social_media_hacking	ta	என் சமூக வலைதளக் கணக்கிலிருந்து எனக்குத் தெரியாமல் பலருக்கு அழைப்புகள் சென்றன
+social_media_hacking	tanglish	Insta handle mathitaanga naa post panradhu munnadiye new story irukku
+social_media_hacking	tanglish	Facebook group ah en id lendhu stranger manage panraaru
+identity_theft	en	A mobile operator wrote to me about SIM cards registered using a photocopy of my ID.
+identity_theft	en	The relief fund application has my name and face but someone else's signature.
+identity_theft	ta	என் ஆவண நகலைக் காட்டி தெரியாத ஒருவர் வாகனக் கடன் பெற்றிருக்கிறார்
+identity_theft	ta	என் படத்துடன் இன்னொரு கணக்கு என் உறவினர்களிடம் என்னைப் போல் பேசுகிறது
+identity_theft	tanglish	En peyar use panni company loan sign pannirukaanga enakku sambandham illa
+identity_theft	tanglish	En photo vechu dating app la naan dhaan nu vera aal pesuraar
+online_harassment	en	A spectator posts threats against me every time I start my livestream.
+online_harassment	en	Someone is demanding an interview and threatening to release private photos unless I agree.
+online_harassment	ta	என்னுடன் பேச மறுத்ததால் தினமும் இணையத்தில் என் குடும்பத்தினரை இழிவுபடுத்துகிறார்
+online_harassment	ta	என் வீட்டின் முகவரியை வெளியிடுவேன் என்று தொடர்ந்து மிரட்டல் வருகிறது
+online_harassment	tanglish	Mute pannalum personal pics share panniduven nu miratturaan
+online_harassment	tanglish	Gaming chat la enna mattum target panni daily abuse panraanga
+fake_website	en	I paid for refurbished speakers on a shop's page. The parcel contained torn cloth and the seller blocked me.
+fake_website	en	The online plant nursery took my order then deleted its storefront and all tracking details.
+fake_website	ta	இணையத்தில் வாங்கிய கைக்கடிகாரத்துக்குப் பதிலாக கல் வந்தது கடை முகவரியும் பொய்
+fake_website	ta	விழா நுழைவுச்சீட்டு விற்ற தளத்தில் கொடுத்த பதிவு எண்ணை அரங்கம் ஏற்கவில்லை
+fake_website	tanglish	Online la mixer order pannen payment apram shop page missing
+fake_website	tanglish	Second hand camera deal pesi advance kuduthen seller listing delete pannitaru
+other	en	The neighbourhood association's website now displays a stranger's banner across every page.
+other	en	Our design files are unreadable and the desktop demands cryptocurrency for a key.
+other	ta	எங்கள் அலுவலகக் கோப்புகளை மறையாக்கம் செய்து மீட்க பணம் கேட்கிறார்கள்
+other	ta	அனுமதி இல்லாமல் பள்ளிக் கணினியிலிருந்து மாணவர் தரவுகள் நகல் எடுக்கப்பட்டன
+other	tanglish	System la ellaa folders um lock aachu payment note mattum theriyudhu
+other	tanglish	Team website logo replace panni public page la vera content pottutaanga
+clarify	en	I paid my landlord twice myself. Is there a reversal form?
+clarify	en	I am giving a talk on identity theft and need a plain language definition.
+clarify	en	My game has frozen at the start screen. Is the server down for everyone?
+clarify	en	I can see the normal direct debit I set up. How do I move its date?
+clarify	en	Our package arrived safely but the gift receipt is missing.
+clarify	en	A missing parcel and a strange login happened on the same day. I have no details for either.
+clarify	ta	என் சம்பளக் கணக்கிற்கு அட்டை வழங்க எவ்வளவு காலம் தேவை
+clarify	ta	அஞ்சல் பெட்டி நிறைந்துவிட்டது பழைய கடிதங்களைச் சேமிப்பது எப்படி
+clarify	tanglish	Naan thappa amount enter panniten receipt cancel panna mudiyuma
+clarify	tanglish	Office class ku phishing pathi short explanation venum
+clarify	en	The screenshot just says error. I don't know what service it came from.
+clarify	en	What time does the post office close on Saturday?

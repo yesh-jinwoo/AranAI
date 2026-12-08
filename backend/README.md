@@ -1,8 +1,10 @@
 # ARAN AI backend
 
+Phase 4 adds local trained classification to the conversation routes. See the [training and test commands](ml/README.md) and [evaluation report](ml/evaluation/REPORT.md).
+
 Phase 3 adds anonymous session ownership, persistent deterministic conversations,
 incident editing, history, progress, deletion and retry protection. Evidence processing,
-PDFs, trained classification and external LLMs remain deferred. See PROJECT_CONTEXT.md
+PDFs and external LLMs remain deferred. See PROJECT_CONTEXT.md
 at the repository root for module responsibilities, state transitions and limitations.
 
 For isolated PostgreSQL verification (never point tests at a database containing user data):

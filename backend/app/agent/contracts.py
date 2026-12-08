@@ -1,4 +1,4 @@
-"""Replaceable analysis interfaces; Phase 3 produces no ML probabilities."""
+"""Shared conversation contracts for rules, trained suggestions, and user corrections."""
 
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -33,6 +33,7 @@ class CategorySuggestion:
     candidates: tuple[str, ...]
     reasons: tuple[str, ...] = ()
     method: str = "deterministic_rules"
+    confidence: float | None = None
 
 
 class CategoryDetector(Protocol):
@@ -49,6 +50,8 @@ class Context:
     facts: dict[str, Fact] = field(default_factory=dict)
     category: str | None = None
     category_confirmed: bool = False
+    category_method: str = "deterministic_rules"
+    category_confidence: float | None = None
     pending_question: str | None = None
     asked_questions: list[str] = field(default_factory=list)
     guidance_given: set[str] = field(default_factory=set)

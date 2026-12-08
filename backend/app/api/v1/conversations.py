@@ -5,12 +5,12 @@ from pydantic import Field
 from sqlalchemy import select, func, delete
 from sqlalchemy.orm import Session
 from app.db.session import get_session
-from app.models.domain import Incident, Message, MessageRole, MessageKind
+from app.models.domain import AnonymousSession, Incident, Message, MessageRole, MessageKind
 from app.schemas.common import APIModel
 from app.schemas.incidents import CreateIncidentRequest, CategoryCode
 from app.services.ownership import owner
 from app.services.conversations import represent, persist_context, response, message_json
-from app.agent.engine import restore, Engine
+from app.agent.engine import restore
 from app.agent.privacy import sanitize, sanitize_tree
 from app.agent.contracts import Fact, AnswerStatus
 
@@ -25,16 +25,18 @@ class Confirmation(APIModel):
     category: CategoryCode
     confirmedByUser: bool
 
-def access(db, request, res, incident_id=None):
-    session = owner(db, request, res)
+def access(db, request, res, incident_id=None, create_session=False):
+    session = owner(db, request, res, create=create_session)
     if incident_id is None: return session
+    if session is None: raise HTTPException(404)
     item = db.scalar(select(Incident).where(Incident.id == incident_id, Incident.owner_session_id == session.id).with_for_update())
     if item is None: raise HTTPException(404)
     return item
 
 @router.post('', status_code=201)
 def create(body: CreateIncidentRequest, request: Request, res: Response, db: Session = Depends(get_session)):
-    session = access(db, request, res)
+    session = access(db, request, res, create_session=True)
+    db.execute(select(AnonymousSession.id).where(AnonymousSession.id == session.id).with_for_update())
     if db.scalar(select(func.count()).select_from(Incident).where(Incident.owner_session_id == session.id)) >= 100:
         raise HTTPException(429)
     item = Incident(owner_session_id=session.id, reference='ARAN-'+uuid4().hex[:16], conversation_context={})
@@ -47,7 +49,7 @@ def create(body: CreateIncidentRequest, request: Request, res: Response, db: Ses
 @router.get('')
 def history(request: Request, res: Response, db: Session = Depends(get_session)):
     session = access(db, request, res)
-    items = db.scalars(select(Incident).where(Incident.owner_session_id == session.id).order_by(Incident.updated_at.desc())).all()
+    items = [] if session is None else db.scalars(select(Incident).where(Incident.owner_session_id == session.id).order_by(Incident.updated_at.desc())).all()
     return {'items': [represent(x) for x in items], 'page': 1, 'pageSize': 100, 'total': len(items)}
 
 @router.get('/{incident_id}')
@@ -61,18 +63,22 @@ def messages(incident_id: UUID, request: Request, res: Response, db: Session = D
     items = db.scalars(select(Message).where(Message.incident_id == incident_id).order_by(Message.created_at, Message.id)).all()
     return {'items': [message_json(m) for m in items]}
 
-def process(db, item, text, key=None, confirm=None):
+def process(agent, db, item, text, key=None, confirm=None):
     received_at = datetime.now(UTC)
     clean, redacted = sanitize(text)
     if key:
         previous = db.scalar(select(Message).where(Message.incident_id == item.id, Message.client_message_id == key))
         if previous:
-            if previous.content != clean: raise HTTPException(409)
-            return previous.turn_result
+            if sanitize(previous.content)[0] != clean or previous.turn_result is None:
+                raise HTTPException(409)
+            # Return the original replies with today's incident state, not a stale snapshot.
+            result = response(item, sanitize_tree(previous.turn_result['messages']))
+            result['userMessage'] = {'id': key, 'content': clean}
+            return result
     count = db.scalar(select(func.count()).select_from(Message).where(Message.incident_id == item.id, Message.created_at > datetime.now(UTC)-timedelta(minutes=1)))
     if count >= 60: raise HTTPException(429)
     ctx = restore(item.conversation_context or {})
-    notices = Engine().turn(ctx, clean, key or str(uuid4()), confirm)
+    notices = agent.turn(ctx, clean, key or str(uuid4()), confirm)
     if redacted: notices.insert(0, 'Sensitive values were removed. Please do not share credentials, tokens, or recovery codes.')
     persist_context(db, item, ctx)
     replies = []
@@ -83,7 +89,8 @@ def process(db, item, text, key=None, confirm=None):
         replies.append(message_json(msg))
     result = response(item, replies)
     if key:
-        user = Message(incident_id=item.id, role=MessageRole.user, kind=MessageKind.text, content=clean, client_message_id=key, turn_result=result, created_at=received_at)
+        user = Message(incident_id=item.id, role=MessageRole.user, kind=MessageKind.text, content=clean,
+                       client_message_id=key, turn_result={'messages': replies}, created_at=received_at)
         db.add(user)
         result['userMessage'] = {'id': key, 'content': clean}
     db.commit()
@@ -91,12 +98,12 @@ def process(db, item, text, key=None, confirm=None):
 
 @router.post('/{incident_id}/messages')
 def send(incident_id: UUID, body: Turn, request: Request, res: Response, db: Session = Depends(get_session)):
-    return process(db, access(db, request, res, incident_id), body.content, body.clientMessageId)
+    return process(request.app.state.agent, db, access(db, request, res, incident_id), body.content, body.clientMessageId)
 
 @router.post('/{incident_id}/classification/confirm')
 def confirm(incident_id: UUID, body: Confirmation, request: Request, res: Response, db: Session = Depends(get_session)):
     if not body.confirmedByUser: raise HTTPException(422)
-    return process(db, access(db, request, res, incident_id), '', confirm=body.category)
+    return process(request.app.state.agent, db, access(db, request, res, incident_id), '', confirm=body.category)
 
 @router.patch('/{incident_id}')
 def edit(incident_id: UUID, request: Request, res: Response, body: dict, db: Session = Depends(get_session)):
@@ -115,10 +122,17 @@ def edit(incident_id: UUID, request: Request, res: Response, body: dict, db: Ses
     if expected is not None and expected != str(item.version): raise HTTPException(409)
     ctx = restore(item.conversation_context or {})
     for key, value in edit.model_dump(mode='json', exclude_unset=True).items():
-        if key == 'category' and value:
-            ctx.category, ctx.category_confirmed = value['code'], True
+        if key == 'category':
+            ctx.category = value['code'] if value else None
+            ctx.category_confirmed = bool(value)
+            ctx.category_method, ctx.category_confidence = "user", None
+            ctx.facts.pop(key, None)
+            continue
+        if value is None or value == '' or value == []:
+            ctx.facts.pop(key, None)
+            continue
         ctx.facts[key] = Fact(value, AnswerStatus.PROVIDED, 'user-edit')
-    Engine().turn(ctx, '', 'user-edit')
+    request.app.state.agent.turn(ctx, '', 'user-edit')
     persist_context(db, item, ctx)
     result = represent(item)
     db.commit()

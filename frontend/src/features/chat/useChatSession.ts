@@ -128,7 +128,12 @@ export function useChatSession(incidentId: string) {
 
   const applyTurn = useCallback((turn: ChatTurnResult) => {
     setMessages((previous) => [...previous.map(m => m.id === turn.userMessage?.id ? { ...m, content: turn.userMessage.content } : m), ...turn.messages.filter(m => !previous.some(p => p.id === m.id))]);
-    setIncident((previous) => (previous ? env.isMock ? mergeIncident(previous, turn.incidentPatch) : { ...previous, ...turn.incidentPatch } : previous));
+    setIncident(previous => {
+      if (!previous) return previous;
+      if (env.isMock) return mergeIncident(previous, turn.incidentPatch);
+      if ((turn.incidentPatch.version ?? 0) < previous.version) return previous;
+      return { ...previous, ...turn.incidentPatch };
+    });
     setClassification(turn.classification);
     setSendError(null);
   }, []);
@@ -234,7 +239,7 @@ export function useChatSession(incidentId: string) {
   return {
     incident,
     messages,
-    classification,
+    classification: env.isMock ? classification : incident?.classification ?? null,
     progress,
     conversationState,
     pendingField,

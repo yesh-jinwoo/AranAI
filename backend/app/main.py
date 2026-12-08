@@ -9,12 +9,17 @@ from app.core.config import Settings, get_settings
 from app.core.errors import error_response, http_exception_handler, unhandled_exception_handler, validation_exception_handler
 from app.db.session import configure_database
 from app.schemas.common import HealthResponse
+from app.agent.engine import Engine
+from app.ml.classifier import load_detector
+from app.services.ownership import SessionCreationLimit
 from sqlalchemy.exc import SQLAlchemyError
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings(); configure_database(settings.database_url)
     app = FastAPI(title="ARAN AI API", version="0.1.0", docs_url="/docs" if settings.debug else None, redoc_url=None)
+    app.state.agent = Engine(detector=load_detector())
     app.state.settings = settings
+    app.state.session_creation_limit = SessionCreationLimit()
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_allowed_origins), allow_credentials=True, allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Accept", "Authorization", "Content-Type", "X-CSRF-Token"])
     @app.middleware("http")
     async def body_limit(request: Request, call_next: Callable[[Request], Awaitable[JSONResponse]]):

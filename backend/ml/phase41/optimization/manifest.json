@@ -1,0 +1,126 @@
+{
+  "sha256": "e195680ad34ca23537ef1d6f63f2205a3f18df2fda5dc5bd722feca8af7438a6",
+  "sources": {
+    "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+    "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/train.csv": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b"
+  },
+  "baseline_rows": 578,
+  "retired": 228,
+  "exclusions": {
+    "fake_website-09": "Delayed clothing delivery alone gives no evidence of a bogus seller.",
+    "financial_fraud-08": "A balance falling after a QR payment does not establish deception.",
+    "email_hacking-06": "Read/deleted mail lacks attribution to an unauthorized person.",
+    "phishing-07": "A QR sign-in page by itself does not establish a lure."
+  },
+  "easy_negatives_removed": 55,
+  "mixed_intent_exclusions": [
+    "clinc-train-replacement_card_duration-1303",
+    "clinc-train-replacement_card_duration-1304",
+    "clinc-train-replacement_card_duration-1316",
+    "clinc-train-replacement_card_duration-1317"
+  ],
+  "filtered": {
+    "support privacy/empty": 1,
+    "clinc-finance overlap": 33,
+    "bank-fresh overlap": 19
+  },
+  "external_intents": {
+    "cash_withdrawal_not_recognised": 32,
+    "exchange_rate": 32,
+    "card_payment_fee_charged": 32,
+    "card_payment_not_recognised": 32,
+    "card_about_to_expire": 32,
+    "cancel_transfer": 32,
+    "direct_debit_payment_not_recognised": 32,
+    "card_arrival": 32
+  },
+  "splits": [
+    {
+      "split": "external",
+      "source": "bank-fresh",
+      "count": 256
+    },
+    {
+      "split": "test",
+      "source": "fresh",
+      "count": 60
+    },
+    {
+      "split": "train",
+      "source": "cases",
+      "count": 64
+    },
+    {
+      "split": "train",
+      "source": "clinc",
+      "count": 54
+    },
+    {
+      "split": "train",
+      "source": "clinc-finance",
+      "count": 172
+    },
+    {
+      "split": "train",
+      "source": "incidents",
+      "count": 92
+    },
+    {
+      "split": "train",
+      "source": "probes",
+      "count": 10
+    },
+    {
+      "split": "train",
+      "source": "support",
+      "count": 30
+    },
+    {
+      "split": "validation",
+      "source": "cases",
+      "count": 24
+    },
+    {
+      "split": "validation",
+      "source": "clarify",
+      "count": 8
+    },
+    {
+      "split": "validation",
+      "source": "clinc-finance",
+      "count": 44
+    },
+    {
+      "split": "validation",
+      "source": "incidents",
+      "count": 32
+    },
+    {
+      "split": "validation",
+      "source": "probes",
+      "count": 7
+    },
+    {
+      "split": "validation",
+      "source": "support",
+      "count": 10
+    }
+  ],
+  "languages": {
+    "en": 724,
+    "tanglish": 72,
+    "ta": 67
+  },
+  "labels": {
+    "clarify": 507,
+    "financial_fraud": 128,
+    "social_media_hacking": 33,
+    "online_harassment": 33,
+    "identity_theft": 33,
+    "other": 33,
+    "phishing": 32,
+    "email_hacking": 32,
+    "fake_website": 32
+  }
+}

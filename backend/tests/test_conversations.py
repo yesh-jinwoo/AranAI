@@ -93,7 +93,7 @@ def test_ownership_privacy_retry_and_delete(app):
 def test_context_correction_skip_and_confirmation(app):
     with TestClient(app) as client:
         incident = start(client)
-        assert send(client, incident, 'UPI fraud yesterday evening on Google Pay, 5000 rupees without my permission').status_code == 200
+        assert send(client, incident, 'UPI fraud yesterday evening on Google Pay, 5000 rupees transferred without my permission').status_code == 200
         r = client.post(f'/api/v1/incidents/{incident}/classification/confirm', json={'category': 'upi_fraud', 'confirmedByUser': True})
         assert r.status_code == 200, r.text
         assert r.json()['nextField'] == 'suspects'
@@ -126,3 +126,85 @@ def test_ambiguous_invalid_and_untrusted(app):
             assert send(client, incident, text).status_code == 200
         assert client.get(f'/api/v1/incidents/{incident}').status_code == 200
         assert client.post('/api/v1/incidents', json={'source': 'web'}, headers={'origin': 'https://untrusted.example'}).status_code == 403
+
+
+def test_password_without_separator_is_absent_from_storage_and_responses(app):
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+    from app.db.session import get_engine
+    from app.models.domain import Incident, IncidentField, Message
+
+    marker = 'synthetic-sensitive-712'
+    with TestClient(app) as client:
+        incident = start(client)
+        result = send(client, incident, f'UPI fraud. My password {marker}', 'privacy-check')
+        assert result.status_code == 200
+        assert marker not in result.text
+        assert 'Sensitive values were removed' in result.text
+        assert marker not in client.get(f'/api/v1/incidents/{incident}/messages').text
+    with Session(get_engine()) as db:
+        assert all(marker not in str(m.content) + str(m.turn_result) for m in db.scalars(select(Message)))
+        assert all(marker not in str(i.conversation_context) for i in db.scalars(select(Incident)))
+        assert all(marker not in str(f.value) for f in db.scalars(select(IncidentField)))
+
+
+def test_confirmed_category_survives_unrelated_followup_and_can_be_changed(app):
+    with TestClient(app) as client:
+        incident = start(client)
+        path = f'/api/v1/incidents/{incident}/classification/confirm'
+        send(client, incident, 'My Gmail account was hacked')
+        client.post(path, json={'category': 'email_hacking', 'confirmedByUser': True})
+        result = send(client, incident, 'An old Instagram account was hacked too').json()
+        assert result['classification']['category']['code'] == 'email_hacking'
+        assert result['classification']['status'] == 'confirmed'
+        result = client.post(path, json={'category': 'social_media_hacking', 'confirmedByUser': True}).json()
+        assert result['classification']['category']['code'] == 'social_media_hacking'
+
+
+@pytest.mark.parametrize('text', ['I requested 5000 rupees but did not lose that', 'They demanded 5000 rupees', 'I lost either 5000 rupees or 6000 rupees'])
+def test_uncertain_amount_is_not_recorded_as_loss(app, text):
+    with TestClient(app) as client:
+        incident = start(client)
+        result = send(client, incident, f'UPI fraud. {text}').json()
+        assert result['incidentPatch']['financialLoss']['value'] is None
+
+
+def test_old_retry_returns_latest_state_with_original_replies(app):
+    with TestClient(app) as client:
+        incident = start(client)
+        original = send(client, incident, 'UPI fraud, I lost 5000 rupees', 'initial').json()
+        latest = send(client, incident, 'Actually it was 4500 rupees').json()
+        replay = send(client, incident, 'UPI fraud, I lost 5000 rupees', 'initial').json()
+        assert replay['messages'] == original['messages']
+        assert replay['incidentPatch'] == latest['incidentPatch']
+
+
+def test_clearing_incident_fields_reopens_questions(app):
+    with TestClient(app) as client:
+        incident = start(client)
+        path = f'/api/v1/incidents/{incident}'
+        send(client, incident, 'I lost 5000 rupees to UPI fraud yesterday')
+        client.post(path+'/classification/confirm', json={'category':'upi_fraud', 'confirmedByUser':True})
+        result = client.patch(path, json={'category': None, 'description': None})
+        assert result.status_code == 200
+        assert result.json()['classification'] is None
+        assert result.json()['description']['value'] is None
+        assert result.json()['nextField'] == 'category'
+
+
+def test_anonymous_reads_do_not_issue_sessions_and_creation_is_limited(app):
+    from sqlalchemy import func, select
+    from sqlalchemy.orm import Session
+    from app.db.session import get_engine
+    from app.models.domain import AnonymousSession
+
+    with TestClient(app) as client:
+        assert client.get('/api/v1/incidents').json()['items'] == []
+        assert not client.cookies
+        with Session(get_engine()) as db:
+            assert db.scalar(select(func.count()).select_from(AnonymousSession)) == 0
+        for _ in range(20):
+            client.cookies.clear()
+            start(client)
+        client.cookies.clear()
+        assert client.post('/api/v1/incidents', json={'source': 'web'}).status_code == 429

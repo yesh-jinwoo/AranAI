@@ -1,7 +1,15 @@
 # ARAN AI — Cyber Crime Reporting Assistant
 
-Phase 3 update: real conversations now run in API mode and persist in PostgreSQL.
-Anonymous session cookies control access. The deterministic engine supports category
+## Phase 4.1 verification and release decision
+
+The deployed classifier remains `prototype-1`. Three offline candidates trained on an expanded multilingual corpus. The validation-winning Linear SVM improved held-out synthetic macro-F1 from 0.698 to 0.876, but accepted 11 of 50 routine external banking prompts versus two for the incumbent. It failed the promotion criteria. Live category clarification, mistaken-payment routing and verification-code filtering were updated independently. The [Phase 4.1 guide](backend/ml/phase41/README.md) records data provenance, metrics, reproduction commands, the verified rollback bundle and the official-source manifest.
+
+## Current release — Phase 4
+
+FastAPI now loads a local sigmoid-calibrated Logistic Regression classifier for the eight incident families. The prototype learned word and character TF-IDF features from 96 synthetic training cases. On 40 fresh synthetic test cases it achieved 0.872 forced-choice macro-F1. Its conservative threshold proposed six categories and requested clarification for the other 34. See the [training, provenance and reproduction guide](backend/ml/README.md) and [model comparison and confusion matrix](backend/ml/evaluation/REPORT.md).
+
+Real conversations run in API mode and persist in PostgreSQL.
+Anonymous session cookies control access. The conversation engine supports category
 confirmation, follow-up questions, corrections, unknown/skipped answers, and deletion.
 See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the implemented architecture,
 test results and limitations. Earlier demo/PDF descriptions below describe mock mode;
@@ -290,7 +298,7 @@ Currently implemented Phase 2 endpoints:
 
 ## Limitations and Future Improvements
 
-- **Mock Backend Mode:** The frontend defaults to `VITE_DATA_SOURCE=mock` because the backend incident/chat/evidence/report workflow endpoints are not yet exposed (deferred to Phase 3+).
+- **Mock Backend Mode:** Set `VITE_DATA_SOURCE=mock` explicitly to use the browser demo. API mode is the default for live incident and chat routes. Evidence uploads and report generation remain deferred.
 - **PDF Export:** PDF generation currently uses the browser's native print dialog (`window.print()` with an `@media print` A4 stylesheet) rather than a server-rendered PDF binary.
 - **No Authentication:** User accounts and session-token authentication are not yet implemented.
 - **Evidence Persistence:** Browser `blob:` preview URLs expire on page reload in mock mode; production deployment will require object storage (e.g., S3/GCS) with short-lived signed URLs.

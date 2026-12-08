@@ -24,7 +24,7 @@ def test_postgres_concurrency_restart_and_rollback():
         def submit(_):
             with TestClient(app) as worker:
                 worker.cookies.update(cookies)
-                return send(worker, incident, 'UPI fraud yesterday 5000 rupees', 'same-request')
+                return send(worker, incident, 'UPI fraud yesterday: lost 5000 rupees', 'same-request')
         with ThreadPoolExecutor(max_workers=4) as pool:
             replies = list(pool.map(submit, range(4)))
         assert all(r.status_code == 200 for r in replies)
@@ -47,3 +47,26 @@ def test_postgres_concurrency_restart_and_rollback():
         assert client.delete(f'/api/v1/incidents/{incident}').status_code == 204
         with Session(get_engine()) as db:
             assert not db.scalars(select(Message).where(Message.incident_id == uuid.UUID(incident))).all()
+
+
+def test_distinct_concurrent_turns_preserve_both_facts():
+    app = create_app(Settings(database_url=URL))
+    with TestClient(app) as client:
+        incident = start(client)
+        cookies = dict(client.cookies)
+        def submit(payload):
+            key, content = payload
+            with TestClient(app) as worker:
+                worker.cookies.update(cookies)
+                return send(worker, incident, content, key)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            replies = list(pool.map(submit, [
+                ('parallel-loss', 'UPI fraud: lost 5000 rupees'),
+                ('parallel-date', 'UPI fraud: yesterday on Google Pay'),
+            ]))
+        assert all(reply.status_code == 200 for reply in replies)
+        saved = client.get(f'/api/v1/incidents/{incident}').json()
+        assert saved['version'] == 3
+        assert saved['financialLoss']['value']['amount'] == 5000
+        assert saved['platform']['value'] == 'Google Pay'
+        assert saved['occurredAt']['value']

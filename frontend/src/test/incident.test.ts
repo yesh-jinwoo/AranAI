@@ -70,6 +70,14 @@ describe('Privacy and Sensitive Data Protection', () => {
     expect(detectSensitiveInput('I lost 5000 rupees yesterday on Google Pay.')).toBeNull();
   });
 
+  it('warns and redacts disclosed verification codes including separated digits', () => {
+    for (const value of ['482937', '482-937']) {
+      const text = `My one-time verification code is: ${value}`;
+      expect(detectSensitiveInput(text)?.kind).toBe('otp');
+      expect(redactSensitive(text)).not.toContain(value);
+    }
+  });
+
   it('redacts sensitive information in reports', () => {
     const textWithCard = 'Transaction from 4111222233334444 on yesterday.';
     const redactedCard = redactSensitive(textWithCard);

@@ -1,6 +1,22 @@
 # ARAN AI — Project Context
 
-## Phase 3 implementation
+The [subsequent optimization audit](backend/ml/phase41/optimization/README.md) retained the deployed model. The offline Naive Bayes candidate passed four of five original checks but accepted only one of 96 fresh disputed-payment examples, below the incumbent’s five.
+
+## Phase 4.1 verification and release decision
+
+The deployed classifier remains `prototype-1`. Three offline candidates trained on an expanded multilingual corpus. The validation-winning Linear SVM improved held-out synthetic macro-F1 from 0.698 to 0.876, but accepted 11 of 50 routine external banking prompts versus two for the incumbent. It failed the promotion criteria. Live category clarification, mistaken-payment routing and verification-code filtering were updated independently. The [Phase 4.1 guide](backend/ml/phase41/README.md) records data provenance, metrics, reproduction commands, the verified rollback bundle and the official-source manifest.
+
+## Phase 4 implementation
+
+The agent now loads the bundled classifier at FastAPI startup. After ownership checks, redaction and context restoration, the orchestrator calls the detector on an incident description or category clarification. User confirmations and ordinary field answers bypass prediction. An accepted suggestion passes to the existing questions and confirmation flow. The existing JSON context holds the method and optional family probability. No schema migration, new endpoint or environment variable was added.
+
+The training corpus contains 200 AI-authored synthetic incidents in eight balanced families, including 96 training, 32 validation, 32 retired pilot and 40 fresh final cases. Another 28 examples assess clarification behavior. Training uses word and character TF-IDF, three-fold stratified tuning and out-of-fold sigmoid calibration. Validation macro-F1 selected Logistic Regression (0.908) over Linear SVM (0.874) and Multinomial NB (0.808). Model, dataset version, runtime versions, hyperparameters and digest are recorded with the release.
+
+On the final synthetic test, forced-choice macro-F1 was 0.872. At the validation-selected 0.70 threshold, only six of 40 incidents received suggestions, all six correct. Two of 12 clarification probes incorrectly received suggestions. Real-world performance and mixed-language generalization remain unknown. A missing or damaged release uses keyword rules. Safety cues and user confirmation remain independent of model availability.
+
+Phase 4 verification passed 101 backend tests (including all 77 previous tests) on an isolated PostgreSQL 16 instance, 22 frontend tests, a frontend production build and a live HTTP create/classify/reload/delete check. The implementation supports Phase 5 prototype development. The [reproduction guide](backend/ml/README.md) and [evaluation report](backend/ml/evaluation/REPORT.md) contain the commands, labelling policy, model comparison, confusion matrix and limitations.
+
+## Phase 3 implementation (historical)
 
 Progress checklist:
 - [x] A: Cookie session ownership, origin checks, redaction and authorization tests.
@@ -11,10 +27,20 @@ Progress checklist:
 - [x] F: API-mode frontend, stable retry IDs, server state, nullable confidence.
 - [x] G: Automated scenarios and real browser verification.
 
-Latest results: **68 backend tests passed** with TEST_DATABASE_URL targeting
-the isolated PostgreSQL container (no skips); **22 frontend tests passed**;
-frontend TypeScript/build passed; Compose rebuilt successfully; runtime health
-reports database available. A dependency deprecation warning remains.
+Latest results: **77 backend tests passed** against isolated PostgreSQL 16 and
+**22 frontend tests passed**, with no failures or skips. The frontend build
+passed. The actual frontend service modules ran in API mode over HTTP against
+FastAPI. A synthetic correction to ₹4,500 was verified directly in PostgreSQL.
+The browser control service was unavailable for a fresh visual run.
+
+Audit fixes: password disclosures without separators are redacted before writing
+new turns and when rendering older records. Stored data from older versions can
+still contain values previously missed by filtering. Existing records were not
+bulk rewritten. Confirmed categories survive unrelated follow-ups. Amounts that
+are merely requested, disputed, or ambiguous do not become loss figures. A retry
+reuses the original reply but returns the current incident state, and the frontend
+ignores older state versions. Distinct concurrent turns, duplicate turns, and
+cleared incident fields have regression coverage.
 
 ```mermaid
 flowchart LR
@@ -68,7 +94,9 @@ Implemented: hashed opaque anonymous-session cookies (HttpOnly, SameSite Strict,
 Secure under HTTPS/production), seven-day expiry, ownership on every incident
 operation, origin checks, best-effort secret redaction, bounded messages, per-incident
 turn limits, PostgreSQL row locks, idempotent client message IDs, and stale-edit
-version checks. Production needs HTTPS and an upstream per-IP limit for session creation.
+version checks. Read-only requests do not create anonymous sessions. Creation is
+limited to 20 per address and 300 total per minute per worker. Production needs
+HTTPS and a shared upstream rate limit when using multiple workers.
 
 Migration `20261207_0002` adds JSON conversation context to incidents and nullable
 turn-result snapshots to messages. No existing tables are dropped. Applied to
@@ -107,7 +135,9 @@ No trained ML, external LLM, RAG, PDF generation, or deployment is included.
 
 ## Current implementation status
 
-The project contains a React 19 + Vite frontend, a FastAPI + SQLAlchemy backend, PostgreSQL support, Alembic migrations, and Docker Compose configuration. The frontend remains in mock mode by default because live incident/chat workflow routes are outside the implemented backend foundation.
+The React 19 + Vite frontend defaults to API mode. FastAPI serves the incident
+and conversation routes, SQLAlchemy persists their state in PostgreSQL, and
+Alembic manages the schema. Set `VITE_DATA_SOURCE=mock` explicitly for demo use.
 
 ## Environment configuration
 

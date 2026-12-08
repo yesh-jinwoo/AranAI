@@ -1,0 +1,26 @@
+case_id	split	language	label	text
+accidental-1	train	en	clarify	I approved the transfer but typed the wrong beneficiary by mistake
+accidental-2	train	tanglish	clarify	Naan thaan pay pannen thappa vera friend select pannitten
+accidental-3	train	ta	clarify	நானே அனுப்பினேன் ஆனால் தவறான எண்ணுக்குப் பணம் சென்றது
+routine-1	train	ta	clarify	வங்கியின் வேலை நேரம் என்ன
+routine-2	train	en	clarify	How do I download the invoice for my last order
+general-1	train	en	clarify	What does phishing mean in our computer science lesson
+general-2	train	ta	clarify	கடவுச்சொல்லை பாதுகாப்பாக உருவாக்குவது எப்படி
+unclear-1	train	tanglish	clarify	Phone la oru notification puriyala help pannunga
+overlap-1	train	en	clarify	Someone is threatening me and posing as me on another profile which one should I describe
+unrelated-1	train	en	clarify	Please help plan a cricket practice session
+accidental-4	validation	en	clarify	I meant to pay the plumber and accidentally paid the electrician myself
+accidental-5	validation	ta	clarify	தவறுதலாக நானே நண்பருக்கு இரண்டு முறை பணம் அனுப்பினேன்
+routine-3	validation	tanglish	clarify	Debit card renew panna enna form venum
+general-3	validation	en	clarify	Can you explain why two factor authentication helps
+unclear-2	validation	ta	clarify	ஒரு செய்தி வந்தது என்னவென்று தெரியவில்லை
+overlap-2	validation	en	clarify	My mailbox was taken over and someone also opened a loan in my name
+unrelated-2	validation	en	clarify	Where do I get a library membership
+accidental-6	test	en	clarify	It was me who sent the rent to the wrong contact can the bank reverse it
+accidental-7	test	tanglish	clarify	UPI la naaney amount enter panni wrong person ku anuppiten
+accidental-8	test	ta	clarify	விலை தவறாகப் பார்த்ததால் நானே அதிகத் தொகையைச் செலுத்தினேன்
+routine-4	test	en	clarify	My parcel was delivered correctly and I would like another copy of the receipt
+general-4	test	en	clarify	What is the difference between malware and spam for my school quiz
+unclear-3	test	ta	clarify	நேற்று ஏதோ நடந்தது விவரம் கிடைக்கவில்லை
+overlap-3	test	en	clarify	A fake profile is impersonating me and my Gmail account was hacked as well
+unrelated-3	test	tanglish	clarify	Innikki bus eppo varum theriyuma

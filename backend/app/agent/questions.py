@@ -1,5 +1,6 @@
 QUESTIONS = {
-    'category': 'Which best describes the incident: payment fraud, phishing, account access, identity misuse, harassment, shopping fraud, or other cybercrime?',
+    'description': 'Please describe what happened in your own words, without including any secrets.',
+    'category': 'Which best describes the incident: payment fraud, phishing, social media account hacking, email account compromise, identity misuse, harassment, shopping fraud, or other cybercrime?',
     'occurredAt': 'Approximately when did this happen? You can say unknown or skip.',
     'financialLoss': 'How much money was lost in rupees? Say no loss, unknown, or skip. Do not share payment credentials.',
     'transactionAuthorized': 'Did you authorize the transaction? Say yes, no, or unknown.',

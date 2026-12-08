@@ -3,6 +3,7 @@ import re
 from app.core.privacy import _PATTERNS
 
 PATTERNS = (*_PATTERNS,
+    re.compile(r"""\b(?:my|the)\s+(?:password|passcode)\s+(?:["'][^"'\r\n]+["']|(?!(?:is|was|has|had|got|reset|changed|compromised|leaked|stolen|hacked|manager|policy|requirements)\b)\S+)""", re.I),
     re.compile(r'\b(?:authentication token|access token|refresh token|recovery code|api key|bearer)\b\s*(?:is|was|:|=)?\s*[\w./+\-=]{4,}', re.I),
     re.compile(r'\beyJ[\w-]+\.[\w-]+\.[\w-]+\b'),
 )
