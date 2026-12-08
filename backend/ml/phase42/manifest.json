@@ -1,0 +1,106 @@
+{
+  "sha256": "a91081fb317188539c036038b7e77ffd2f8677dbc6d0cf88564d0b444f7fa20d",
+  "base_partitions_sha256": "e195680ad34ca23537ef1d6f63f2205a3f18df2fda5dc5bd722feca8af7438a6",
+  "added_rows": 62,
+  "rejected": {
+    "overlap": 1
+  },
+  "splits": [
+    {
+      "split": "external",
+      "source": "bank-fresh",
+      "count": 256
+    },
+    {
+      "split": "test",
+      "source": "fresh",
+      "count": 60
+    },
+    {
+      "split": "train",
+      "source": "cases",
+      "count": 64
+    },
+    {
+      "split": "train",
+      "source": "clinc",
+      "count": 54
+    },
+    {
+      "split": "train",
+      "source": "clinc-finance",
+      "count": 172
+    },
+    {
+      "split": "train",
+      "source": "incidents",
+      "count": 92
+    },
+    {
+      "split": "train",
+      "source": "phase42-authored",
+      "count": 57
+    },
+    {
+      "split": "train",
+      "source": "probes",
+      "count": 10
+    },
+    {
+      "split": "train",
+      "source": "support",
+      "count": 30
+    },
+    {
+      "split": "validation",
+      "source": "cases",
+      "count": 24
+    },
+    {
+      "split": "validation",
+      "source": "clarify",
+      "count": 8
+    },
+    {
+      "split": "validation",
+      "source": "clinc-finance",
+      "count": 44
+    },
+    {
+      "split": "validation",
+      "source": "incidents",
+      "count": 32
+    },
+    {
+      "split": "validation",
+      "source": "phase42-authored",
+      "count": 5
+    },
+    {
+      "split": "validation",
+      "source": "probes",
+      "count": 7
+    },
+    {
+      "split": "validation",
+      "source": "support",
+      "count": 10
+    }
+  ],
+  "languages": {
+    "en": 757,
+    "tanglish": 88,
+    "ta": 80
+  },
+  "labels": {
+    "clarify": 529,
+    "financial_fraud": 144,
+    "phishing": 37,
+    "identity_theft": 36,
+    "social_media_hacking": 36,
+    "fake_website": 36,
+    "online_harassment": 36,
+    "other": 36,
+    "email_hacking": 35
+  }
+}

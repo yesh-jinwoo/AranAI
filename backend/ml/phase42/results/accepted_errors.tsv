@@ -1,0 +1,4 @@
+model	panel	case_id	actual	prediction	family_score	scope_score
+prototype-1	old_external	banking77-card_payment_fee_charged-806	clarify	financial_fraud	0.7170554551482078	1.0
+prototype-1	old_external	banking77-card_payment_fee_charged-809	clarify	financial_fraud	0.7297742263928705	1.0
+phase42	old_test	accidental-8	clarify	fake_website	0.7633929214543256	0.6817777051517382

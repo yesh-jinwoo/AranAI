@@ -1,0 +1,926 @@
+case_id	split	language	label	text	source
+financial_fraud-01	train	en	financial_fraud	A debit I never authorised appeared on my bank statement	incidents
+financial_fraud-02	train	en	financial_fraud	Money went out through UPI while my phone was with me	incidents
+financial_fraud-03	train	en	financial_fraud	My card shows a cash withdrawal I did not make	incidents
+financial_fraud-04	train	en	financial_fraud	They promised investment returns then ran off with my savings	incidents
+financial_fraud-05	train	en	financial_fraud	I approved a collect request thinking it was a refund	incidents
+financial_fraud-06	train	tanglish	financial_fraud	En account la panam pochu unknown UPI transfer irukku	incidents
+financial_fraud-07	train	en	financial_fraud	A stranger persuaded me to pay a fee for a nonexistent loan	incidents
+financial_fraud-09	train	en	financial_fraud	Bank charged me twice for transfers made by somebody else	incidents
+financial_fraud-10	train	en	financial_fraud	Unauthorised card payment at a place I've never visited	incidents
+financial_fraud-11	train	tanglish	financial_fraud	OTP kudukkala aana bank balance koranjiduchu	incidents
+financial_fraud-12	train	en	financial_fraud	My pension was moved to a beneficiary I don't recognise	incidents
+financial_fraud-13	validation	en	financial_fraud	The payment app says I sent cash but I never opened it	incidents
+financial_fraud-14	validation	tanglish	financial_fraud	En debit card la unknown charge vandhudhu	incidents
+financial_fraud-15	validation	en	financial_fraud	A broker took my money and disappeared with the deposit	incidents
+financial_fraud-16	validation	en	financial_fraud	The UPI refund actually debited my wallet	incidents
+phishing-01	train	en	phishing	A text pretending to be my bank wants me to verify a login	incidents
+phishing-02	train	en	phishing	The courier sent a suspicious link asking for card details	incidents
+phishing-03	train	en	phishing	Someone emailed a fake password reset page	incidents
+phishing-04	train	tanglish	phishing	KYC update link vandhudhu details ketkuraanga	incidents
+phishing-05	train	en	phishing	A caller claiming to be support wants my one time code	incidents
+phishing-06	train	en	phishing	Did not click the message asking for mailbox verification	incidents
+phishing-08	train	en	phishing	Fake email threatens closure unless I enter credentials	incidents
+phishing-09	train	en	phishing	A phising text says my parcel needs a fee	incidents
+phishing-10	train	en	phishing	They posed as payroll and sent a form for my password	incidents
+phishing-11	train	en	phishing	Prize claim page wants my bank login before showing the reward	incidents
+phishing-12	train	tanglish	phishing	Mail la suspicious signin link irukku click pannala	incidents
+phishing-13	validation	en	phishing	There is a fake tax refund link in my inbox	incidents
+phishing-14	validation	en	phishing	They say verify your identity through this password form	incidents
+phishing-15	validation	tanglish	phishing	KYC expiry SMS vandhuchu link suspicious ah irukku	incidents
+phishing-16	validation	en	phishing	The sender imitated IT and requested my login details	incidents
+social_media_hacking-01	train	en	social_media_hacking	My Instagram is posting stories without me	incidents
+social_media_hacking-02	train	en	social_media_hacking	Friends are getting messages from my stolen Facebook account	incidents
+social_media_hacking-03	train	en	social_media_hacking	Can't get into my WhatsApp and someone changed my profile photo	incidents
+social_media_hacking-04	train	tanglish	social_media_hacking	Insta account vera yaaro use panraanga	incidents
+social_media_hacking-05	train	en	social_media_hacking	Someone took over my social media page and removed me as admin	incidents
+social_media_hacking-06	train	en	social_media_hacking	Strangers are live streaming from my TikTok profile	incidents
+social_media_hacking-07	train	en	social_media_hacking	My snap account keeps sending spam without my permission	incidents
+social_media_hacking-08	train	en	social_media_hacking	Facebook login email got replaced and I'm locked out	incidents
+social_media_hacking-09	train	tanglish	social_media_hacking	En Instagram la reels podraanga naan illa	incidents
+social_media_hacking-10	train	en	social_media_hacking	My followers are getting loan requests from my hijacked profile	incidents
+social_media_hacking-11	train	en	social_media_hacking	I lost control of my verified social handle overnight	incidents
+social_media_hacking-12	train	en	social_media_hacking	Instgram says someone changed my recovery phone	incidents
+social_media_hacking-13	validation	en	social_media_hacking	My WhatsApp was taken over and contacts got payment requests	incidents
+social_media_hacking-14	validation	en	social_media_hacking	Someone deleted the posts on my Facebook page and locked me out	incidents
+social_media_hacking-15	validation	tanglish	social_media_hacking	Insta password maathitaanga log in panna mudiyala	incidents
+social_media_hacking-16	validation	en	social_media_hacking	Unknown person is messaging followers from my own handle	incidents
+email_hacking-01	train	en	email_hacking	Mail from my inbox has been forwarded to a stranger	incidents
+email_hacking-02	train	en	email_hacking	My Gmail password changed and I can't get back in	incidents
+email_hacking-03	train	en	email_hacking	Unknown sign in to my Outlook mailbox	incidents
+email_hacking-04	train	tanglish	email_hacking	Email la sent folder paatha naan anuppadha mail irukku	incidents
+email_hacking-05	train	en	email_hacking	Somebody added a recovery address to my mail account	incidents
+email_hacking-07	train	en	email_hacking	My webmail is sending spam while I sleep	incidents
+email_hacking-08	train	tanglish	email_hacking	Gmail la vera device login irukku en device illa	incidents
+email_hacking-09	train	en	email_hacking	Someone has been replying to work messages from my mailbox	incidents
+email_hacking-10	train	en	email_hacking	My email account was taken over and the backup phone changed	incidents
+email_hacking-11	train	en	email_hacking	Can't access yahoo mail since a password change I didn't request	incidents
+email_hacking-12	train	en	email_hacking	A stranger set forwarding rules on my office email	incidents
+email_hacking-13	validation	en	email_hacking	Mail recovery settings changed after an unfamiliar sign in	incidents
+email_hacking-14	validation	tanglish	email_hacking	Outlook la enakku login aagala password maathitaanga	incidents
+email_hacking-15	validation	en	email_hacking	There's a reply in my sent mail which I never wrote	incidents
+email_hacking-16	validation	en	email_hacking	My Gmail inbox is empty and an unknown device is connected	incidents
+identity_theft-01	train	en	identity_theft	Someone used my name to take out a loan	incidents
+identity_theft-02	train	en	identity_theft	There is a fake profile using my photos and identity	incidents
+identity_theft-03	train	tanglish	identity_theft	En documents use panni SIM vaangitaanga	incidents
+identity_theft-04	train	en	identity_theft	I found a credit account opened using my ID without consent	incidents
+identity_theft-05	train	en	identity_theft	A stranger is impersonating me to ask friends for donations	incidents
+identity_theft-06	train	en	identity_theft	A driver's licence scan was used to register a phone in my name	incidents
+identity_theft-07	train	en	identity_theft	My employer received a forged application with my details	incidents
+identity_theft-08	train	en	identity_theft	They copied my pictures to pose as me on a dating site	incidents
+identity_theft-09	train	tanglish	identity_theft	En peru la loan eduthutaanga naan apply pannala	incidents
+identity_theft-10	train	en	identity_theft	My identity was used to register a business I don't own	incidents
+identity_theft-11	train	en	identity_theft	Counterfeit account claims to be me but my own login works	incidents
+identity_theft-12	train	en	identity_theft	Someone signed a contract with a copy of my identity document	incidents
+identity_theft-13	validation	en	identity_theft	A loan recovery team called about a debt taken under my name	incidents
+identity_theft-14	validation	en	identity_theft	They made another profile using my face and surname	incidents
+identity_theft-15	validation	tanglish	identity_theft	En ID vachu pudhu number register pannitaanga	incidents
+identity_theft-16	validation	en	identity_theft	Somebody is pretending to be me to get work	incidents
+online_harassment-01	train	en	online_harassment	A user keeps sending threatening messages after I blocked them	incidents
+online_harassment-02	train	en	online_harassment	Someone is blackmailing me with private photos	incidents
+online_harassment-03	train	en	online_harassment	Daily abusive comments on every post have made me afraid	incidents
+online_harassment-04	train	tanglish	online_harassment	Enakku online la thodarndhu mirattal varudhu	incidents
+online_harassment-05	train	en	online_harassment	Someone is tracking me through different chat accounts	incidents
+online_harassment-06	train	en	online_harassment	My class group is targeting me with humiliating posts	incidents
+online_harassment-07	train	en	online_harassment	An ex is repeatedly sending unwanted messages online	incidents
+online_harassment-08	train	en	online_harassment	They threatened to publish my pictures unless I reply	incidents
+online_harassment-09	train	en	online_harassment	Repeated slurs in a gaming chat are directed at me	incidents
+online_harassment-10	train	tanglish	online_harassment	Block pannalum vera number la abuse panraanga	incidents
+online_harassment-11	train	en	online_harassment	A stranger is stalking my movements and posting my location	incidents
+online_harassment-12	train	en	online_harassment	I'm getting harrassing voice notes from several profiles	incidents
+online_harassment-13	validation	en	online_harassment	An anonymous handle keeps threatening my family in DMs	incidents
+online_harassment-14	validation	en	online_harassment	Blackmail messages say they will share my private pictures	incidents
+online_harassment-15	validation	tanglish	online_harassment	Online la ennai asingama comment panraanga daily	incidents
+online_harassment-16	validation	en	online_harassment	Someone follows me across apps even after I tell them to stop	incidents
+fake_website-01	train	en	fake_website	I paid a web shop and the order never arrived	incidents
+fake_website-02	train	en	fake_website	A fake online store took payment for shoes and vanished	incidents
+fake_website-03	train	tanglish	fake_website	Order panninen seller block pannitaar parcel varala	incidents
+fake_website-04	train	en	fake_website	The shopping site shows tracking for a different city then disappeared	incidents
+fake_website-05	train	en	fake_website	A seller sent an empty box instead of my phone	incidents
+fake_website-06	train	en	fake_website	I bought concert tickets on a counterfeit booking website	incidents
+fake_website-07	train	en	fake_website	The furniture shop closed its page after taking my deposit	incidents
+fake_website-08	train	en	fake_website	A marketplace vendor blocked me as soon as I paid	incidents
+fake_website-10	train	en	fake_website	My shopping receipt links to a store that no longer exists	incidents
+fake_website-11	train	en	fake_website	They advertised a laptop but shipped scrap in the parcel	incidents
+fake_website-12	train	en	fake_website	The shop used stolen product pictures and ignored my order	incidents
+fake_website-13	validation	en	fake_website	Bought a camera and the seller vanished before delivery	incidents
+fake_website-14	validation	en	fake_website	Fake shopping app kept my payment and cancelled every order	incidents
+fake_website-15	validation	tanglish	fake_website	Site la order pannadhukku badhil empty packet vandhuchu	incidents
+fake_website-16	validation	en	fake_website	A bogus ticket seller sent a booking that the venue rejected	incidents
+other-01	train	en	other	All my files are encrypted and a ransom note appeared	incidents
+other-02	train	en	other	Malware on my laptop keeps opening windows by itself	incidents
+other-03	train	en	other	Somebody vandalised the website for our local club	incidents
+other-04	train	tanglish	other	En computer files lock aayiduchu ransom kekkudhu	incidents
+other-05	train	en	other	Our server is down after a flood of unwanted traffic	incidents
+other-06	train	en	other	My private database was copied without authorisation	incidents
+other-07	train	en	other	A program is mining coins on my computer without permission	incidents
+other-08	train	en	other	Someone defaced our school's home page	incidents
+other-09	train	en	other	A virus has corrupted the files on my external drive	incidents
+other-10	train	tanglish	other	Office system la malware irukku files open aagala	incidents
+other-11	train	en	other	A stranger remotely controlled my desktop without asking	incidents
+other-12	train	en	other	My backups are unreadable after a ransomware infection	incidents
+other-13	validation	en	other	Our website has been replaced with a stranger's message	incidents
+other-14	validation	en	other	Files locked on startup and a note demands payment to unlock	incidents
+other-15	validation	tanglish	other	Laptop la virus vandhu documents damage aayiduchu	incidents
+other-16	validation	en	other	Our service went offline under a wave of junk requests	incidents
+old-probe-0	validation	en	clarify	Good evening how does this service work	clarify
+old-probe-1	validation	en	clarify	I want to change my address on a bank form	clarify
+old-probe-2	validation	en	clarify	My parcel arrived safely thank you	clarify
+old-probe-3	validation	en	clarify	I am learning to use email for homework	clarify
+old-probe-4	validation	en	clarify	They took my money and my inbox and I don't know which to describe	clarify
+old-probe-5	validation	en	clarify	The seller and the login alert might be separate things	clarify
+old-probe-6	validation	en	clarify	Something happened on my mobile	clarify
+old-probe-7	validation	en	clarify	Can you recommend a movie	clarify
+financial_fraud-v2-0	train	ta	financial_fraud	எனக்குத் தெரியாமல் என் அட்டையில் பணம் எடுத்திருக்கிறார்கள்	cases
+financial_fraud-v2-1	train	ta	financial_fraud	லாபம் தருவதாகச் சொல்லி முதலீட்டுப் பணத்தை எடுத்துக்கொண்டு போய்விட்டார்கள்	cases
+financial_fraud-v2-2	train	ta	financial_fraud	பணம் பெறுவேன் என்று நினைத்து ஒப்புதல் கொடுத்தேன் ஆனால் என் கணக்கில் பணம் குறைந்தது	cases
+financial_fraud-v2-3	train	ta	financial_fraud	நான் வீட்டில் இருந்தபோது வேறு ஊர் ஏடிஎம்மில் பணம் எடுக்கப்பட்டதாக செய்தி வந்தது	cases
+financial_fraud-v2-4	train	tanglish	financial_fraud	En card veetla irukku aana kadaiyila swipe aagirukku	cases
+financial_fraud-v2-5	train	tanglish	financial_fraud	Trading group la profit kaatti deposit eduthuttu ellarum kaanom	cases
+financial_fraud-v2-6	train	en	financial_fraud	A loan app insisted on an insurance fee and disappeared with it	cases
+financial_fraud-v2-7	train	en	financial_fraud	I found three petrol purchases on the card I never took out of my drawer	cases
+financial_fraud-v2-8	validation	ta	financial_fraud	பரிசு தருவதாக ஏமாற்றி என்னிடம் கட்டணம் வாங்கினார்கள்	cases
+financial_fraud-v2-9	validation	tanglish	financial_fraud	Bank statement la theriyadha beneficiary ku kaasu poirukku	cases
+financial_fraud-v2-10	validation	en	financial_fraud	The supposed adviser withdrew the fund instead of investing it	cases
+phishing-v2-0	train	ta	phishing	வங்கியின் பெயரில் வந்த செய்தி ஒரு இணைப்பில் கடவுச்சொல்லை உள்ளிடச் சொல்கிறது	cases
+phishing-v2-1	train	ta	phishing	பரிசு பெற ரகசிய எண்ணைச் சொல்லுங்கள் என்று அழைத்தார்கள்	cases
+phishing-v2-2	train	ta	phishing	வரி திருப்பித் தருவதாக வந்த மின்னஞ்சல் போலியான உள்நுழைவு பக்கத்தை திறக்கிறது	cases
+phishing-v2-3	train	ta	phishing	என் கணக்கு முடக்கப்படும் என்று பயமுறுத்தி ஒரு படிவத்தை நிரப்பச் சொல்கிறார்கள்	cases
+phishing-v2-4	train	tanglish	phishing	Courier nu solli link la card details type panna sonnaanga	cases
+phishing-v2-5	train	tanglish	phishing	Office IT maari mail vandhu signin kekkudhu	cases
+phishing-v2-6	train	en	phishing	A caller pretending to be my card issuer asked me to read back a code	cases
+phishing-v2-7	train	en	phishing	This scholarship form links to a lookalike campus login	cases
+phishing-v2-8	validation	ta	phishing	கூரியர் கட்டணம் என்று குறுஞ்செய்தி அனுப்பி வங்கி விவரம் கேட்கிறார்கள்	cases
+phishing-v2-9	validation	tanglish	phishing	Mail password expire aagumam indha link use pannungannu solludhu	cases
+phishing-v2-10	validation	en	phishing	Someone posing as a colleague sent a fake sign-in invitation	cases
+social_media_hacking-v2-0	train	ta	social_media_hacking	என் இன்ஸ்டாகிராம் கணக்கில் வேறு யாரோ படங்கள் போடுகிறார்கள்	cases
+social_media_hacking-v2-1	train	ta	social_media_hacking	முகநூலில் என் பக்கத்தின் நிர்வாக உரிமையை மற்றவர் எடுத்துவிட்டார்	cases
+social_media_hacking-v2-2	train	ta	social_media_hacking	என் வாட்ஸ்ஆப்பிலிருந்து நண்பர்களுக்கு நான் அனுப்பாத செய்திகள் செல்கின்றன	cases
+social_media_hacking-v2-3	train	ta	social_media_hacking	சமூக வலைத்தள கணக்கின் கடவுச்சொல்லை மாற்றி என்னை வெளியேற்றிவிட்டார்கள்	cases
+social_media_hacking-v2-4	train	tanglish	social_media_hacking	Insta bio change aayiduchu yaaro en followers ku msg panraanga	cases
+social_media_hacking-v2-5	train	tanglish	social_media_hacking	Facebook page admin list la en peyar thookitaanga	cases
+social_media_hacking-v2-6	train	en	social_media_hacking	Someone else is running ads from the page I used to manage	cases
+social_media_hacking-v2-7	train	en	social_media_hacking	My gaming friends saw my Discord account promoting a sale while I was offline	cases
+social_media_hacking-v2-8	validation	ta	social_media_hacking	என் முகநூல் கணக்கில் நான் எழுதாத பதிவுகள் வந்துள்ளன	cases
+social_media_hacking-v2-9	validation	tanglish	social_media_hacking	Yaaro en TikTok channel la live poraanga login mudiyala	cases
+social_media_hacking-v2-10	validation	en	social_media_hacking	My followers are seeing a livestream from my profile that I never started	cases
+email_hacking-v2-0	train	ta	email_hacking	என் மின்னஞ்சல் பெட்டியில் இருந்த கடிதங்களை யாரோ அழித்துவிட்டார்கள்	cases
+email_hacking-v2-1	train	ta	email_hacking	நான் அனுப்பாத மின்னஞ்சல்கள் அனுப்பியவை பட்டியலில் உள்ளன	cases
+email_hacking-v2-2	train	ta	email_hacking	என் ஜிமெயில் கணக்கில் தெரியாத கருவி உள்நுழைந்துள்ளது	cases
+email_hacking-v2-3	train	ta	email_hacking	அலுவலக மின்னஞ்சலை இன்னொரு முகவரிக்கு தானாக அனுப்புமாறு யாரோ மாற்றியுள்ளனர்	cases
+email_hacking-v2-4	train	tanglish	email_hacking	Mail settings la backup address change aayiduchu ennaala login mudiyala	cases
+email_hacking-v2-5	train	tanglish	email_hacking	En inbox la letters padichadha kaatudhu naa open pannala	cases
+email_hacking-v2-6	train	en	email_hacking	A stranger has been reading and archiving the messages in my mailbox	cases
+email_hacking-v2-7	train	en	email_hacking	My email auto-reply advertises a business I've never heard of	cases
+email_hacking-v2-8	validation	ta	email_hacking	எனது மின்னஞ்சல் முகவரியின் மீட்பு விவரங்கள் எனக்குத் தெரியாமல் மாறியுள்ளன	cases
+email_hacking-v2-9	validation	tanglish	email_hacking	Gmail la yaaro en reply chain la invoice anupirukkaanga	cases
+email_hacking-v2-10	validation	en	email_hacking	Someone signed into my webmail and created an inbox rule	cases
+identity_theft-v2-0	train	ta	identity_theft	என் அடையாள ஆவணத்தை வைத்து யாரோ கடன் வாங்கியுள்ளனர்	cases
+identity_theft-v2-1	train	ta	identity_theft	என் புகைப்படத்தைப் பயன்படுத்தி வேறு கணக்கு தொடங்கி என்னைப் போல் பேசுகிறார்கள்	cases
+identity_theft-v2-2	train	ta	identity_theft	என் பெயரில் எனக்குத் தெரியாத சிம் பதிவு செய்யப்பட்டுள்ளது	cases
+identity_theft-v2-3	train	ta	identity_theft	ஒருவர் என் விவரங்களை வைத்து ஒரு நிறுவனத்தைப் பதிவு செய்துள்ளார்	cases
+identity_theft-v2-4	train	tanglish	identity_theft	En ID copy vachu vera oorla loan eduthutaanga	cases
+identity_theft-v2-5	train	tanglish	identity_theft	Duplicate profile en photo use panni relatives kitta donation kekkudhu	cases
+identity_theft-v2-6	train	en	identity_theft	Someone signed a rental agreement using a scan of my identity papers	cases
+identity_theft-v2-7	train	en	identity_theft	A stranger is using my name and qualifications to apply for jobs	cases
+identity_theft-v2-8	validation	ta	identity_theft	என் படத்தை வைத்து உருவாக்கப்பட்ட போலி சுயவிவரம் நண்பர்களை அணுகுகிறது	cases
+identity_theft-v2-9	validation	tanglish	identity_theft	En peyar la postpaid connection irukku naa vaangala	cases
+identity_theft-v2-10	validation	en	identity_theft	I received arrears for a credit line opened under my identity	cases
+online_harassment-v2-0	train	ta	online_harassment	என்னைப் பற்றித் தினமும் இழிவான செய்திகளை அனுப்புகிறார்கள்	cases
+online_harassment-v2-1	train	ta	online_harassment	என் தனிப்பட்ட படங்களை வெளியிடுவதாக மிரட்டுகிறார்கள்	cases
+online_harassment-v2-2	train	ta	online_harassment	தடுத்த பின்னரும் புதிய கணக்குகளில் இருந்து தொடர்ந்து தொந்தரவு செய்கிறார்	cases
+online_harassment-v2-3	train	ta	online_harassment	இணையத்தில் என் இருப்பிடத்தை வெளியிட்டு என்னைப் பின்தொடர்கிறார்கள்	cases
+online_harassment-v2-4	train	tanglish	online_harassment	Class group la daily enna asingama pesi miratturaanga	cases
+online_harassment-v2-5	train	tanglish	online_harassment	Block panna pudhu id la vandhu torture panraanga	cases
+online_harassment-v2-6	train	en	online_harassment	A stranger sends targeted abuse every time I join the school chat	cases
+online_harassment-v2-7	train	en	online_harassment	Someone keeps threatening to send intimate pictures to my colleagues	cases
+online_harassment-v2-8	validation	ta	online_harassment	விளையாட்டு அரட்டையில் என் குடும்பத்தைத் தொடர்ந்து மிரட்டுகிறார்கள்	cases
+online_harassment-v2-9	validation	tanglish	online_harassment	Yaaro daily en location post panni bayamurutharaanga	cases
+online_harassment-v2-10	validation	en	online_harassment	I asked them to stop but the unwanted messages now come from another handle	cases
+fake_website-v2-0	train	ta	fake_website	இணையக் கடையில் பணம் செலுத்தினேன் பொருள் வரவில்லை கடையும் மறைந்துவிட்டது	cases
+fake_website-v2-1	train	ta	fake_website	கைபேசிக்கு பதிலாக வெற்றுப் பெட்டியை அனுப்பி விற்பனையாளர் என்னைத் தடுத்தார்	cases
+fake_website-v2-2	train	ta	fake_website	நிகழ்ச்சிக்காக வாங்கிய இணைய நுழைவுச்சீட்டு போலியானது என்று சொல்கிறார்கள்	cases
+fake_website-v2-3	train	ta	fake_website	மலிவு விலையில் மடிக்கணினி தருவதாகப் பணம் வாங்கிய கடையை இப்போது காணவில்லை	cases
+fake_website-v2-4	train	tanglish	fake_website	Online boutique advance vaangitu en order ku tracking tharala page delete	cases
+fake_website-v2-5	train	tanglish	fake_website	Concert ticket book pannen gate la duplicate nu solraanga	cases
+fake_website-v2-6	train	en	fake_website	Ordered a washing machine from a cloned outlet and the seller disappeared	cases
+fake_website-v2-7	train	en	fake_website	The parcel from an online reseller contained pebbles instead of the camera	cases
+fake_website-v2-8	validation	ta	fake_website	பணம் பெற்ற பிறகு விற்பனையாளர் தளத்தையும் தொடர்பு எண்ணையும் நீக்கிவிட்டார்	cases
+fake_website-v2-9	validation	tanglish	fake_website	Shoes vaanguna website fake nu therinjuthu parcel innum varala	cases
+fake_website-v2-10	validation	en	fake_website	My online furniture seller left a fake tracking receipt and blocked my number	cases
+other-v2-0	train	ta	other	என் கணினியில் எல்லாக் கோப்புகளும் பூட்டப்பட்டு மீட்க பணம் கேட்கிறது	cases
+other-v2-1	train	ta	other	எங்கள் பள்ளி இணையதளத்தின் முகப்பை யாரோ மாற்றிவிட்டார்கள்	cases
+other-v2-2	train	ta	other	கணினியில் தீங்குநிரல் பரவி ஆவணங்கள் சேதமடைந்தன	cases
+other-v2-3	train	ta	other	எங்கள் தரவுத்தளத்திலிருந்து அனுமதியின்றித் தகவல்கள் நகலெடுக்கப்பட்டுள்ளன	cases
+other-v2-4	train	tanglish	other	Office PC la ransom note varudhu files open aagala	cases
+other-v2-5	train	tanglish	other	Website front page yaaro maathi vera message potutaanga	cases
+other-v2-6	train	en	other	Our research files were scrambled and a demand appeared on the screen	cases
+other-v2-7	train	en	other	My laptop is running a coin miner I didn't install	cases
+other-v2-8	validation	ta	other	எங்கள் தளத்தின் சேவை தொடர்ந்து வரும் தேவையற்ற கோரிக்கைகளால் முடங்கியது	cases
+other-v2-9	validation	tanglish	other	Shared drive la virus vandhu backup um corrupt aayiduchu	cases
+other-v2-10	validation	en	other	The community homepage now displays vandalism in place of our event schedule	cases
+accidental-1	train	en	clarify	I approved the transfer but typed the wrong beneficiary by mistake	probes
+accidental-2	train	tanglish	clarify	Naan thaan pay pannen thappa vera friend select pannitten	probes
+accidental-3	train	ta	clarify	நானே அனுப்பினேன் ஆனால் தவறான எண்ணுக்குப் பணம் சென்றது	probes
+routine-1	train	ta	clarify	வங்கியின் வேலை நேரம் என்ன	probes
+routine-2	train	en	clarify	How do I download the invoice for my last order	probes
+general-1	train	en	clarify	What does phishing mean in our computer science lesson	probes
+general-2	train	ta	clarify	கடவுச்சொல்லை பாதுகாப்பாக உருவாக்குவது எப்படி	probes
+unclear-1	train	tanglish	clarify	Phone la oru notification puriyala help pannunga	probes
+overlap-1	train	en	clarify	Someone is threatening me and posing as me on another profile which one should I describe	probes
+unrelated-1	train	en	clarify	Please help plan a cricket practice session	probes
+accidental-4	validation	en	clarify	I meant to pay the plumber and accidentally paid the electrician myself	probes
+accidental-5	validation	ta	clarify	தவறுதலாக நானே நண்பருக்கு இரண்டு முறை பணம் அனுப்பினேன்	probes
+routine-3	validation	tanglish	clarify	Debit card renew panna enna form venum	probes
+general-3	validation	en	clarify	Can you explain why two factor authentication helps	probes
+unclear-2	validation	ta	clarify	ஒரு செய்தி வந்தது என்னவென்று தெரியவில்லை	probes
+overlap-2	validation	en	clarify	My mailbox was taken over and someone also opened a loan in my name	probes
+unrelated-2	validation	en	clarify	Where do I get a library membership	probes
+clinc-meaning_of_life-400	train	en	clarify	does life have meaning	clinc
+clinc-meaning_of_life-401	train	en	clarify	is being alive the meaning of life	clinc
+clinc-meaning_of_life-402	train	en	clarify	what is the real meaning of life	clinc
+clinc-change_language-1100	train	en	clarify	adjust your language setting to english	clinc
+clinc-change_language-1103	train	en	clarify	make your preferred language english	clinc
+clinc-change_language-1104	train	en	clarify	i would like to have language set to spanish, please	clinc
+clinc-restaurant_reservation-2400	train	en	clarify	you need to call the melt in lakewood for a table for at 2:00, monday, the first week in march	clinc
+clinc-restaurant_reservation-2401	train	en	clarify	hey computer, make a reservation for 2 for my parents at red lobster on wednseday next, 2:00pm if possible	clinc
+clinc-restaurant_reservation-2402	train	en	clarify	i think we should reserve dad's regular table friday for 6 people, use his name, make that close to 4:00 pm at the club	clinc
+clinc-balance-2500	train	en	clarify	savings account balance at chase bank please	clinc
+clinc-balance-2501	train	en	clarify	check chase bank for my checking balance	clinc
+clinc-balance-2502	train	en	clarify	what is my checking account balance at chase	clinc
+clinc-balance-2503	train	en	clarify	i want my checking balance at chase	clinc
+clinc-balance-2504	train	en	clarify	what's my savings balance at chase	clinc
+clinc-balance-2505	train	en	clarify	do i have enough money in my chime bank account to take ashley to the movies tuesday	clinc
+clinc-balance-2506	train	en	clarify	check my visa account and see if i have enough money for dinner tonight	clinc
+clinc-balance-2507	train	en	clarify	is tehre enough in my bluebird account for groceries this week	clinc
+clinc-balance-2508	train	en	clarify	do i have enough in my sears account to buy a new dishwasher	clinc
+clinc-balance-2509	train	en	clarify	is there enough money in my discover account for a new pair of jeans	clinc
+clinc-calendar-5600	train	en	clarify	does my calendar have anything for january 1st	clinc
+clinc-calendar-5601	train	en	clarify	what is there on january 1st on my calendar	clinc
+clinc-calendar-5602	train	en	clarify	are there any events on my calendar for january 1st	clinc
+clinc-cook_time-6800	train	en	clarify	how long will the turkey take to cook	clinc
+clinc-cook_time-6801	train	en	clarify	so how long do you think the chicken will take	clinc
+clinc-cook_time-6802	train	en	clarify	how long does pizza take to cook	clinc
+clinc-alarm-7300	train	en	clarify	wake me up at noon tomorrow	clinc
+clinc-alarm-7301	train	en	clarify	set my alarm for getting up	clinc
+clinc-alarm-7302	train	en	clarify	make sure my alarm is set for three thirty in the morning	clinc
+clinc-bill_due-7700	train	en	clarify	when should i pay my bill by	clinc
+clinc-bill_due-7701	train	en	clarify	when is my car insurance due	clinc
+clinc-bill_due-7702	train	en	clarify	when's the gas bill due	clinc
+clinc-bill_due-7703	train	en	clarify	when do i pay the utilities	clinc
+clinc-bill_due-7704	train	en	clarify	do i pay my rent this week	clinc
+clinc-bill_due-7705	train	en	clarify	i need to know when i must pay my car bill	clinc
+clinc-bill_due-7706	train	en	clarify	how much is my water bill	clinc
+clinc-bill_due-7707	train	en	clarify	is my bill due this week	clinc
+clinc-bill_due-7708	train	en	clarify	how much time left to pay my bill	clinc
+clinc-exchange_rate-8700	train	en	clarify	how many pesos can i get for one dollar	clinc
+clinc-exchange_rate-8701	train	en	clarify	what is the current going rate for exchanging dollars for pesos	clinc
+clinc-exchange_rate-8702	train	en	clarify	tell me the exchange rate between dollars and pesos	clinc
+clinc-exchange_rate-8703	train	en	clarify	let me know what the exchange rate between dollars and pesos is	clinc
+clinc-exchange_rate-8705	train	en	clarify	whats dollars won in 15	clinc
+clinc-exchange_rate-8707	train	en	clarify	whats pesos australian dollars in 20	clinc
+clinc-exchange_rate-8708	train	en	clarify	whats rupees dollars in 30	clinc
+clinc-exchange_rate-8709	train	en	clarify	whats euros kroner in 25	clinc
+clinc-weather-10800	train	en	clarify	what are the conditions like in orlando	clinc
+clinc-weather-10801	train	en	clarify	what's the temperature like in tampa	clinc
+clinc-weather-10802	train	en	clarify	what's the forecast like for pittsburgh	clinc
+clinc-book_flight-12500	train	en	clarify	what's the cheapest fares from lax to sfo for round trip flights leaving april 1st and returning april 7th	clinc
+clinc-book_flight-12501	train	en	clarify	for the dates april 1st to the 7th, find me round trip air tickets from la to sfo	clinc
+clinc-book_flight-12502	train	en	clarify	what southwest flights are there for lax to sfo arriving april 1st and returning april 7th	clinc
+clinc-traffic-14700	train	en	clarify	is there any traffic congestion on my way to the closest whole foods	clinc
+clinc-traffic-14701	train	en	clarify	how bad is traffic to the closet atm machine	clinc
+clinc-traffic-14702	train	en	clarify	is traffic bad on my way to the next mcdonalds	clinc
+support-0	train	en	clarify	My debit card expires next spring. Does a replacement cost extra?	support
+support-1	train	en	clarify	The courier tracker for the new bank card still says dispatched.	support
+support-2	train	en	clarify	I recognise the restaurant bill but what is that service fee underneath it?	support
+support-3	train	en	clarify	Our card machine charged the advertised convenience fee. Where can I see the fee schedule?	support
+support-4	train	en	clarify	I approved a transfer before checking my available balance. Can I call it back?	support
+support-5	train	en	clarify	The ATM dispensed my cash. Why was there also a withdrawal charge?	support
+support-6	train	en	clarify	Do transfers to relatives overseas have a flat fee or a percentage fee?	support
+support-7	train	en	clarify	I meant to buy the subscription but would like to turn off its renewal.	support
+support-8	train	en	clarify	I have my order. Can the merchant resend the warranty paperwork?	support
+support-9	train	en	clarify	The shop delivered two shirts. How do I return one that doesn't fit?	support
+support-10	train	en	clarify	The statement uses the parent company's name. I've now identified the purchase.	support
+support-11	train	en	clarify	I set the wrong delivery address for the card that I ordered.	support
+support-12	train	en	clarify	Can you help me track a parcel containing my replacement payment card?	support
+support-13	train	en	clarify	I moved my own savings yesterday. How long will it take to clear?	support
+support-14	train	en	clarify	My ATM card hasn't come in the post. Has the bank mailed it?	support
+support-15	train	en	clarify	Why do petrol stations put a temporary hold on my debit card?	support
+support-16	train	en	clarify	How much will it cost to send funds in a different currency?	support
+support-17	train	en	clarify	What is the annual charge for an additional payment card?	support
+support-18	train	en	clarify	I used my card abroad and noticed an exchange fee. Is there a cheaper option?	support
+support-19	train	en	clarify	Is it possible to withdraw the rent payment I just scheduled?	support
+support-20	train	en	clarify	I need a duplicate invoice for the shopping order I received intact.	support
+support-21	train	en	clarify	My sister paid me back but her bank uses a different transfer reference.	support
+support-22	train	en	clarify	Mail has run out of storage and I am comparing subscription prices.	support
+support-23	train	en	clarify	I want to rename my own social account before I open it to the public.	support
+support-25	train	ta	clarify	வங்கியில் புதிய அட்டை கேட்டேன் தபாலில் வர எத்தனை நாட்கள் ஆகும்	support
+support-26	train	ta	clarify	நானே வாங்கிய பொருளுக்கு வரி ரசீது மறுபடியும் வேண்டும்	support
+support-27	train	ta	clarify	பணம் அனுப்பியபோது வங்கி வசூலித்த சேவைக் கட்டணம் எவ்வளவு	support
+support-28	train	tanglish	clarify	Card request panni rendu naal aachu tracking epdi paakaradhu	support
+support-29	train	tanglish	clarify	Naan swipe pannadhu sari thaan aana service charge details venum	support
+support-30	train	tanglish	clarify	En mail space full aayiduchu extra storage evlo	support
+support-31	validation	en	clarify	The payment itself is mine. Does the bank charge extra for paying in euros?	support
+support-32	validation	en	clarify	My new savings account is open. When do they normally ship the plastic?	support
+support-33	validation	en	clarify	Please stop tomorrow's standing order that I set up today.	support
+support-34	validation	en	clarify	There is a monthly maintenance cost on my account. Can I switch plans?	support
+support-35	validation	en	clarify	How can I exchange a gift I received from the real store?	support
+support-36	validation	ta	clarify	என் பழைய அட்டைக்கு பதிலாக அனுப்பும் புதிய அட்டை எப்போது வரும்	support
+support-37	validation	tanglish	clarify	Order correct ah vandhuchu bill la tax split venum	support
+support-38	validation	en	clarify	My chat account works. Where can I download my old conversations?	support
+support-39	validation	en	clarify	I made a cash withdrawal myself but need another copy of the slip.	support
+support-40	validation	en	clarify	I paid the correct business and need proof for an expense claim.	support
+clinc-train-replacement_card_duration-1300	train	en	clarify	tell me about today weather	clinc-finance
+clinc-train-replacement_card_duration-1301	train	en	clarify	can my debit card be replaced quickly	clinc-finance
+clinc-train-replacement_card_duration-1302	train	en	clarify	how long does visa take to get me a new card	clinc-finance
+clinc-train-replacement_card_duration-1305	train	en	clarify	how long to replace a credit card	clinc-finance
+clinc-train-replacement_card_duration-1306	train	en	clarify	how soon until you send me replacement card	clinc-finance
+clinc-train-replacement_card_duration-1307	train	en	clarify	when will you mail me a replacement card	clinc-finance
+clinc-train-replacement_card_duration-1310	train	en	clarify	when can you send me a replacement card	clinc-finance
+clinc-train-replacement_card_duration-1311	train	en	clarify	how long will delivery of a new card take	clinc-finance
+clinc-train-replacement_card_duration-1312	train	en	clarify	when can i expect my replacement card	clinc-finance
+clinc-train-replacement_card_duration-1313	train	en	clarify	how long can i expect to wait for a new card	clinc-finance
+clinc-train-replacement_card_duration-1314	train	en	clarify	when do they mail me a replacement card	clinc-finance
+clinc-train-replacement_card_duration-1315	train	en	clarify	when does the replacement card arrive	clinc-finance
+clinc-train-rewards_balance-3600	train	en	clarify	how high are the rewards on my discover card	clinc-finance
+clinc-train-rewards_balance-3601	train	en	clarify	how many rewards do i now have on my hy-vee card	clinc-finance
+clinc-train-rewards_balance-3602	train	en	clarify	what's the current reward amount on my mastercard	clinc-finance
+clinc-train-rewards_balance-3603	train	en	clarify	what's my current reward balance on my amex card	clinc-finance
+clinc-train-rewards_balance-3604	train	en	clarify	what's my visa's current rewards balance	clinc-finance
+clinc-train-rewards_balance-3605	train	en	clarify	how many reward points have stacked up for my amex card	clinc-finance
+clinc-train-rewards_balance-3606	train	en	clarify	how many reward points do i have available to redeem on my visa	clinc-finance
+clinc-train-rewards_balance-3608	train	en	clarify	what's the reward point count on my discover card	clinc-finance
+clinc-train-rewards_balance-3609	train	en	clarify	what is my american express card's rewards balance	clinc-finance
+clinc-train-rewards_balance-3610	train	en	clarify	what is my chase card's rewards balance	clinc-finance
+clinc-train-rewards_balance-3611	train	en	clarify	what is my wells fargo card's rewards balance	clinc-finance
+clinc-train-rewards_balance-3613	train	en	clarify	what is my bank of america card's rewards balance	clinc-finance
+clinc-train-rewards_balance-3614	train	en	clarify	how can i see my rewards for my visa card	clinc-finance
+clinc-train-rewards_balance-3615	train	en	clarify	tell me how to check my rewards for my american express card	clinc-finance
+clinc-train-rewards_balance-3616	train	en	clarify	how can i look at rewards for my amex card	clinc-finance
+clinc-train-rewards_balance-3617	train	en	clarify	tell me how to check rewards for my mastercard	clinc-finance
+clinc-train-new_card-4100	train	en	clarify	how can i apply for a discover card	clinc-finance
+clinc-train-new_card-4102	train	en	clarify	how do applications for discover cards work	clinc-finance
+clinc-train-new_card-4103	train	en	clarify	is this how i apply for a discover card	clinc-finance
+clinc-train-new_card-4104	train	en	clarify	what does it take to get a new card	clinc-finance
+clinc-train-new_card-4105	train	en	clarify	how do i sign up for a new credit card	clinc-finance
+clinc-train-new_card-4106	train	en	clarify	can i complete an application for a new credit card	clinc-finance
+clinc-train-new_card-4107	train	en	clarify	is it possible to get a new credit card	clinc-finance
+clinc-train-new_card-4108	train	en	clarify	please show me how to apply for a visa card	clinc-finance
+clinc-train-new_card-4109	train	en	clarify	i need to apply for a visa card	clinc-finance
+clinc-train-new_card-4110	train	en	clarify	i need to know how to apply for a visa card	clinc-finance
+clinc-train-new_card-4111	train	en	clarify	tell me how to apply for a visa card	clinc-finance
+clinc-train-new_card-4112	train	en	clarify	what is the process to apply for a visa card	clinc-finance
+clinc-train-new_card-4114	train	en	clarify	can you let me know the info on how to apply for a visa card	clinc-finance
+clinc-train-new_card-4115	train	en	clarify	visa card, i want to apply	clinc-finance
+clinc-train-new_card-4116	train	en	clarify	show me the application for a visa card	clinc-finance
+clinc-train-new_card-4117	train	en	clarify	how do i get a new credit card sent to me	clinc-finance
+clinc-train-damaged_card-7900	train	en	clarify	let my credit card company know that my card split in half	clinc-finance
+clinc-train-damaged_card-7901	train	en	clarify	how do you report a burned debit card	clinc-finance
+clinc-train-damaged_card-7902	train	en	clarify	my card split in half, how do i report it	clinc-finance
+clinc-train-damaged_card-7903	train	en	clarify	report my burned card to the company	clinc-finance
+clinc-train-damaged_card-7904	train	en	clarify	what do i say when i report a split credit card	clinc-finance
+clinc-train-damaged_card-7905	train	en	clarify	my card was damaged by my cat; can i report that	clinc-finance
+clinc-train-damaged_card-7906	train	en	clarify	i dropped my card in my gasoline and the printing wore off	clinc-finance
+clinc-train-damaged_card-7907	train	en	clarify	i need to report that my dog chewed up my card	clinc-finance
+clinc-train-damaged_card-7908	train	en	clarify	it seems i can't use my card since it has been damaged	clinc-finance
+clinc-train-damaged_card-7909	train	en	clarify	unfortunately, my card is damaged and unusable	clinc-finance
+clinc-train-damaged_card-7910	train	en	clarify	what should i do with an unusable and damaged card	clinc-finance
+clinc-train-damaged_card-7911	train	en	clarify	my card is unusable because it's damaged	clinc-finance
+clinc-train-damaged_card-7912	train	en	clarify	i cracked my card and need a replacement	clinc-finance
+clinc-train-damaged_card-7913	train	en	clarify	my card got melted and i need to report it	clinc-finance
+clinc-train-damaged_card-7915	train	en	clarify	my card got melted in the dryer and i need to report it, please	clinc-finance
+clinc-train-damaged_card-7917	train	en	clarify	my card got damaged and i need to report it, please	clinc-finance
+clinc-train-credit_limit-9100	train	en	clarify	how high is my credit limit for my old navy card	clinc-finance
+clinc-train-credit_limit-9102	train	en	clarify	what is the credit limit for my usaa card	clinc-finance
+clinc-train-credit_limit-9105	train	en	clarify	what is the credit limit for my bank of the west card	clinc-finance
+clinc-train-credit_limit-9110	train	en	clarify	what's my current spending limit	clinc-finance
+clinc-train-credit_limit-9111	train	en	clarify	credit limit	clinc-finance
+clinc-train-credit_limit-9112	train	en	clarify	what's the credit limit on my account	clinc-finance
+clinc-train-credit_limit-9113	train	en	clarify	could you share what my current credit limit is	clinc-finance
+clinc-train-credit_limit-9115	train	en	clarify	what is the spending limit i have	clinc-finance
+clinc-train-credit_limit-9116	train	en	clarify	what is the max on my credit limit	clinc-finance
+clinc-train-credit_limit-9117	train	en	clarify	what is the limit on my credit	clinc-finance
+clinc-train-credit_limit-9118	train	en	clarify	i need to know my spending limit on my visa	clinc-finance
+clinc-train-credit_limit-9119	train	en	clarify	whats the max i can spend on my visa	clinc-finance
+clinc-train-credit_limit-9120	train	en	clarify	how much can i max out on my visa	clinc-finance
+clinc-train-credit_limit-9121	train	en	clarify	what's my visa limit	clinc-finance
+clinc-train-credit_limit-9122	train	en	clarify	how much to i have left on my visa card limit	clinc-finance
+clinc-train-credit_limit-9123	train	en	clarify	can you tell me the limit i currently have on my barclay card	clinc-finance
+clinc-train-order_status-9400	train	en	clarify	can you find my package in transit	clinc-finance
+clinc-train-order_status-9401	train	en	clarify	track my package please	clinc-finance
+clinc-train-order_status-9402	train	en	clarify	help me find my package	clinc-finance
+clinc-train-order_status-9403	train	en	clarify	i need to track my package	clinc-finance
+clinc-train-order_status-9404	train	en	clarify	what's going on with my order	clinc-finance
+clinc-train-order_status-9405	train	en	clarify	can you see where my package is	clinc-finance
+clinc-train-order_status-9406	train	en	clarify	do you know anything about the status of my order	clinc-finance
+clinc-train-order_status-9407	train	en	clarify	can you check if my order has been delivered	clinc-finance
+clinc-train-order_status-9408	train	en	clarify	are you able to figure out where my package is	clinc-finance
+clinc-train-order_status-9409	train	en	clarify	order status	clinc-finance
+clinc-train-order_status-9410	train	en	clarify	is my order being delivered soon	clinc-finance
+clinc-train-order_status-9411	train	en	clarify	where's my package	clinc-finance
+clinc-train-order_status-9412	train	en	clarify	do you know where my package is	clinc-finance
+clinc-train-order_status-9413	train	en	clarify	check status on my deliver, has it been delivered	clinc-finance
+clinc-train-order_status-9414	train	en	clarify	is my order shown as delivered	clinc-finance
+clinc-train-order_status-9415	train	en	clarify	did my order ship	clinc-finance
+clinc-train-international_fees-9900	train	en	clarify	are there any transaction fees associated with my chase card if i am in tokyo	clinc-finance
+clinc-train-international_fees-9901	train	en	clarify	does my usaa card have international transaction fees	clinc-finance
+clinc-train-international_fees-9902	train	en	clarify	does my bank of the west card have international transaction fees	clinc-finance
+clinc-train-international_fees-9910	train	en	clarify	what are the fees for using my card in toronto	clinc-finance
+clinc-train-international_fees-9911	train	en	clarify	do i incur extra fees if i use my card in london	clinc-finance
+clinc-train-international_fees-9912	train	en	clarify	do travelers to egypt get hit with transaction fees if they're using a mastercard	clinc-finance
+clinc-train-international_fees-9913	train	en	clarify	do i have to pay amex transaction fees in brazil	clinc-finance
+clinc-train-international_fees-9914	train	en	clarify	if i use my card in denver will i get charged extra	clinc-finance
+clinc-train-international_fees-9915	train	en	clarify	are there fees for using my card in tampa	clinc-finance
+clinc-train-international_fees-9916	train	en	clarify	will my discover card ding me with transaction fees if i'm in aruba	clinc-finance
+clinc-train-international_fees-9917	train	en	clarify	does bank of america charge transaction fees if you use it in canada	clinc-finance
+clinc-train-international_fees-9918	train	en	clarify	will i pay extra if i use my card in juarez	clinc-finance
+clinc-train-international_fees-9919	train	en	clarify	are there transaction fees for my visa if i'm in russia	clinc-finance
+clinc-train-international_fees-9920	train	en	clarify	what is the surcharge for using my card in italy while i visit	clinc-finance
+clinc-train-international_fees-9921	train	en	clarify	for my card is there a extra card while i'm staying in italy	clinc-finance
+clinc-train-international_fees-9922	train	en	clarify	is there a surcharge for using my card in italy while i'm there	clinc-finance
+clinc-train-min_payment-11000	train	en	clarify	what's the minimum i owe on the car payment	clinc-finance
+clinc-train-min_payment-11001	train	en	clarify	what's the least amount i need to pay on the electric bill	clinc-finance
+clinc-train-min_payment-11002	train	en	clarify	what's the smallest amount i can pay on the water bill	clinc-finance
+clinc-train-min_payment-11003	train	en	clarify	what's the minimum amount for my electric bill	clinc-finance
+clinc-train-min_payment-11004	train	en	clarify	what's the least i can pay on the medical payments for february	clinc-finance
+clinc-train-min_payment-11005	train	en	clarify	how much can i get away with paying for my college loan	clinc-finance
+clinc-train-min_payment-11006	train	en	clarify	what's the minimum required payment on my visa card	clinc-finance
+clinc-train-min_payment-11007	train	en	clarify	i want to know my bill's minimum payment	clinc-finance
+clinc-train-min_payment-11008	train	en	clarify	what is my bill's minimum payment	clinc-finance
+clinc-train-min_payment-11009	train	en	clarify	minimum payment of my bill please	clinc-finance
+clinc-train-min_payment-11010	train	en	clarify	can you tell me the minimum payment of my bill	clinc-finance
+clinc-train-min_payment-11012	train	en	clarify	the minumum to pay is what	clinc-finance
+clinc-train-min_payment-11014	train	en	clarify	please lookup the minimum i need to pay on my credit card	clinc-finance
+clinc-train-min_payment-11015	train	en	clarify	what is the minimum i need to pay for my cell phone bill	clinc-finance
+clinc-train-min_payment-11016	train	en	clarify	tell me what my minimum payment is	clinc-finance
+clinc-train-min_payment-11017	train	en	clarify	what is the minimum i have to pay on my chase card	clinc-finance
+clinc-train-interest_rate-12200	train	en	clarify	i want to know my interest rate	clinc-finance
+clinc-train-interest_rate-12201	train	en	clarify	tell me my interest rate	clinc-finance
+clinc-train-interest_rate-12202	train	en	clarify	what interest rate am i paying	clinc-finance
+clinc-train-interest_rate-12203	train	en	clarify	my interest rate please	clinc-finance
+clinc-train-interest_rate-12204	train	en	clarify	how do i know the interest rate for my signature account	clinc-finance
+clinc-train-interest_rate-12205	train	en	clarify	how can i figure out my interest rate for my umpqua account	clinc-finance
+clinc-train-interest_rate-12206	train	en	clarify	how can i find my interest rate for my alliance account	clinc-finance
+clinc-train-interest_rate-12208	train	en	clarify	how can i find the interest rate for my red river account	clinc-finance
+clinc-train-interest_rate-12209	train	en	clarify	what is the rate of interest on my savings account	clinc-finance
+clinc-train-interest_rate-12210	train	en	clarify	how much interest am i getting on my savings	clinc-finance
+clinc-train-interest_rate-12211	train	en	clarify	check the interest rate on my savings account	clinc-finance
+clinc-train-interest_rate-12212	train	en	clarify	tell me my current savings account's interest rate	clinc-finance
+clinc-train-interest_rate-12213	train	en	clarify	what's the interest rate on my savings	clinc-finance
+clinc-train-interest_rate-12214	train	en	clarify	what is my interest rate payment	clinc-finance
+clinc-train-interest_rate-12215	train	en	clarify	how do i figure out my intetest rate	clinc-finance
+clinc-train-interest_rate-12216	train	en	clarify	how to calculate my interest rate	clinc-finance
+clinc-train-expiration_date-13500	train	en	clarify	how long til my visa card expires	clinc-finance
+clinc-train-expiration_date-13501	train	en	clarify	on what date does my visa card expires	clinc-finance
+clinc-train-expiration_date-13502	train	en	clarify	on what month and year does my card expire	clinc-finance
+clinc-train-expiration_date-13503	train	en	clarify	how soon does my visa card expire	clinc-finance
+clinc-train-expiration_date-13504	train	en	clarify	how much time do i have before my credit card expires	clinc-finance
+clinc-train-expiration_date-13505	train	en	clarify	how many more days before my credit card expires	clinc-finance
+clinc-train-expiration_date-13506	train	en	clarify	can you tell me if my credit card expires in the near future	clinc-finance
+clinc-train-expiration_date-13507	train	en	clarify	what is the validity of my credit card	clinc-finance
+clinc-train-expiration_date-13508	train	en	clarify	tell me the expiry date of my credit card	clinc-finance
+clinc-train-expiration_date-13509	train	en	clarify	does my credit card expire soon	clinc-finance
+clinc-train-expiration_date-13510	train	en	clarify	when my credit card is going to expire	clinc-finance
+clinc-train-expiration_date-13512	train	en	clarify	in what month will my card reach expiration	clinc-finance
+clinc-train-expiration_date-13513	train	en	clarify	which month is the one in which my card expires	clinc-finance
+clinc-train-expiration_date-13514	train	en	clarify	how much longer until my credit card expires	clinc-finance
+clinc-train-expiration_date-13515	train	en	clarify	can you tell me what date my credit card expires	clinc-finance
+clinc-train-expiration_date-13516	train	en	clarify	please find the expiration month listed on my card	clinc-finance
+clinc-train-order_checks-14800	train	en	clarify	what is the process to get some more checkbooks mailed to me	clinc-finance
+clinc-train-order_checks-14801	train	en	clarify	how do i get more checkbooks mailed to me	clinc-finance
+clinc-train-order_checks-14802	train	en	clarify	if i need more checkbooks maild to me what should i do	clinc-finance
+clinc-train-order_checks-14803	train	en	clarify	can you mail more checkbooks to me please	clinc-finance
+clinc-train-order_checks-14804	train	en	clarify	can you explain to me how to get some more checkbooks mailed to me	clinc-finance
+clinc-train-order_checks-14805	train	en	clarify	can i get more checks	clinc-finance
+clinc-train-order_checks-14806	train	en	clarify	order more checks	clinc-finance
+clinc-train-order_checks-14807	train	en	clarify	i don't have any checks left; please order some	clinc-finance
+clinc-train-order_checks-14808	train	en	clarify	i need new checks	clinc-finance
+clinc-train-order_checks-14809	train	en	clarify	can you order me more checks, please	clinc-finance
+clinc-train-order_checks-14810	train	en	clarify	i need more checkbooks for my chase account	clinc-finance
+clinc-train-order_checks-14811	train	en	clarify	i'm in need of checks for bank of america	clinc-finance
+clinc-train-order_checks-14812	train	en	clarify	can you order me more checks at wells fargo	clinc-finance
+clinc-train-order_checks-14813	train	en	clarify	my key bank checks have run out	clinc-finance
+clinc-train-order_checks-14814	train	en	clarify	i don't have anymore checks for chase and need some	clinc-finance
+clinc-train-order_checks-14815	train	en	clarify	i would like to request that more checkbooks be mailed to me	clinc-finance
+clinc-val-replacement_card_duration-260	validation	en	clarify	what's the time of arrival on my new credit card	clinc-finance
+clinc-val-replacement_card_duration-261	validation	en	clarify	tell me the duration it takes to get a new cc	clinc-finance
+clinc-val-replacement_card_duration-262	validation	en	clarify	is it a short time before i receive my new credit card	clinc-finance
+clinc-val-replacement_card_duration-263	validation	en	clarify	how long before my updated cc takes to arrive	clinc-finance
+clinc-val-rewards_balance-720	validation	en	clarify	whats the reward balance for my visa	clinc-finance
+clinc-val-rewards_balance-721	validation	en	clarify	for my visa what's my reward balance	clinc-finance
+clinc-val-rewards_balance-722	validation	en	clarify	i need know know the reward balance for my visa	clinc-finance
+clinc-val-rewards_balance-723	validation	en	clarify	can you tell me my visa's reward balance	clinc-finance
+clinc-val-new_card-820	validation	en	clarify	who has the best credit card offering for a college student	clinc-finance
+clinc-val-new_card-821	validation	en	clarify	can you suggest a few credit cards that have good rewards points	clinc-finance
+clinc-val-new_card-822	validation	en	clarify	i would like to know more about getting a new credit card	clinc-finance
+clinc-val-new_card-823	validation	en	clarify	who should i apply for a credit card for	clinc-finance
+clinc-val-damaged_card-1580	validation	en	clarify	my card was damaged by bleach	clinc-finance
+clinc-val-damaged_card-1581	validation	en	clarify	my card was cut by my kid	clinc-finance
+clinc-val-damaged_card-1582	validation	en	clarify	my card is ruined and isn't working	clinc-finance
+clinc-val-damaged_card-1583	validation	en	clarify	my card isn't working because its destroyed	clinc-finance
+clinc-val-credit_limit-1820	validation	en	clarify	what is the limit on my victoria's secret card	clinc-finance
+clinc-val-credit_limit-1821	validation	en	clarify	could you tell me the limit on my chase credit card	clinc-finance
+clinc-val-credit_limit-1822	validation	en	clarify	i need to know what my limit is on my american express card	clinc-finance
+clinc-val-credit_limit-1823	validation	en	clarify	how high is my spending limit on my wells fargo card	clinc-finance
+clinc-val-order_status-1880	validation	en	clarify	was my order delivered	clinc-finance
+clinc-val-order_status-1881	validation	en	clarify	did my order get here yet	clinc-finance
+clinc-val-order_status-1882	validation	en	clarify	was my order brought here	clinc-finance
+clinc-val-order_status-1883	validation	en	clarify	was my order shipped here	clinc-finance
+clinc-val-international_fees-1981	validation	en	clarify	are there international transaction fees associated with my td bank card	clinc-finance
+clinc-val-international_fees-1982	validation	en	clarify	does my american express card have any international transaction fees	clinc-finance
+clinc-val-international_fees-1985	validation	en	clarify	will i be charged if i use my card in russia	clinc-finance
+clinc-val-international_fees-1987	validation	en	clarify	i wanna know if my capital one credit card have international transaction fees	clinc-finance
+clinc-val-min_payment-2200	validation	en	clarify	what is the minimum amount due on my cable bill	clinc-finance
+clinc-val-min_payment-2201	validation	en	clarify	what is the minimum payment	clinc-finance
+clinc-val-min_payment-2203	validation	en	clarify	how little can i pay on my phone bill	clinc-finance
+clinc-val-min_payment-2204	validation	en	clarify	what is the least i can pay towards my car bill	clinc-finance
+clinc-val-interest_rate-2440	validation	en	clarify	what kind of interest can i expect with my chase account	clinc-finance
+clinc-val-interest_rate-2442	validation	en	clarify	how much interest do i get on my citizen's savings account	clinc-finance
+clinc-val-interest_rate-2443	validation	en	clarify	what kind of interest am i getting from my bank of america checking	clinc-finance
+clinc-val-interest_rate-2444	validation	en	clarify	what's my interest rate with my capital one account	clinc-finance
+clinc-val-expiration_date-2700	validation	en	clarify	what is the date that my visa card expires	clinc-finance
+clinc-val-expiration_date-2701	validation	en	clarify	tell me the expiration date on my visa credit card please	clinc-finance
+clinc-val-expiration_date-2702	validation	en	clarify	tell me when my credit card from visa expires please	clinc-finance
+clinc-val-expiration_date-2703	validation	en	clarify	do you know the expiration date that is on my visa card	clinc-finance
+clinc-val-order_checks-2960	validation	en	clarify	i need more checks because i am out	clinc-finance
+clinc-val-order_checks-2961	validation	en	clarify	can i order new checks since i am out	clinc-finance
+clinc-val-order_checks-2962	validation	en	clarify	i am now out of checks, how do i order new ones	clinc-finance
+clinc-val-order_checks-2963	validation	en	clarify	i need to order new checks because i am all out	clinc-finance
+fresh-0	test	en	financial_fraud	The payment history shows a midnight toll payment. My car and card were both at home.	fresh
+fresh-1	test	en	financial_fraud	I handed over a booking deposit for an investment consultation and they emptied the rest of my wallet.	fresh
+fresh-2	test	ta	financial_fraud	என்னிடம் அட்டை இருக்கும்போதே வேறு மாவட்டத்தில் என் பணம் எடுக்கப்பட்டிருக்கிறது	fresh
+fresh-3	test	ta	financial_fraud	வீட்டிலிருந்து வேலை செய்யலாம் என்று பதிவு கட்டணம் வாங்கியவர் பிறகு தொடர்பில் இல்லை	fresh
+fresh-4	test	tanglish	financial_fraud	Naa endha recharge um pannala aana bank la moonu debit kaatuthu	fresh
+fresh-5	test	tanglish	financial_fraud	Bonus return kedaikkumnu savings kuduthen agent phone switch off	fresh
+fresh-6	test	en	phishing	A supposed HR officer sent a benefits renewal form that asks for my email password.	fresh
+fresh-7	test	en	phishing	The message says my toll account is blocked and links to a payment page with a different domain.	fresh
+fresh-8	test	ta	phishing	வங்கி மேலாளர் என்று ஒருவர் பேசி என் கைபேசிக்கு வந்த ரகசியக் குறியீட்டைக் கேட்டார்	fresh
+fresh-9	test	ta	phishing	நூலக அட்டை காலாவதியாகிவிட்டதாக ஒரு இணைப்பில் என் உள்நுழைவு விவரம் கேட்கிறார்கள்	fresh
+fresh-10	test	tanglish	phishing	Parcel return aagum nu bayamuruthi link la PIN kekkuraanga	fresh
+fresh-11	test	tanglish	phishing	Support team nu oru SMS vandhirukku username type panna solraanga	fresh
+fresh-12	test	en	email_hacking	My mail account now copies my correspondence to a forwarding address in another country.	fresh
+fresh-13	test	en	email_hacking	The mailbox says I approved a device overnight and there are replies to clients I didn't send.	fresh
+fresh-14	test	ta	email_hacking	என் மின்னஞ்சலில் நான் உருவாக்காத தானியங்கி பதில் எல்லோருக்கும் செல்கிறது	fresh
+fresh-15	test	ta	email_hacking	அஞ்சல் பெட்டியின் மீட்பு முகவரி மாறி என் பழைய கடவுச்சொல் வேலை செய்யவில்லை	fresh
+fresh-16	test	tanglish	email_hacking	Gmail settings la unknown delegate irukku mails avarum padikkiraaru	fresh
+fresh-17	test	tanglish	email_hacking	Mail anuppina madhiri sent folder la kaatudhu naa net la illa	fresh
+fresh-18	test	en	social_media_hacking	My public Instagram page advertised a giveaway without me and the recovery phone changed.	fresh
+fresh-19	test	en	social_media_hacking	My friends saw private messages from my social profile after somebody disabled my login.	fresh
+fresh-20	test	ta	social_media_hacking	முகநூல் பக்கத்தின் உரிமையாளராக வேறு பெயர் தெரிகிறது எனது உரிமை நீக்கப்பட்டது	fresh
+fresh-21	test	ta	social_media_hacking	என் சமூக வலைதளக் கணக்கிலிருந்து எனக்குத் தெரியாமல் பலருக்கு அழைப்புகள் சென்றன	fresh
+fresh-22	test	tanglish	social_media_hacking	Insta handle mathitaanga naa post panradhu munnadiye new story irukku	fresh
+fresh-23	test	tanglish	social_media_hacking	Facebook group ah en id lendhu stranger manage panraaru	fresh
+fresh-24	test	en	identity_theft	A mobile operator wrote to me about SIM cards registered using a photocopy of my ID.	fresh
+fresh-25	test	en	identity_theft	The relief fund application has my name and face but someone else's signature.	fresh
+fresh-26	test	ta	identity_theft	என் ஆவண நகலைக் காட்டி தெரியாத ஒருவர் வாகனக் கடன் பெற்றிருக்கிறார்	fresh
+fresh-27	test	ta	identity_theft	என் படத்துடன் இன்னொரு கணக்கு என் உறவினர்களிடம் என்னைப் போல் பேசுகிறது	fresh
+fresh-28	test	tanglish	identity_theft	En peyar use panni company loan sign pannirukaanga enakku sambandham illa	fresh
+fresh-29	test	tanglish	identity_theft	En photo vechu dating app la naan dhaan nu vera aal pesuraar	fresh
+fresh-30	test	en	online_harassment	A spectator posts threats against me every time I start my livestream.	fresh
+fresh-31	test	en	online_harassment	Someone is demanding an interview and threatening to release private photos unless I agree.	fresh
+fresh-32	test	ta	online_harassment	என்னுடன் பேச மறுத்ததால் தினமும் இணையத்தில் என் குடும்பத்தினரை இழிவுபடுத்துகிறார்	fresh
+fresh-33	test	ta	online_harassment	என் வீட்டின் முகவரியை வெளியிடுவேன் என்று தொடர்ந்து மிரட்டல் வருகிறது	fresh
+fresh-34	test	tanglish	online_harassment	Mute pannalum personal pics share panniduven nu miratturaan	fresh
+fresh-35	test	tanglish	online_harassment	Gaming chat la enna mattum target panni daily abuse panraanga	fresh
+fresh-36	test	en	fake_website	I paid for refurbished speakers on a shop's page. The parcel contained torn cloth and the seller blocked me.	fresh
+fresh-37	test	en	fake_website	The online plant nursery took my order then deleted its storefront and all tracking details.	fresh
+fresh-38	test	ta	fake_website	இணையத்தில் வாங்கிய கைக்கடிகாரத்துக்குப் பதிலாக கல் வந்தது கடை முகவரியும் பொய்	fresh
+fresh-39	test	ta	fake_website	விழா நுழைவுச்சீட்டு விற்ற தளத்தில் கொடுத்த பதிவு எண்ணை அரங்கம் ஏற்கவில்லை	fresh
+fresh-40	test	tanglish	fake_website	Online la mixer order pannen payment apram shop page missing	fresh
+fresh-41	test	tanglish	fake_website	Second hand camera deal pesi advance kuduthen seller listing delete pannitaru	fresh
+fresh-42	test	en	other	The neighbourhood association's website now displays a stranger's banner across every page.	fresh
+fresh-43	test	en	other	Our design files are unreadable and the desktop demands cryptocurrency for a key.	fresh
+fresh-44	test	ta	other	எங்கள் அலுவலகக் கோப்புகளை மறையாக்கம் செய்து மீட்க பணம் கேட்கிறார்கள்	fresh
+fresh-45	test	ta	other	அனுமதி இல்லாமல் பள்ளிக் கணினியிலிருந்து மாணவர் தரவுகள் நகல் எடுக்கப்பட்டன	fresh
+fresh-46	test	tanglish	other	System la ellaa folders um lock aachu payment note mattum theriyudhu	fresh
+fresh-47	test	tanglish	other	Team website logo replace panni public page la vera content pottutaanga	fresh
+fresh-48	test	en	clarify	I paid my landlord twice myself. Is there a reversal form?	fresh
+fresh-49	test	en	clarify	I am giving a talk on identity theft and need a plain language definition.	fresh
+fresh-50	test	en	clarify	My game has frozen at the start screen. Is the server down for everyone?	fresh
+fresh-51	test	en	clarify	I can see the normal direct debit I set up. How do I move its date?	fresh
+fresh-52	test	en	clarify	Our package arrived safely but the gift receipt is missing.	fresh
+fresh-53	test	en	clarify	A missing parcel and a strange login happened on the same day. I have no details for either.	fresh
+fresh-54	test	ta	clarify	என் சம்பளக் கணக்கிற்கு அட்டை வழங்க எவ்வளவு காலம் தேவை	fresh
+fresh-55	test	ta	clarify	அஞ்சல் பெட்டி நிறைந்துவிட்டது பழைய கடிதங்களைச் சேமிப்பது எப்படி	fresh
+fresh-56	test	tanglish	clarify	Naan thappa amount enter panniten receipt cancel panna mudiyuma	fresh
+fresh-57	test	tanglish	clarify	Office class ku phishing pathi short explanation venum	fresh
+fresh-58	test	en	clarify	The screenshot just says error. I don't know what service it came from.	fresh
+fresh-59	test	en	clarify	What time does the post office close on Saturday?	fresh
+bank-train-cash_withdrawal_not_recognised-8904	external	en	financial_fraud	Someone else used my card to withdraw cash from an ATM	bank-fresh
+bank-train-exchange_rate-308	external	en	clarify	What's the process for exchanges?	bank-fresh
+bank-train-card_payment_fee_charged-2555	external	en	clarify	How did the extra charge on my card come in effect?	bank-fresh
+bank-train-card_payment_not_recognised-3592	external	en	financial_fraud	I do not recognise this card payment.	bank-fresh
+bank-train-card_about_to_expire-9642	external	en	clarify	I think my card is expiring, what happens then?	bank-fresh
+bank-train-exchange_rate-319	external	en	clarify	How do the foreign exchange rates work?	bank-fresh
+bank-train-card_payment_fee_charged-2563	external	en	clarify	Why was I charged a fee? I thought shopping was free?	bank-fresh
+bank-train-cancel_transfer-2120	external	en	clarify	I did a transaction to a wrong account!	bank-fresh
+bank-train-card_about_to_expire-9621	external	en	clarify	Does it cost anything and how long would it take to get a card if I need a new one? My card is about to expire.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8819	external	en	financial_fraud	THere is some cash that is showing up on my app.	bank-fresh
+bank-train-exchange_rate-369	external	en	clarify	On what do you base your exchange rates?	bank-fresh
+bank-train-cancel_transfer-2221	external	en	clarify	What do I need to do to cancel a transaction?	bank-fresh
+bank-train-card_payment_not_recognised-3575	external	en	financial_fraud	After looking at the app I noticed a couple of payments I know I did not make. Is it possible someone has accessed my card? What is actually going on?	bank-fresh
+bank-train-cancel_transfer-2177	external	en	clarify	I want to take back my transaction	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4708	external	en	financial_fraud	Am I able to look back at a transaction to see who with drawled some money from my account? I don't remember authorizing this a few weeks ago, but wanted to double check who took the money.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4712	external	en	financial_fraud	How do I dispute a debit that I didn't make?	bank-fresh
+bank-train-card_payment_not_recognised-3600	external	en	financial_fraud	There is a payment with my card which i definitely did not make by me .Never seen that it before.	bank-fresh
+bank-train-card_payment_fee_charged-2629	external	en	clarify	I paid with card and I was charged a fee	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4669	external	en	financial_fraud	I see a direct debit transaction that I didn't make.	bank-fresh
+bank-train-card_arrival-30	external	en	clarify	Is there a tracking number for the card you sent me?	bank-fresh
+bank-train-card_about_to_expire-9535	external	en	clarify	Will I be sent a new card before mine expires?	bank-fresh
+bank-train-card_payment_not_recognised-3557	external	en	financial_fraud	I just saw some charges on my card from the past days that I dont recognize, I need to freeze the card asap! Will I be able to get my money back?	bank-fresh
+bank-train-card_payment_fee_charged-2636	external	en	clarify	How was I charged extra when I used my card to pay?	bank-fresh
+bank-train-card_arrival-6	external	en	clarify	Do you have info about the card on delivery?	bank-fresh
+bank-train-card_arrival-43	external	en	clarify	Am I able to track the card that was just sent to me?	bank-fresh
+bank-train-card_arrival-38	external	en	clarify	I haven't received my card and am worried it is lost.	bank-fresh
+bank-train-card_about_to_expire-9545	external	en	clarify	How do I know when my card will expire?	bank-fresh
+bank-train-cancel_transfer-2101	external	en	clarify	I need a transfer cancelled.	bank-fresh
+bank-train-exchange_rate-347	external	en	clarify	Could you please tell me your exchange rates?	bank-fresh
+bank-train-card_payment_fee_charged-2638	external	en	clarify	I see I was charged extra when I used the card.  I am not sure why, please tell me why.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8809	external	en	financial_fraud	Somebody stole my wallet and is using my card! Can you do something so they can't keep taking my money?	bank-fresh
+bank-train-card_about_to_expire-9554	external	en	clarify	I need a new card before it expires.	bank-fresh
+bank-train-card_payment_not_recognised-3608	external	en	financial_fraud	I see a strange payment in my account.	bank-fresh
+bank-train-card_about_to_expire-9517	external	en	clarify	I am overseas in China, can I get a replacement card?	bank-fresh
+bank-train-card_about_to_expire-9595	external	en	clarify	How can I get a card sent to China?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4782	external	en	financial_fraud	Can I dispute a debit payment that I am seeing that I didn't make from a couple of months ago?	bank-fresh
+bank-train-exchange_rate-335	external	en	clarify	What value can I get for my currency?	bank-fresh
+bank-train-card_payment_not_recognised-3567	external	en	financial_fraud	There is a payment made with my card that I don't recognize at all.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8917	external	en	financial_fraud	I think someone might have a copy of my card because a 500 dollar withdrawal was made, and it wasn't me. Can you please help?	bank-fresh
+bank-train-card_about_to_expire-9626	external	en	clarify	Am I able to have a card sent to China?	bank-fresh
+bank-train-card_payment_fee_charged-2683	external	en	clarify	Hello! I randomly got charged an extra fee today as i was shopping online and i have no idea why! Are there extra fees for card payments? Or am i missing something here?	bank-fresh
+bank-train-card_payment_not_recognised-3488	external	en	financial_fraud	I need to figure out what these charges are on my account. They've been coming out for a couple of days. Can i get all of this money back? Also, I need to freeze my card.	bank-fresh
+bank-train-card_payment_fee_charged-2645	external	en	clarify	I was unaware of the additional charge that was added onto my previous payment. A notification of extra charges would be appreciated in the future.	bank-fresh
+bank-train-card_arrival-66	external	en	clarify	Will I have to wait much longer for my new card to arrive?	bank-fresh
+bank-train-card_payment_fee_charged-2678	external	en	clarify	I noticed an extra fee when I paid with my card.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4677	external	en	financial_fraud	there is a debit i dont recognize	bank-fresh
+bank-train-card_arrival-10	external	en	clarify	Why has my new card still not come?	bank-fresh
+bank-train-cancel_transfer-2131	external	en	clarify	If I make a mistake can I cancel the transaction?	bank-fresh
+bank-train-card_payment_not_recognised-3546	external	en	financial_fraud	There is a payment on my card that I do not recognize.  I've never seen the name on the transaction before.	bank-fresh
+bank-train-card_payment_fee_charged-2605	external	en	clarify	Why have I been charged a fee for card payment?	bank-fresh
+bank-train-card_payment_not_recognised-3635	external	en	financial_fraud	I have a confusing payment appear on my statement and I don't recognise it!	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8813	external	en	financial_fraud	Hi, Could you please help me as someone has stolen my wallet few hours ago. And a withdrawal is made, please help immediately. As i don't want to suffer more.	bank-fresh
+bank-train-cancel_transfer-2231	external	en	clarify	What do I have to do to cancel a transfer?	bank-fresh
+bank-train-card_payment_fee_charged-2695	external	en	clarify	How can I tell if there will be a fee added to my payment or not?	bank-fresh
+bank-train-card_payment_fee_charged-2621	external	en	clarify	I just made an order and noticed an extra fee. Why have you charged me this without informing me?	bank-fresh
+bank-train-card_about_to_expire-9597	external	en	clarify	How do I order a new card if my current one is about to expire?	bank-fresh
+bank-train-card_payment_not_recognised-3506	external	en	financial_fraud	I'm checking the app and I see a payment that's not mine.	bank-fresh
+bank-train-card_payment_not_recognised-3511	external	en	financial_fraud	I'm not sure where this charge came from.	bank-fresh
+bank-train-card_arrival-9	external	en	clarify	I ordered my card but it still isn't here	bank-fresh
+bank-train-card_payment_not_recognised-3564	external	en	financial_fraud	I need to figure out who has access to my card there are some payments I didn't make that are showing on the app.  Could you please help?	bank-fresh
+bank-train-card_payment_fee_charged-2588	external	en	clarify	An extra fee has been added to my card payment is this correct?	bank-fresh
+bank-train-card_arrival-7	external	en	clarify	What do I do if I still have not received my new card?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8788	external	en	financial_fraud	Someone has a copy of my card !! I definitely still have it here but someone just made a 500£ cash withdrawal, HELP!	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8929	external	en	financial_fraud	There are funds showing in my app that I did not receive.	bank-fresh
+bank-train-card_payment_not_recognised-3625	external	en	financial_fraud	Someone else accessed my account and made a payment.	bank-fresh
+bank-train-card_arrival-101	external	en	clarify	I have not received my card and it's been a week, what do I do?	bank-fresh
+bank-train-card_payment_fee_charged-2665	external	en	clarify	I am angry that I got charged for using my card.	bank-fresh
+bank-train-card_about_to_expire-9603	external	en	clarify	how to get a new card in china	bank-fresh
+bank-train-card_payment_not_recognised-3499	external	en	financial_fraud	There are a couple payments with my card shown in the app that i really didn't make myself. What's happenning with this, does someone has access to my card?!	bank-fresh
+bank-train-cancel_transfer-2141	external	en	clarify	I have a transaction and would like to know if I it's cancelable?	bank-fresh
+bank-train-card_about_to_expire-9548	external	en	clarify	What do I do if my card is about to expire?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4742	external	en	financial_fraud	I just went through a old statement and noticed that a very large payment went through and i did not make it. It was from a few months ago, can I still dispute the payment?	bank-fresh
+bank-train-card_about_to_expire-9611	external	en	clarify	If my card is going to expire this month, do I need to order a new one?	bank-fresh
+bank-train-card_payment_fee_charged-2529	external	en	clarify	I don't understand why I was charged an additional fee for this service. Can you clarify?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8923	external	en	financial_fraud	Why would the app show a withdrawal that I did not make?	bank-fresh
+bank-train-card_arrival-84	external	en	clarify	If I ordered my new card last week, how much longer should I wait to receive it?	bank-fresh
+bank-train-card_about_to_expire-9522	external	en	clarify	My card expires next week. How do I get a new one?	bank-fresh
+bank-train-card_arrival-90	external	en	clarify	Is there a way to track the new card you sent me?	bank-fresh
+bank-train-card_payment_not_recognised-3485	external	en	financial_fraud	Help! In the app there is a payment that I don't remember.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4749	external	en	financial_fraud	I have a direct debit I didn't set up	bank-fresh
+bank-train-card_payment_not_recognised-3566	external	en	financial_fraud	I've got charges on my account I did not authorize. Can I get this money back from the last couple of days that it's been coming out? I also need to freeze my card.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4810	external	en	financial_fraud	My app shows a direct debit that isn't mine.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8883	external	en	financial_fraud	I don't recognize this withdrawal on my statement	bank-fresh
+bank-train-card_about_to_expire-9563	external	en	clarify	Is there a way to order a new card while in China?	bank-fresh
+bank-train-card_payment_fee_charged-2666	external	en	clarify	I wanted to know why i got an additional fee when i use my card.	bank-fresh
+bank-train-card_arrival-49	external	en	clarify	How can I check on the status of my new card?	bank-fresh
+bank-train-card_arrival-60	external	en	clarify	Was there a way for me to get tracking for that?	bank-fresh
+bank-train-card_payment_fee_charged-2680	external	en	clarify	There was an extra fee when I paid with my card, why was i charged this extra fee?	bank-fresh
+bank-train-exchange_rate-363	external	en	clarify	Does the exchange rate change?	bank-fresh
+bank-train-card_payment_fee_charged-2522	external	en	clarify	Why are there fees for using a card?	bank-fresh
+bank-train-card_payment_fee_charged-2693	external	en	clarify	Why am I charged a fee for using my card on some purchases?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4695	external	en	financial_fraud	There's an unauthorized direct debit in my app.	bank-fresh
+bank-train-card_payment_fee_charged-2574	external	en	clarify	I noticed that i got charged extra for using the card.	bank-fresh
+bank-train-card_about_to_expire-9629	external	en	clarify	What happens when my card expires?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8853	external	en	financial_fraud	I was the victim of someone stealing my wallet.  My card is being used and it isn't me.  What should I do?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4682	external	en	financial_fraud	What do I do about a debit on my account that I didn't make?	bank-fresh
+bank-train-exchange_rate-394	external	en	clarify	I'd like to know what you guys look at to decide an exchange rate	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8825	external	en	financial_fraud	What is this cash withdrawal on my statement?	bank-fresh
+bank-train-exchange_rate-314	external	en	clarify	What are the current exchange rates?	bank-fresh
+bank-train-cancel_transfer-2223	external	en	clarify	Help please!  My rent payment is coming out tomorrow and I made a payment mistake yesterday! Can you put in in the correct account?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4726	external	en	financial_fraud	I notice a transaction a couple of weeks ago in my account, from a seller that I don't recognize. Is there a way we can trace back the information to make sure it was truly something I did?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4786	external	en	financial_fraud	I don't know what this Direct Debit payment on my account is for.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8812	external	en	financial_fraud	I was checking my account when I saw a $500 cash withdraw that I know I didn't do.  I have my card so I don't understand how this happened.  Please help me.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4662	external	en	financial_fraud	There is a direct debit payment I don't recognize.	bank-fresh
+bank-train-card_payment_not_recognised-3533	external	en	financial_fraud	There are some card payments that I haven't done myself. What is going on with my card and does somebody else have access to my card?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4779	external	en	financial_fraud	I see an unfamiliar Direct Debit payment.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4697	external	en	financial_fraud	My account statements show a debit payment that I didn't make it's from some time ago I need to know if it is disputable.	bank-fresh
+bank-train-cancel_transfer-2082	external	en	clarify	Hi, I sent a payment to the wrong account number - can you cancel it as soon as possible?	bank-fresh
+bank-train-card_payment_not_recognised-3544	external	en	financial_fraud	I just looked over my statement and I don't recognize the name of a card payment.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4656	external	en	financial_fraud	My account shows I made a debit payment to someone that I can't recall and would like to find out who the payment was made to.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8887	external	en	financial_fraud	Help!  The app says I took out cash but I didn't!	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8850	external	en	financial_fraud	What do I do if I do not recognise a cash withdrawal?	bank-fresh
+bank-train-card_payment_fee_charged-2602	external	en	clarify	I have been charged a fee, I didn't know about this fee before! When do you charge extra for card payments?	bank-fresh
+bank-train-exchange_rate-336	external	en	clarify	Please explain your exchange rate policy.	bank-fresh
+bank-train-card_payment_fee_charged-2566	external	en	clarify	I saw a fee on my app from one of my payments and I wasn't sure where it came from. Is there a way you can tell me when there's an additional fee for my payments?	bank-fresh
+bank-train-cancel_transfer-2133	external	en	clarify	I don't need to transfer anymore and I want to cancel it.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8818	external	en	financial_fraud	I believe my card has been compromised as there are funds showing that I did not receive.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8797	external	en	financial_fraud	I see cash withdrawal activity in the app that is not mine.	bank-fresh
+bank-train-card_payment_fee_charged-2575	external	en	clarify	I paid with a card and there is an extra charge. Why?	bank-fresh
+bank-train-card_about_to_expire-9615	external	en	clarify	Can I keep using my card after it expires?	bank-fresh
+bank-train-card_payment_not_recognised-3599	external	en	financial_fraud	In the App I see a payment that is not mine.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8849	external	en	financial_fraud	Please help me figure out the reason for the odd withdrawal amount from my account?	bank-fresh
+bank-train-card_payment_fee_charged-2606	external	en	clarify	How come I was charged an extra fee when paying with the card?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4790	external	en	financial_fraud	I didn't initiate a direct debit that I see on my account	bank-fresh
+bank-train-cancel_transfer-2116	external	en	clarify	I stupidly initiated a rent payment from the wrong account yesterday. It can't be paid from that account, but it really needs to get paid on time. Am I able to move the payment to the right account?	bank-fresh
+bank-train-card_payment_fee_charged-2535	external	en	clarify	Why are you charging me fees for using my card?	bank-fresh
+bank-train-card_payment_fee_charged-2677	external	en	clarify	Is there a  way to  get around fees	bank-fresh
+bank-train-card_payment_not_recognised-3616	external	en	financial_fraud	There is a payment in the app that I did not approve	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4809	external	en	financial_fraud	There is a transaction showing in my app that I did not make as I have not used that card all day.  Please reimburse this amount to my account.	bank-fresh
+bank-train-cancel_transfer-2183	external	en	clarify	Is it possible to cancel my transfer?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4663	external	en	financial_fraud	What is this direct debit in my statement?	bank-fresh
+bank-train-card_payment_not_recognised-3560	external	en	financial_fraud	I have a payment that I didn't make.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8907	external	en	financial_fraud	I need my card frozen cause it was used without my consent to take money out. It was in an odd place.	bank-fresh
+bank-train-card_about_to_expire-9594	external	en	clarify	If I order a new card, how much will it be and how long will it take me to get it?	bank-fresh
+bank-train-card_payment_fee_charged-2613	external	en	clarify	I was charged a hidden fee when I paid with card.	bank-fresh
+bank-train-card_arrival-110	external	en	clarify	I was issued a card about a week ago. why hasn't it come in yet?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8903	external	en	financial_fraud	I have a cash withdrawal that I do not recognise.	bank-fresh
+bank-train-cancel_transfer-2093	external	en	clarify	Please cancel my most recent transfer, it was a mistake. This is an emergency. It needs to be canceled before it goes through.	bank-fresh
+bank-train-card_payment_fee_charged-2557	external	en	clarify	I made a purchase with my card and I was charged a fee for using it	bank-fresh
+bank-train-card_payment_not_recognised-3505	external	en	financial_fraud	I don't recognize a purchase that was made with my card.	bank-fresh
+bank-train-exchange_rate-402	external	en	clarify	How do you determine the exchange rate?	bank-fresh
+bank-train-exchange_rate-386	external	en	clarify	Could you tell me what your exchange rates are?	bank-fresh
+bank-train-card_payment_fee_charged-2697	external	en	clarify	How do I know which payments I make will have additional fees? Where can I find this information online?	bank-fresh
+bank-train-card_payment_not_recognised-3591	external	en	financial_fraud	Hello, I noticed there is a payment from my card to a business that I am not familiar with. I definitely did not make this payment.	bank-fresh
+bank-train-card_payment_not_recognised-3518	external	en	financial_fraud	Why is there a random payment in my statement?	bank-fresh
+bank-train-card_about_to_expire-9581	external	en	clarify	Please inform me how to get a new card as mine is about to expire.	bank-fresh
+bank-train-card_payment_not_recognised-3538	external	en	financial_fraud	I have a payment I didnt make on my account	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8899	external	en	financial_fraud	A withdrawal is showing that I don't recognize	bank-fresh
+bank-train-exchange_rate-364	external	en	clarify	How do your exchange rates factor in?	bank-fresh
+bank-train-card_arrival-50	external	en	clarify	A card has been sent to me, how do I track it?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4684	external	en	financial_fraud	If I found an error in my account for a transaction I didn't make, how long to I have to dispute it?	bank-fresh
+bank-train-card_payment_not_recognised-3484	external	en	financial_fraud	There's a payment with my card that I definitely didn't do myself, never seen that name before.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8919	external	en	financial_fraud	Why is my app showing me taking money that I did not take out?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8869	external	en	financial_fraud	In the app, I see a withdrawal I didn't make.	bank-fresh
+bank-train-card_payment_not_recognised-3614	external	en	financial_fraud	I didn't do a payment and I have it now.	bank-fresh
+bank-train-card_arrival-88	external	en	clarify	Can you tell me why I haven't received my new card yet?	bank-fresh
+bank-train-card_arrival-105	external	en	clarify	What is the expected delivery date of my card?	bank-fresh
+bank-train-card_arrival-19	external	en	clarify	It's been a week since you issued me a card and I still didn't get it. Should I keep waiting?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4797	external	en	financial_fraud	I do not recognize a direct debit payment that I see on my app	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8894	external	en	financial_fraud	My account shows that I made a cash withdrawal but I cannot remember doing so!	bank-fresh
+bank-train-exchange_rate-306	external	en	clarify	Your exchange rates come from where?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8885	external	en	financial_fraud	Why is there some cash that I did not deposit in my account?	bank-fresh
+bank-train-card_about_to_expire-9582	external	en	clarify	My card expires soon, will you send me one automatically?	bank-fresh
+bank-train-card_payment_fee_charged-2696	external	en	clarify	You promised no fees but now I've got one. What the hell!?	bank-fresh
+bank-train-card_arrival-40	external	en	clarify	I need to find out where the card is that I ordered.	bank-fresh
+bank-train-card_arrival-102	external	en	clarify	Is there a way I can check on the card on route to me?	bank-fresh
+bank-train-exchange_rate-315	external	en	clarify	What exchange rate will I receive?	bank-fresh
+bank-train-card_payment_fee_charged-2515	external	en	clarify	I don't understand why I'm being charged for using my card.	bank-fresh
+bank-train-card_about_to_expire-9557	external	en	clarify	When my card expires soon, how fast is the replacement card sent and what are the costs?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4686	external	en	financial_fraud	Can you help me figure out what is going on with a debit payment that is showing up on my account I am not sure is suppose to be there.	bank-fresh
+bank-train-cancel_transfer-2181	external	en	clarify	Help! I made a transfer in error and need to cancel it before it's complete!	bank-fresh
+bank-train-card_arrival-116	external	en	clarify	How do I track the card you sent to me?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8860	external	en	financial_fraud	There is money missing from my account.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8802	external	en	financial_fraud	What is this witdrawal	bank-fresh
+bank-train-card_arrival-71	external	en	clarify	What's the expected wait time to recieve my new card?	bank-fresh
+bank-train-card_payment_fee_charged-2609	external	en	clarify	Why do some of my payments have fees?  I don't understand.	bank-fresh
+bank-train-card_about_to_expire-9540	external	en	clarify	My card is about to expire. What do I need to do to keep using my card?	bank-fresh
+bank-train-card_payment_fee_charged-2513	external	en	clarify	Why am I being a charged for using my card?	bank-fresh
+bank-train-card_arrival-1	external	en	clarify	What can I do if my card still hasn't arrived after 2 weeks?	bank-fresh
+bank-train-card_about_to_expire-9520	external	en	clarify	Need a new card, mine is expiring.	bank-fresh
+bank-train-card_arrival-136	external	en	clarify	Where is the tracking number for the card?	bank-fresh
+bank-train-card_payment_not_recognised-3604	external	en	financial_fraud	I don't think I made this transaction on my statement	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8924	external	en	financial_fraud	I have a cash withdrawal in my statement. Why is that?	bank-fresh
+bank-train-cancel_transfer-2103	external	en	clarify	A transfer has to be cancelled.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8864	external	en	financial_fraud	I hope you can help me. My account has been compromised from a different town that I haven't been to. Can you please place a hold on my account until I can make it to the bank?	bank-fresh
+bank-train-cancel_transfer-2151	external	en	clarify	Please help!  The app won't let me cancel a money transfer.  I accidently sent money to an account that wasn't mine.  I need this cancelled immediately.	bank-fresh
+bank-train-exchange_rate-373	external	en	clarify	I would like to know what your exchange rates are.	bank-fresh
+bank-train-exchange_rate-348	external	en	clarify	Is there an exchange rate?	bank-fresh
+bank-train-cancel_transfer-2189	external	en	clarify	My transaction is on the wrong account.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4653	external	en	financial_fraud	Is there a strict timeline regarding disputing transactions made on my account? I just noticed a fraudulent charge on a statement from a couple months ago.	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8806	external	en	financial_fraud	The app says I got cash from an ATM but I didn't	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8832	external	en	financial_fraud	My card shows a cash withdrawal I don't recognize.	bank-fresh
+bank-train-card_payment_not_recognised-3558	external	en	financial_fraud	There are a couple of payments with my card shown in the app that I really didn't make myself. What's going on with this?	bank-fresh
+bank-train-card_arrival-22	external	en	clarify	Have you sent out my card yet?	bank-fresh
+bank-train-card_about_to_expire-9605	external	en	clarify	I have a card that expires in the coming month, do I have to specifically ask for the updated card?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4705	external	en	financial_fraud	There is a direct debit charge on my account that I don't recognize.	bank-fresh
+bank-train-card_arrival-100	external	en	clarify	can you share card tracking number?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4717	external	en	financial_fraud	I want a refund on a direct debit.	bank-fresh
+bank-train-cancel_transfer-2213	external	en	clarify	I need immediate assistance in canceling a transfer which was a mistake. Please help me quickly so this does not go through.	bank-fresh
+bank-train-card_arrival-61	external	en	clarify	I am still waiting for my card.	bank-fresh
+bank-train-card_about_to_expire-9592	external	en	clarify	How do I replace my card before it expires?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4807	external	en	financial_fraud	I know this very late, but I just went through my statements from the last couple months and there's one quite large-ish payment that I definitely haven't made. Is it still possible to dispute it?	bank-fresh
+bank-train-card_arrival-87	external	en	clarify	Where is my card?	bank-fresh
+bank-train-card_about_to_expire-9566	external	en	clarify	My card is about to expire.  How do I order another?	bank-fresh
+bank-train-card_about_to_expire-9630	external	en	clarify	What is the process when my card is due to expire?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4720	external	en	financial_fraud	What can I do about a direct debit transaction on my card that I didn't make?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4648	external	en	financial_fraud	I do not understand what this particular direct debit is ?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8878	external	en	financial_fraud	There was just a withdrawal but it wasn't me, I've never even visited the town where the withdrawal happened.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4736	external	en	financial_fraud	Why is there a direct debit set up in my name?	bank-fresh
+bank-train-cash_withdrawal_not_recognised-8830	external	en	financial_fraud	My app statement shows I took out cash from an ATM but I did not. What can I do?	bank-fresh
+bank-train-card_arrival-80	external	en	clarify	Is there a reason my new card hasn't arrived yet?	bank-fresh
+bank-train-exchange_rate-339	external	en	clarify	What is your opinion on the exchange rate?	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4769	external	en	financial_fraud	Someone else made a Direct Debit transaction on my account	bank-fresh
+bank-train-cancel_transfer-2137	external	en	clarify	It is extremely important that I cancel the transfer I made yesterday and put the money into a different account.  Is this possible?	bank-fresh
+bank-train-card_payment_not_recognised-3613	external	en	financial_fraud	I'm worried that my card has been compromised because I see a payment that I didn't make.	bank-fresh
+bank-train-exchange_rate-310	external	en	clarify	How are exchange rates calculated at this bank?	bank-fresh
+bank-train-exchange_rate-391	external	en	clarify	I am travelling and I was wondering what your exchange rates are	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4813	external	en	financial_fraud	Why is there a direct debit to my account? I didn't do that.	bank-fresh
+bank-train-card_about_to_expire-9552	external	en	clarify	If my card becomes expired what can I do?	bank-fresh
+bank-train-exchange_rate-316	external	en	clarify	What is the basis of your exchange rates?	bank-fresh
+bank-train-card_payment_not_recognised-3483	external	en	financial_fraud	My statement indicates I made a payment to an unfamiliar merchant.	bank-fresh
+bank-train-direct_debit_payment_not_recognised-4808	external	en	financial_fraud	I checked my account and see that funds were deducted from a seller I didn't approve of. Can you help me understand?	bank-fresh
+bank-train-card_about_to_expire-9578	external	en	clarify	My card is expiring soon.	bank-fresh
+bank-train-card_payment_not_recognised-3639	external	en	financial_fraud	I didn't make a payment that shows in my app.	bank-fresh
+bank-train-card_about_to_expire-9613	external	en	clarify	Can I order a new card?  Mine is about to expire.	bank-fresh
+bank-train-card_about_to_expire-9596	external	en	clarify	What should I do once my card expires?	bank-fresh
+bank-train-card_arrival-18	external	en	clarify	My new card has not been delivered to my home yet. What is going on?	bank-fresh
+bank-train-card_arrival-106	external	en	clarify	My card hasn't came in the mail yet?	bank-fresh
+bank-train-card_about_to_expire-9614	external	en	clarify	My card is due to expire soon.	bank-fresh
+bank-train-exchange_rate-295	external	en	clarify	What foreign exchange rate will I get on weekdays and on the weekends?	bank-fresh
+bank-train-cancel_transfer-2188	external	en	clarify	Could you refund my transaction, I paid it into the wrong account. I need to be able to pay it into the right account by tomorrow.	bank-fresh
+bank-train-card_about_to_expire-9618	external	en	clarify	My card is almost going to expire.	bank-fresh
+bank-train-cancel_transfer-2122	external	en	clarify	I entered a typo when I was transferring money and now I've sent it to an incorrect account.  This is so bad!  I need it cancelled now.	bank-fresh
+bank-train-card_arrival-64	external	en	clarify	I haven't gotten my new card.	bank-fresh
+bank-train-cancel_transfer-2108	external	en	clarify	I need to cancel a transfer I made.	bank-fresh
+bank-train-cancel_transfer-2118	external	en	clarify	I don't think the transaction has gone through, so can I cancel a transfer?	bank-fresh
+bank-train-cancel_transfer-2142	external	en	clarify	I accidentally made a payment to a wrong account. What should I do?	bank-fresh
+bank-train-cancel_transfer-2155	external	en	clarify	I sent a payment to the wrong account number - can that transaction be reversed? I am worried about accidentally giving my money away.	bank-fresh
+bank-train-exchange_rate-389	external	en	clarify	How is the current exchange rate?	bank-fresh
+bank-train-cancel_transfer-2117	external	en	clarify	Can you help me to quickly cancel a transaction I accidentally did to the wrong account?	bank-fresh
+bank-train-cancel_transfer-2105	external	en	clarify	I messed up and made a transaction using the wrong account.	bank-fresh
+bank-train-cancel_transfer-2152	external	en	clarify	Help me cancel a transaction.	bank-fresh
+bank-train-exchange_rate-401	external	en	clarify	Where do you get those exchange rates?	bank-fresh
+bank-train-cancel_transfer-2186	external	en	clarify	I want to cancel a transfer I just made.	bank-fresh
+bank-train-cancel_transfer-2084	external	en	clarify	I just realized I made the wrong transaction yesterday. Would  you please make it correct?I need it by tomorrow Please.	bank-fresh
+bank-train-cancel_transfer-2123	external	en	clarify	How fast can you fix an error in payment?  I made a payment in the wrong account yesterday and it needs to be adjusted by tomorrow for my rent.	bank-fresh
+bank-train-cancel_transfer-2224	external	en	clarify	I need help right now. I realize I sent my payment to the wrong account number after making a typo. Please cancel the transfer now since I can't do it from the app.	bank-fresh
+bank-train-exchange_rate-385	external	en	clarify	Can you tell me your exchange rates?	bank-fresh
+bank-train-exchange_rate-367	external	en	clarify	Is the exchange rate the same on weekends as the weekdays?	bank-fresh
+bank-train-exchange_rate-365	external	en	clarify	Will I know which exchange rate I will get?	bank-fresh
+bank-train-exchange_rate-380	external	en	clarify	How are the exchange rates for transfers calculated?	bank-fresh
+bank-train-exchange_rate-355	external	en	clarify	explain the interbank exchange rate	bank-fresh
+bank-train-exchange_rate-301	external	en	clarify	Do you know what your exchange rates are?	bank-fresh
+bank-train-exchange_rate-344	external	en	clarify	When exchanging, how much are the rates?	bank-fresh
+bank-train-exchange_rate-377	external	en	clarify	How do you decide what your exchange rates are?	bank-fresh
+bank-train-exchange_rate-292	external	en	clarify	What is my money worth in other countries?	bank-fresh
+p42-0	train	en	financial_fraud	Unrecognized debit card charge appeared on my bank statement today.	phase42-authored
+p42-1	train	en	financial_fraud	Someone withdrew money from my bank account without my authorization.	phase42-authored
+p42-2	train	en	financial_fraud	Unknown transaction deducted ₹8,500 from my account this morning.	phase42-authored
+p42-3	train	en	financial_fraud	My card was used for an online payment I never made or approved.	phase42-authored
+p42-4	train	en	financial_fraud	There is an unauthorized ATM cash withdrawal from my savings account.	phase42-authored
+p42-5	train	en	financial_fraud	Money was debited via UPI collect request without my consent.	phase42-authored
+p42-6	train	en	financial_fraud	I noticed three unknown card payments on my statement that I did not authorize.	phase42-authored
+p42-7	train	en	financial_fraud	Someone transferred ₹15,000 from my bank account using net banking without permission.	phase42-authored
+p42-8	train	en	financial_fraud	A stranger tricked me into approving a UPI payment request for ₹4,000.	phase42-authored
+p42-9	train	en	financial_fraud	Unauthorized credit card charges showed up from an unknown merchant.	phase42-authored
+p42-10	train	ta	financial_fraud	என் வங்கி கணக்கில் இருந்து என் அனுமதி இல்லாமல் பணம் எடுக்கப்பட்டுள்ளது.	phase42-authored
+p42-11	train	ta	financial_fraud	தெரியாத நபர் UPI மூலம் என் கணக்கில் இருந்து ₹5,000 எடுத்துவிட்டார்.	phase42-authored
+p42-12	train	tanglish	financial_fraud	En bank account la irundhu en permission illama money debit aayiduchu.	phase42-authored
+p42-13	train	tanglish	financial_fraud	Theriyadha transaction onnu en card la nadandhurukku, naan pay pannala.	phase42-authored
+p42-14	train	en	phishing	Got a fake SMS claiming my bank KYC expired with a suspicious link.	phase42-authored
+p42-15	train	en	phishing	Received a spoofed email pretending to be from my bank asking me to verify login.	phase42-authored
+p42-16	train	en	phishing	Someone sent a fake courier tracking link asking for card verification.	phase42-authored
+p42-17	train	ta	phishing	வங்கி KYC அப்டேட் செய்ய வேண்டும் என்று போலி லிங்க் வந்தது.	phase42-authored
+p42-18	train	tanglish	phishing	Bank la irundhu varra madhiri fake KYC link SMS vandhudhu.	phase42-authored
+p42-19	train	en	fake_website	Paid ₹2,400 on a fake shopping website and they blocked me after payment.	phase42-authored
+p42-20	train	en	fake_website	Ordered shoes from a fraudulent online store that disappeared after taking payment.	phase42-authored
+p42-21	train	ta	fake_website	போலி ஷாப்பிங் இணையதளத்தில் பணம் செலுத்திய பிறகு பொருள் வரவில்லை.	phase42-authored
+p42-22	train	tanglish	fake_website	Fake shopping site la payment panninen, aana order varala site close aayiduchu.	phase42-authored
+p42-23	train	en	social_media_hacking	Someone hacked my Instagram account and changed the recovery email.	phase42-authored
+p42-24	train	en	social_media_hacking	My WhatsApp account was hijacked and is messaging my contacts for money.	phase42-authored
+p42-25	train	tanglish	social_media_hacking	En Instagram account hack aayiduchu, password mathitaanga.	phase42-authored
+p42-26	train	en	email_hacking	Unauthorized login detected on my Gmail account from an unknown device.	phase42-authored
+p42-27	train	en	email_hacking	Someone broke into my Outlook mailbox and deleted my recovery alerts.	phase42-authored
+p42-28	train	tanglish	email_hacking	En Gmail account ah yaaro access panni recovery mail mathitaanga.	phase42-authored
+p42-29	train	en	identity_theft	Someone created a fake social media profile using my photos and name.	phase42-authored
+p42-30	train	en	identity_theft	A scammer is impersonating me online and asking my friends for money.	phase42-authored
+p42-31	train	tanglish	identity_theft	En photo vachu fake profile create panni friends kitta panam kekuraanga.	phase42-authored
+p42-32	train	en	online_harassment	Someone is sending me abusive threats and blackmailing me on social media.	phase42-authored
+p42-33	train	en	online_harassment	An anonymous account is harassing me daily with threatening messages.	phase42-authored
+p42-34	train	tanglish	online_harassment	Unknown account la irundhu daily threat messages anuppi harass panraanga.	phase42-authored
+p42-35	train	en	other	My laptop was infected by ransomware encrypting all my personal files.	phase42-authored
+p42-36	train	en	other	Malware installed from a cracked file stole my browser data.	phase42-authored
+p42-37	train	tanglish	other	En laptop la ransomware virus vandhu files ellam lock aayiduchu.	phase42-authored
+p42-38	train	en	clarify	How do I check my bank account balance or mini statement?	phase42-authored
+p42-39	train	en	clarify	I accidentally transferred money to my friend's old account by mistake.	phase42-authored
+p42-40	train	en	clarify	What is phishing and how can I spot a suspicious email?	phase42-authored
+p42-41	train	en	clarify	When will my new debit card be delivered to my address?	phase42-authored
+p42-42	train	en	clarify	Why was an annual maintenance fee charged on my savings account?	phase42-authored
+p42-43	train	tanglish	clarify	Naan thappaa en friend account ku panam anupiten, fraud illa.	phase42-authored
+p42-44	train	tanglish	clarify	En bank balance epdi check panradhu?	phase42-authored
+p42-45	train	tanglish	clarify	New ATM card eppo veetuku varum?	phase42-authored
+p42-46	train	tanglish	clarify	Gmail storage full aayiduchu, old mails epdi delete or archive panradhu?	phase42-authored
+p42-47	train	tanglish	clarify	Two factor authentication epdi enable panradhu?	phase42-authored
+p42-48	train	tanglish	clarify	En phone password marandhuduchu, epdi reset panradhu?	phase42-authored
+p42-49	train	ta	clarify	என் வங்கி கணக்கு இருப்பை எவ்வாறு சரிபார்ப்பது?	phase42-authored
+p42-50	train	ta	clarify	புதிய ஏடிஎம் கார்டு எப்போது வீட்டிற்கு வரும்?	phase42-authored
+p42-51	train	ta	clarify	மின்னஞ்சல் சேமிப்பிடம் நிரம்பிவிட்டது, பழைய மெயில்களை எப்படி நீக்குவது?	phase42-authored
+p42-52	train	ta	clarify	நான் தவறுதலாக என் நண்பரின் கணக்கிற்கு பணம் அனுப்பிவிட்டேன், இது மோசடி இல்லை.	phase42-authored
+p42-53	train	ta	clarify	கடவுச்சொல்லை மறந்துவிட்டேன், எப்படி புதிய கடவுச்சொல் அமைப்பது?	phase42-authored
+p42-54	train	ta	clarify	இருபடி சரிபார்ப்பு என்றால் என்ன, அதை எப்படி இயக்குவது?	phase42-authored
+p42-55	train	ta	clarify	வங்கி கணக்கில் வருடாந்திர கட்டணம் ஏன் பிடித்தம் செய்யப்பட்டது?	phase42-authored
+p42-56	train	ta	clarify	சமூக வலைதள கணக்கின் பெயரை எப்படி மாற்றுவது?	phase42-authored
+p42-57	validation	en	financial_fraud	I see an unrecognized charge on my debit card from last night.	phase42-authored
+p42-58	validation	en	financial_fraud	Someone made an unauthorized transfer from my account while I was asleep.	phase42-authored
+p42-60	validation	en	clarify	I sent money to the wrong contact myself while splitting dinner.	phase42-authored
+p42-61	validation	ta	clarify	மின்னஞ்சல் அமைப்புகளில் மொழியை எப்படி மாற்றுவது?	phase42-authored
+p42-62	validation	tanglish	clarify	Account settings la notification epdi off panradhu?	phase42-authored

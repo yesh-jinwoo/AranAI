@@ -1,0 +1,64 @@
+split	language	label	text
+train	en	financial_fraud	Unrecognized debit card charge appeared on my bank statement today.
+train	en	financial_fraud	Someone withdrew money from my bank account without my authorization.
+train	en	financial_fraud	Unknown transaction deducted ₹8,500 from my account this morning.
+train	en	financial_fraud	My card was used for an online payment I never made or approved.
+train	en	financial_fraud	There is an unauthorized ATM cash withdrawal from my savings account.
+train	en	financial_fraud	Money was debited via UPI collect request without my consent.
+train	en	financial_fraud	I noticed three unknown card payments on my statement that I did not authorize.
+train	en	financial_fraud	Someone transferred ₹15,000 from my bank account using net banking without permission.
+train	en	financial_fraud	A stranger tricked me into approving a UPI payment request for ₹4,000.
+train	en	financial_fraud	Unauthorized credit card charges showed up from an unknown merchant.
+train	ta	financial_fraud	என் வங்கி கணக்கில் இருந்து என் அனுமதி இல்லாமல் பணம் எடுக்கப்பட்டுள்ளது.
+train	ta	financial_fraud	தெரியாத நபர் UPI மூலம் என் கணக்கில் இருந்து ₹5,000 எடுத்துவிட்டார்.
+train	tanglish	financial_fraud	En bank account la irundhu en permission illama money debit aayiduchu.
+train	tanglish	financial_fraud	Theriyadha transaction onnu en card la nadandhurukku, naan pay pannala.
+train	en	phishing	Got a fake SMS claiming my bank KYC expired with a suspicious link.
+train	en	phishing	Received a spoofed email pretending to be from my bank asking me to verify login.
+train	en	phishing	Someone sent a fake courier tracking link asking for card verification.
+train	ta	phishing	வங்கி KYC அப்டேட் செய்ய வேண்டும் என்று போலி லிங்க் வந்தது.
+train	tanglish	phishing	Bank la irundhu varra madhiri fake KYC link SMS vandhudhu.
+train	en	fake_website	Paid ₹2,400 on a fake shopping website and they blocked me after payment.
+train	en	fake_website	Ordered shoes from a fraudulent online store that disappeared after taking payment.
+train	ta	fake_website	போலி ஷாப்பிங் இணையதளத்தில் பணம் செலுத்திய பிறகு பொருள் வரவில்லை.
+train	tanglish	fake_website	Fake shopping site la payment panninen, aana order varala site close aayiduchu.
+train	en	social_media_hacking	Someone hacked my Instagram account and changed the recovery email.
+train	en	social_media_hacking	My WhatsApp account was hijacked and is messaging my contacts for money.
+train	tanglish	social_media_hacking	En Instagram account hack aayiduchu, password mathitaanga.
+train	en	email_hacking	Unauthorized login detected on my Gmail account from an unknown device.
+train	en	email_hacking	Someone broke into my Outlook mailbox and deleted my recovery alerts.
+train	tanglish	email_hacking	En Gmail account ah yaaro access panni recovery mail mathitaanga.
+train	en	identity_theft	Someone created a fake social media profile using my photos and name.
+train	en	identity_theft	A scammer is impersonating me online and asking my friends for money.
+train	tanglish	identity_theft	En photo vachu fake profile create panni friends kitta panam kekuraanga.
+train	en	online_harassment	Someone is sending me abusive threats and blackmailing me on social media.
+train	en	online_harassment	An anonymous account is harassing me daily with threatening messages.
+train	tanglish	online_harassment	Unknown account la irundhu daily threat messages anuppi harass panraanga.
+train	en	other	My laptop was infected by ransomware encrypting all my personal files.
+train	en	other	Malware installed from a cracked file stole my browser data.
+train	tanglish	other	En laptop la ransomware virus vandhu files ellam lock aayiduchu.
+train	en	clarify	How do I check my bank account balance or mini statement?
+train	en	clarify	I accidentally transferred money to my friend's old account by mistake.
+train	en	clarify	What is phishing and how can I spot a suspicious email?
+train	en	clarify	When will my new debit card be delivered to my address?
+train	en	clarify	Why was an annual maintenance fee charged on my savings account?
+train	tanglish	clarify	Naan thappaa en friend account ku panam anupiten, fraud illa.
+train	tanglish	clarify	En bank balance epdi check panradhu?
+train	tanglish	clarify	New ATM card eppo veetuku varum?
+train	tanglish	clarify	Gmail storage full aayiduchu, old mails epdi delete or archive panradhu?
+train	tanglish	clarify	Two factor authentication epdi enable panradhu?
+train	tanglish	clarify	En phone password marandhuduchu, epdi reset panradhu?
+train	ta	clarify	என் வங்கி கணக்கு இருப்பை எவ்வாறு சரிபார்ப்பது?
+train	ta	clarify	புதிய ஏடிஎம் கார்டு எப்போது வீட்டிற்கு வரும்?
+train	ta	clarify	மின்னஞ்சல் சேமிப்பிடம் நிரம்பிவிட்டது, பழைய மெயில்களை எப்படி நீக்குவது?
+train	ta	clarify	நான் தவறுதலாக என் நண்பரின் கணக்கிற்கு பணம் அனுப்பிவிட்டேன், இது மோசடி இல்லை.
+train	ta	clarify	கடவுச்சொல்லை மறந்துவிட்டேன், எப்படி புதிய கடவுச்சொல் அமைப்பது?
+train	ta	clarify	இருபடி சரிபார்ப்பு என்றால் என்ன, அதை எப்படி இயக்குவது?
+train	ta	clarify	வங்கி கணக்கில் வருடாந்திர கட்டணம் ஏன் பிடித்தம் செய்யப்பட்டது?
+train	ta	clarify	சமூக வலைதள கணக்கின் பெயரை எப்படி மாற்றுவது?
+validation	en	financial_fraud	I see an unrecognized charge on my debit card from last night.
+validation	en	financial_fraud	Someone made an unauthorized transfer from my account while I was asleep.
+validation	en	clarify	Can you explain what two-factor authentication does?
+validation	en	clarify	I sent money to the wrong contact myself while splitting dinner.
+validation	ta	clarify	மின்னஞ்சல் அமைப்புகளில் மொழியை எப்படி மாற்றுவது?
+validation	tanglish	clarify	Account settings la notification epdi off panradhu?

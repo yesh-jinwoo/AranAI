@@ -9,30 +9,34 @@
     "phishing",
     "social_media_hacking"
   ],
-  "winner": "Logistic Regression",
-  "dataset_version": "prototype-1",
+  "winner": "Multinomial NB",
+  "dataset_version": "phase42",
   "seed": 41,
   "threshold": 0.7,
-  "model_version": "prototype-1",
+  "scope_threshold": 0.65,
+  "model_version": "prototype-2",
   "packages": {
     "scikit-learn": "1.7.2",
     "numpy": "2.2.6",
     "scipy": "1.18.1",
     "joblib": "1.5.2"
   },
-  "sha256": "69c8398b7094b3bb71a83745e8d1ba9f60e8d9275a96067fd15b212b7d5900c5",
+  "sha256": "786bd3e26efe92fb3cb7e773fc36b637b9147aea145c7c40127bb591248231a9",
   "data_sha256": {
-    "incidents.tsv": "ba675e318ba140807b8e1171cd9be896f4087aa09b68d36ea886b6aeadff1e5b",
-    "clarify.tsv": "9cf02b07a79918b5322356dffbc620f83c53ab43c4f97ba9b82a7d3db1eb29cc"
+    "partitions.tsv": "a91081fb317188539c036038b7e77ffd2f8677dbc6d0cf88564d0b444f7fa20d"
   },
   "training_config": {
-    "features": [
-      "words",
-      "characters"
-    ],
-    "C": 1,
-    "cv_macro_f1": 0.5664532227032226
+    "features": "char",
+    "cv_macro_f1": 0.6644693612538538,
+    "alpha": 0.1
   },
-  "calibration": "3-fold out-of-fold sigmoid, ensemble=False",
-  "evaluation": "ml/evaluation/metrics.json"
+  "gate_config": {
+    "features": "word+char",
+    "C": 2.0,
+    "class_weight": null,
+    "val_f1": 0.9243697478991597,
+    "val_log_loss": 0.3082812660079598
+  },
+  "calibration": "3-fold out-of-fold sigmoid, refit",
+  "evaluation": "ml/phase42/results/final.json"
 }
