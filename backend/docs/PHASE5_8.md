@@ -48,3 +48,7 @@ The new modules are `backend/app/llm/memory.py` and `followup.py`. The integrati
 A standalone greeting returns an immediate, localized introduction from ARAN AI without classifying it as a report or changing pending incident fields. English questions after a Tamil or Tanglish greeting are automatically detected; an explicitly saved language preference still takes precedence. Evidence-only questions stay on the reviewed evidence source, including when a user negates phishing. Numbered evidence summaries retain the transaction-reference and official-portal conditions; the reviewed fallback remains available when a local generation does not meet those conditions.
 
 For a smoke test, send a greeting, ask for evidence for a fictional UPI payment, then request three points in English, Tamil and Tanglish in that same chat. Send a separate report-tracking question to exercise Ollama and confirm that a grounded answer has generation provenance `ollama`.
+
+## Extended response regressions
+
+Separate accidental payments from transactions made under deception, including English, Tamil, and Tanglish phrasing. Accidental transfers use the reviewed UPI issue route; positive evidence of deception still uses urgent financial guidance. Exclude explicitly rejected account providers from recovery routing and show the chosen provider's reviewed instructions without paraphrasing them. When asked whether ARAN AI filed a complaint, it states that it only prepares a draft and does not submit it.

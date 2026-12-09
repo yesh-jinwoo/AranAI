@@ -4,6 +4,7 @@ import re
 from datetime import date, timedelta
 from sqlalchemy import select, func, literal_column
 from app.agent.diagnostics import record
+from app.agent.intent import mistaken_payment, payment_under_deception, suspected_fraud
 from app.knowledge.models import Section, Source
 from app.knowledge.ingest import approved_url
 
@@ -39,6 +40,15 @@ NEGATED_PHISHING = re.compile(
 )
 
 
+PROVIDER_NAMES = r"gmail|google|outlook|hotmail|microsoft|instagram|facebook|whatsapp"
+DENIED_PROVIDER = re.compile(
+    rf"\b(?:not|no)\s+(?:(?:my|the)\s+)?(?P<before>{PROVIDER_NAMES})\b"
+    rf"|\b(?P<after>{PROVIDER_NAMES})\s+(?:illa(?:i)?|kidaiyaadhu|kidayadhu)\b"
+    rf"|\b(?P<tamil>{PROVIDER_NAMES})\s+(?:இல்லை|கிடையாது)", re.I
+)
+ACCOUNT_TOPICS = ("instagram", "facebook", "google", "microsoft", "whatsapp")
+
+
 def evidence_requested(text):
     return bool(EVIDENCE_NOUN.search(text) and (
         QUESTION.search(text) or REQUEST.search(text.strip()) or EVIDENCE_REQUEST.search(text)
@@ -51,6 +61,11 @@ UNKNOWN = "I do not have verified guidance for that question. Which reporting st
 def topics(text, category=None, platform=None):
     value = text.lower()
     classified_text = NEGATED_PHISHING.sub(" ", value)
+    denied = {
+        next(name for name in m.groups() if name is not None)
+        for m in DENIED_PROVIDER.finditer(classified_text)
+    }
+    classified_text = DENIED_PROVIDER.sub(" ", classified_text)
     matches = [k for k, pattern in INTENTS.items() if re.search(pattern, classified_text)]
     if re.search(r"what (?:information|details).*enter", value) or evidence_requested(value):
         return ["evidence"]
@@ -60,9 +75,13 @@ def topics(text, category=None, platform=None):
         return ["malware", "report"]
     if "identity theft" in value and re.search(r"law|legal|section|statute", value):
         return ["identitylaw"]
+    if payment_under_deception(value):
+        return ["financial", "bank"]
+    if mistaken_payment(value):
+        return ["mistake"]
     if "track" in matches:
         return ["track"]
-    if "mistake" in matches and "financial" not in matches:
+    if "mistake" in matches and "financial" not in matches and not suspected_fraud(value):
         return ["mistake"]
     if re.search(
         r"which (?:law|section)|legal advice|punishment|sentence|jurisdiction|how long|deadline|fees?|guarantee",
@@ -80,10 +99,11 @@ def topics(text, category=None, platform=None):
         r"recover|hacked|compromis|takeover|locked out|lost access|posting stories",
         value,
     ):
-        return [
-            k
-            for k in ("instagram", "facebook", "google", "microsoft", "whatsapp")
-            if k in matches or re.search(INTENTS[k], str(platform or ""), re.I)
+        named = [k for k in ACCOUNT_TOPICS if k in matches]
+        return named or [
+            k for k in ACCOUNT_TOPICS
+            if re.search(INTENTS[k], str(platform or ""), re.I)
+            and not any(re.search(INTENTS[k], name, re.I) for name in denied)
         ]
     if re.search(r"identity theft|impersonating|fake profile|harassment", value):
         return ["evidence", "report"]
@@ -117,6 +137,10 @@ def retrieve(db, query, category=None, platform=None, top_k=6, selected_topics=N
                 ),
             )
         )
+        if topic == "bank" and payment_under_deception(query):
+            # A transfer made by the payer under deception is not necessarily
+            # an unauthorized debit; avoid the liability guidance for that case.
+            stmt = stmt.where(Source.id != "rbi")
         if db.get_bind().dialect.name == "postgresql":
             config = literal_column("'simple'")
             vector = func.to_tsvector(config, Section.terms)
@@ -144,7 +168,9 @@ REQUEST = re.compile(
 def guidance(db, text, ctx, collected=None):
     platform = ctx.facts.get("platform")
     only_evidence = evidence_requested(text)
-    general = only_evidence or (bool(
+    was_mistake = mistaken_payment(text)
+    was_deceived = payment_under_deception(text)
+    general = only_evidence or was_mistake or was_deceived or (bool(
         QUESTION.search(text) or REQUEST.search(text.strip())
     ) and not re.match(r"\s*(?:yes|no|actually)", text, re.I))
     ordinary = bool(re.search(r"check .*balance|account balance", text, re.I))
@@ -157,7 +183,7 @@ def guidance(db, text, ctx, collected=None):
     if collected is not None:
         # A compound query may ask for documents and then ask how to track.
         clauses = re.split(r"\?\s*|\s+(?:and|also)\s+(?=(?:how|what|where|which|can|do)\b)",text,flags=re.I)
-        if not (only_evidence and re.search(r"\bonly\b|\bmattum\b|மட்டும்", text, re.I)):
+        if not (was_mistake or was_deceived) and not DENIED_PROVIDER.search(text) and not (only_evidence and re.search(r"\bonly\b|\bmattum\b|மட்டும்", text, re.I)):
             intents = list(dict.fromkeys(topic for clause in clauses for topic in
                            topics(clause, ctx.category, platform.value if platform else None))) or intents
         if not intents and ctx.last_topics and re.search(

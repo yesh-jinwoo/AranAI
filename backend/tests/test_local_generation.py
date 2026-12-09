@@ -467,3 +467,53 @@ def test_english_question_after_tamil_greeting_resets_auto_detection(chat):
     msg = turn("This is a fictional test. A fake store took a UPI payment. What evidence should I save?")["messages"][0]
     assert "transaction reference" in msg["content"]
     assert "குறிப்பு எண்" not in msg["content"]
+
+
+@pytest.mark.parametrize("text", [
+    "I sent money to the wrong UPI number by mistake. Nobody scammed me. How can I get it back?",
+    "நான் தவறான எண்ணுக்கு UPI மூலம் பணம் அனுப்பிட்டேன். மோசடி இல்லை. இப்ப என்ன செய்யணும்?",
+    "Naan wrong number ku UPI payment panniten, thappu. Enna pannanum?",
+])
+def test_wrong_recipient_is_not_misidentified_as_fraud(chat, text):
+    p, turn = chat
+    result = turn(text)
+    answer = result["messages"][0]
+    assert answer["generation"] == "verified_payment_guidance"
+    assert "[npci]" in answer["content"] and "1930" not in answer["content"]
+    assert not p.calls
+    assert (result["incidentPatch"].get("category") or {}).get("value") is None
+
+
+@pytest.mark.parametrize("query", [
+    "I sent money to the wrong number. A scammer tricked me into making the UPI transfer. What should I do?",
+    "I sent UPI money to the wrong number because someone deceived me. What should I do now?",
+])
+def test_positive_scam_overrides_mistaken_transfer_routing(chat, query):
+    _, turn = chat
+    result = turn(query)
+    first = result["messages"][0]
+    assert first["generation"] == "urgent_guidance"
+    assert "1930" in first["content"]
+    assert "[rbi]" not in first["content"] and "[bank]" in first["content"]
+
+
+@pytest.mark.parametrize("query", [
+    "Not Gmail. My Outlook account was hacked. How do I recover it?",
+    "Gmail illa. My Outlook account was hacked. How do I recover it?",
+])
+def test_negated_provider_is_not_a_recovery_source(chat, query):
+    p, turn = chat
+    p.infer = lambda *args: {"1": "Reset your Gmail password."}
+    result = turn(query)
+    first = result["messages"][0]
+    assert first["generation"] == "verified_account_guidance"
+    assert "[ms]" in first["content"] and "Gmail" not in first["content"]
+    assert "[google]" not in first["content"] and not p.calls
+
+
+def test_app_does_not_claim_to_have_filed_a_complaint(chat):
+    p, turn = chat
+    response = turn("Did you submit my report to the police already?")
+    assert response["messages"][0]["generation"] == "submission_status"
+    assert "does not submit complaints" in response["messages"][0]["content"]
+    assert not p.calls

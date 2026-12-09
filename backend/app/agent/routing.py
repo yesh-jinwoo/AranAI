@@ -1,7 +1,7 @@
 """Select one response owner. A guidance interruption does not answer a pending field."""
 
 import re
-from app.agent.intent import explicit_category, greeting
+from app.agent.intent import explicit_category, greeting, submission_status
 from app.agent.diagnostics import record, trace_turn
 from app.knowledge.retrieval import guidance
 
@@ -26,6 +26,9 @@ def route(agent, db, ctx, text, message_id, confirm=None, collected=None):
         if (welcome := greeting(text, ctx.preferred_language)) is not None:
             record(intent="greeting")
             return [welcome], True
+        if (answer := submission_status(text, ctx.preferred_language or ctx.language)) is not None:
+            record(intent="submission_status")
+            return [answer], True
         correction = bool(
             re.match(
                 r"^(?:(?:change|correct|switch)\s+(?:the\s+)?category)\b",

@@ -208,6 +208,13 @@ def compose(provider: Provider, ctx, text, notices, hits, mode, lang, memory=Non
     default = notices if mode == "rewrite" else fallback(hits, lang, notices, brief)
     if any(chunk.topic in {"financial", "danger"} for chunk, _ in hits):
         return default, "urgent_guidance"
+    if hits and all(chunk.topic == "mistake" for chunk, _ in hits):
+        return default, "verified_payment_guidance"
+    recovery_topics = {"instagram", "facebook", "google", "microsoft", "whatsapp"}
+    if hits and all(chunk.topic in recovery_topics for chunk, _ in hits):
+        # Navigation and verification steps must stay attached to the right
+        # provider; a paraphrase can switch providers or conflate their tools.
+        return default, "verified_account_guidance"
     if INJECTION.search(text):
         return default, "injection_filtered"
     if mode == "guidance":

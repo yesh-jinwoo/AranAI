@@ -3,7 +3,7 @@
 import logging
 import re
 from app.agent.routing import route
-from app.agent.intent import greeting
+from app.agent.intent import greeting, submission_status
 from app.llm.composition import INJECTION, compose, evidence_rows
 from app.llm.language import BOUNDARY, local_notice
 from app.llm.followup import (
@@ -35,6 +35,8 @@ def respond(provider, agent, db, ctx, clean, message_id, memory, used_sections):
         notices, interrupted, mode = [BOUNDARY[ctx.language]], True, "boundary"
     elif (welcome := greeting(clean, ctx.preferred_language)) is not None:
         return [welcome], True, "greeting"
+    elif (answer := submission_status(clean, lang)) is not None:
+        return [answer], True, "submission_status"
     elif action == "language":
         return (
             [
