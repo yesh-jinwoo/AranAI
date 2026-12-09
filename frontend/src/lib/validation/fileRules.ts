@@ -9,7 +9,7 @@ export interface AllowedEvidenceType {
 export const ALLOWED_EVIDENCE_TYPES: AllowedEvidenceType[] = [
   { mime: 'image/png', extension: 'png', label: 'PNG image' },
   { mime: 'image/jpeg', extension: 'jpg', label: 'JPEG image' },
-  { mime: 'image/webp', extension: 'webp', label: 'WebP image' },
+  { mime: 'text/plain', extension: 'txt', label: 'UTF-8 text' },
   { mime: 'application/pdf', extension: 'pdf', label: 'PDF document' },
 ];
 
@@ -33,7 +33,7 @@ export function validateEvidenceFiles(files: File[], existingCount: number): Fil
 
   for (const file of files) {
     if (!ALLOWED_MIME.has(file.type)) {
-      errors.push(`${file.name}: only PNG, JPEG, WebP or PDF files are accepted.`);
+      errors.push(`${file.name}: only PNG, JPEG, TXT or PDF files are accepted.`);
       continue;
     }
     if (file.size === 0) {
@@ -55,4 +55,4 @@ export function validateEvidenceFiles(files: File[], existingCount: number): Fil
   return { valid, errors };
 }
 
-export const UPLOAD_HINT = `PNG, JPG, WebP or PDF · up to ${env.maxUploadMb} MB each · ${env.maxUploadFiles} files max`;
+export const UPLOAD_HINT = `PNG, JPG, TXT or PDF · up to ${env.maxUploadMb} MB each · ${env.maxUploadFiles} files max`;

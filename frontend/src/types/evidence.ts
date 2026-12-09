@@ -9,6 +9,10 @@ export interface EvidenceItem {
   scanStatus: EvidenceScanStatus;
   /** Object URL (demo mode) or a short-lived signed URL issued by the backend. */
   previewUrl?: string;
+  revision?: number;
+  readable?: boolean;
+  redacted?: boolean;
+  fields?: { key: string; value?: string | null; confirmed: boolean; page: number; method: string; confidence?: number | null }[];
 }
 
 export interface UploadEvidenceResult {

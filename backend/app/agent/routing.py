@@ -1,0 +1,69 @@
+"""Select one response owner. A guidance interruption does not answer a pending field."""
+
+import re
+from app.agent.intent import explicit_category, greeting
+from app.agent.diagnostics import record, trace_turn
+from app.knowledge.retrieval import guidance
+
+MIXED = re.compile(
+    r"^(.+?[.!;])\s+((?:where|how|what|which|can I|should I)\b.+)$", re.I | re.S
+)
+AFFIRM = re.compile(
+    r"(?:yes[, ]+)?(?:the |that |this )?(?:suggested )?category is (?:correct|right)[.!]?",
+    re.I,
+)
+
+
+def route(agent, db, ctx, text, message_id, confirm=None, collected=None):
+    with trace_turn(agent.detector):
+        if confirm or (
+            ctx.category
+            and ctx.pending_question == "category"
+            and AFFIRM.fullmatch(text.strip())
+        ):
+            record(intent="confirm_category")
+            return agent.turn(ctx, "", message_id, confirm or ctx.category), False
+        if (welcome := greeting(text, ctx.preferred_language)) is not None:
+            record(intent="greeting")
+            return [welcome], True
+        correction = bool(
+            re.match(
+                r"^(?:(?:change|correct|switch)\s+(?:the\s+)?category)\b",
+                text.strip(),
+                re.I,
+            )
+        )
+        if correction or (
+            ctx.pending_question == "category" and explicit_category(text)
+        ):
+            record(intent="correction" if correction else "confirm_category")
+            return agent.turn(ctx, text, message_id), False
+        # A conversational prefix does not change an explicit request into a field answer.
+        query = re.sub(
+            r"^(?:actually|yes|no)[,;]\s*(?=(?:where|what|which|how|can I|should I)\b)",
+            "",
+            text.strip(),
+            flags=re.I,
+        )
+        answered, replies = guidance(db, query, ctx, collected) if query else (False, [])
+        if answered:
+            mixed = MIXED.match(text)
+            if (
+                mixed
+                and not ctx.facts.get("description")
+                and re.search(r"\b(?:my|me|mine|I)\b", mixed[1], re.I)
+            ):
+                agent.turn(ctx, mixed[1], message_id)
+            return replies, True
+        if re.fullmatch(
+            r"(?:hi|hello|thanks|thank you|never mind)[.! ]*", text.strip(), re.I
+        ):
+            record(intent="conversation_aside")
+            return [
+                "You can continue with your incident details or ask about evidence or reporting."
+            ], True
+        if re.match(r"\s*(?:actually|correct|change|switch)\b", text, re.I):
+            record(intent="correction")
+        elif ctx.pending_question and not replies:
+            record(intent="field_answer")
+        return replies + agent.turn(ctx, text, message_id), False

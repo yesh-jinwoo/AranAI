@@ -9,7 +9,7 @@ from app.agent.questions import missing, QUESTIONS
 from app.agent.privacy import sanitize_tree
 
 def restore(data):
-    return Context(state=State(data.get('state', State.NEW)),
+    return Context(corrected_fields=data.get('corrected_fields',[])[:8], preferred_language=data.get('preferred_language'), language=data.get('language','en'), last_topics=data.get('last_topics',[])[:6], state=State(data.get('state', State.NEW)),
         facts={k: Fact(sanitize_tree(v['value']), AnswerStatus(v['status']), v['source_message_id']) for k,v in data.get('facts', {}).items()},
         category=data.get('category'), category_confirmed=data.get('category_confirmed', False),
         category_method=data.get('category_method', 'deterministic_rules'),
@@ -48,6 +48,9 @@ class Engine:
             context.facts['description'] = Fact(text, AnswerStatus.PROVIDED, message_id)
         detected = CategorySuggestion(())
         if identify and text.strip() and not is_confirmation and not confirm and not scope:
+            if isinstance(self.detector, RuleDetector):
+                from app.agent.diagnostics import record
+                record(prediction="rules", fallback="no_trained_detector")
             detected = self.detector.detect(text)
         if confirm:
             if confirm != context.category:

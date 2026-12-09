@@ -63,7 +63,7 @@ def messages(incident_id: UUID, request: Request, res: Response, db: Session = D
     items = db.scalars(select(Message).where(Message.incident_id == incident_id).order_by(Message.created_at, Message.id)).all()
     return {'items': [message_json(m) for m in items]}
 
-def process(agent, db, item, text, key=None, confirm=None):
+def process(agent, db, item, text, key=None, confirm=None, provider=None):
     received_at = datetime.now(UTC)
     clean, redacted = sanitize(text)
     if key:
@@ -72,18 +72,34 @@ def process(agent, db, item, text, key=None, confirm=None):
             if sanitize(previous.content)[0] != clean or previous.turn_result is None:
                 raise HTTPException(409)
             # Return the original replies with today's incident state, not a stale snapshot.
-            result = response(item, sanitize_tree(previous.turn_result['messages']))
+            # UUIDs and timestamps are server metadata; redact only message text.
+            replies = [{**m, 'content': sanitize(m['content'])[0]} for m in previous.turn_result['messages']]
+            result = response(item, replies)
             result['userMessage'] = {'id': key, 'content': clean}
             return result
     count = db.scalar(select(func.count()).select_from(Message).where(Message.incident_id == item.id, Message.created_at > datetime.now(UTC)-timedelta(minutes=1)))
     if count >= 60: raise HTTPException(429)
     ctx = restore(item.conversation_context or {})
-    notices = agent.turn(ctx, clean, key or str(uuid4()), confirm)
-    if redacted: notices.insert(0, 'Sensitive values were removed. Please do not share credentials, tokens, or recovery codes.')
+    from app.agent.routing import route
+    generation = None
+    used_sections = []
+    if provider and not confirm:
+        from app.llm.turn import respond
+        from app.llm.memory import load
+        memory = load(db,item,ctx,provider.settings)
+        notices, interrupted, generation = respond(provider, agent, db, ctx, clean, key or str(uuid4()), memory, used_sections)
+    else:
+        notices, interrupted = route(agent, db, ctx, clean, key or str(uuid4()), confirm)
+    # The composer can return one generated answer followed by controlled intake questions.
+    outcomes = [generation if index == 0 or generation != "ollama" else "controlled"
+                for index in range(len(notices))]
+    if redacted:
+        outcomes.insert(0, "controlled" if provider else None)
+        notices.insert(0, 'Sensitive values were removed. Please do not share credentials, tokens, or recovery codes.')
     persist_context(db, item, ctx)
     replies = []
-    for content in notices:
-        msg = Message(incident_id=item.id, role=MessageRole.assistant, kind=MessageKind.text, content=content, created_at=datetime.now(UTC))
+    for index,(content, outcome) in enumerate(zip(notices, outcomes)):
+        msg = Message(incident_id=item.id, role=MessageRole.assistant, kind=MessageKind.text, content=content, turn_result={**({"guidance": True} if interrupted else {}), **({"generation": outcome} if outcome else {}), **({"sections": used_sections} if used_sections and index == int(redacted) else {})} or None, created_at=datetime.now(UTC))
         db.add(msg)
         db.flush()
         replies.append(message_json(msg))
@@ -98,7 +114,7 @@ def process(agent, db, item, text, key=None, confirm=None):
 
 @router.post('/{incident_id}/messages')
 def send(incident_id: UUID, body: Turn, request: Request, res: Response, db: Session = Depends(get_session)):
-    return process(request.app.state.agent, db, access(db, request, res, incident_id), body.content, body.clientMessageId)
+    return process(request.app.state.agent, db, access(db, request, res, incident_id), body.content, body.clientMessageId, provider=request.app.state.generator)
 
 @router.post('/{incident_id}/classification/confirm')
 def confirm(incident_id: UUID, body: Confirmation, request: Request, res: Response, db: Session = Depends(get_session)):

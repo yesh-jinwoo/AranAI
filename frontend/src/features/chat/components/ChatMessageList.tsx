@@ -56,6 +56,39 @@ function UserBubble({
   );
 }
 
+const officialHosts = new Set(['www.cybercrime.gov.in','cybercrime.gov.in','www.pib.gov.in','www.npci.org.in','support.google.com','support.microsoft.com','www.instagram.com','about.fb.com','consumer.ftc.gov','upload.indiacode.nic.in','www.esafety.gov.au','www.rbi.org.in','mha.gov.in','www.cert-in.org.in']);
+function OfficialLinks({text}: {text: string}) {
+  return text.split(/(https:\/\/[^\s]+)/g).map((part,i) => {
+    if (!part.startsWith('https://')) return part;
+    const link = part.replace(/[.,)]+$/, '');
+    try {
+      const url = new URL(link);
+      if (officialHosts.has(url.host) && !url.username && !url.password) return <span key={i}><a className="underline break-all" target="_blank" rel="noopener noreferrer" href={link}>{link}</a>{part.slice(link.length)}</span>;
+    } catch { /* Render malformed text literally. */ }
+    return part;
+  });
+}
+
+function InlineText({ text }: { text: string }) {
+  return text.split(/(\*\*[^*\n]+\*\*)/).map((part, index) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={index}><OfficialLinks text={part.slice(2, -2)} /></strong>
+      : <OfficialLinks key={index} text={part} />,
+  );
+}
+
+function AssistantText({ text }: { text: string }) {
+  return text.split(/\n\n+/).map((block, index) => {
+    const lines = block.split('\n');
+    if (lines.every(line => /^\d+\.\s+/.test(line))) {
+      return <ol key={index} start={Number.parseInt(lines[0], 10)} className="list-decimal pl-5">
+        {lines.map((line, i) => <li key={i}><InlineText text={line.replace(/^\d+\.\s+/, '')} /></li>)}
+      </ol>;
+    }
+    return <p key={index}><InlineText text={block} /></p>;
+  });
+}
+
 function AssistantBubble({ message }: { message: ChatMessage }) {
   if (message.kind === 'notice') {
     return (
@@ -87,7 +120,7 @@ function AssistantBubble({ message }: { message: ChatMessage }) {
     <div className="flex gap-3">
       <AiAvatar />
       <div className="min-w-0 max-w-[92%] sm:max-w-[88%]">
-        <p className="text-[14px] leading-7 whitespace-pre-line text-ink">{message.content}</p>
+        <div className="space-y-2 text-[14px] leading-7 whitespace-pre-line text-ink"><AssistantText text={message.content} /></div>
         <p className="mt-1 text-[10px] text-ink-3">
           {formatTime(message.createdAt)}
           {message.demo ? ' · demo engine reply' : ''}
@@ -112,7 +145,7 @@ export function WelcomeMessage({ incidentReference }: { incidentReference?: stri
         </p>
         <p className="mt-2 text-[13px] leading-6 text-ink-2">
           I will ask a few follow-up questions, suggest a possible category for you to confirm, and
-          prepare a structured report you can review and download.
+          organize the incident details for your review.
         </p>
         <p className="mt-2 text-[11.5px] leading-relaxed text-ink-3">
           Please do not type passwords, OTPs, UPI PINs, CVVs or full card numbers.

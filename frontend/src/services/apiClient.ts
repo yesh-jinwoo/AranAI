@@ -124,7 +124,28 @@ async function requestBlob(path: string, timeoutMs = 60000): Promise<Blob> {
   }
 }
 
+/** XHR provides real byte progress for local multipart uploads. */
+function uploadWithProgress<T>(path: string, form: FormData, progress: (percent: number) => void): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', env.apiBaseUrl + path);
+    xhr.withCredentials = true;
+    xhr.timeout = 30000;
+    xhr.responseType = 'json';
+    xhr.upload.onprogress = event => {
+      if (event.lengthComputable) progress(Math.round(100 * event.loaded / event.total));
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.response as T);
+      else reject(new ApiError(xhr.response?.error?.message ?? 'Upload failed.', {status:xhr.status,code:'upload_failed'}));
+    };
+    xhr.onerror = xhr.ontimeout = () => reject(new ApiError('Upload failed or timed out.', {status:0,code:'upload_failed'}));
+    xhr.send(form);
+  });
+}
+
 export const apiClient = {
+  uploadWithProgress,
   get: <T>(path: string, options?: RequestOptions) => request<T>(path, { ...options, method: 'GET' }),
   post: <T>(path: string, body?: unknown, options?: RequestOptions) =>
     request<T>(path, { ...options, method: 'POST', body }),

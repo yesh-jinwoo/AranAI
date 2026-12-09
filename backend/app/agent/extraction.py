@@ -7,7 +7,7 @@ NO_LOSS = re.compile(
     r"\b(?:no (?:financial )?loss|no money (?:was )?lost|(?:did not|didn[’']t|never) lose(?: any money| anything| money)?|nothing was (?:lost|debited))\b",
     re.I,
 )
-LOSS_EVENT = re.compile(r'\b(?:lost|loss|debited|deducted|transferred|paid|withdrawn|stolen)\b', re.I)
+LOSS_EVENT = re.compile(r'\b(?:lost|loss|debited|deducted|transferred|paid|withdrawn|stole|stolen)\b', re.I)
 NON_LOSS_EVENT = re.compile(r'\b(?:requested|asked for|quoted|demanded|would (?:pay|lose)|(?:did not|never) (?:pay|transfer))\b', re.I)
 MONEY = re.compile(r'(?:₹|\brs\.?|\binr)\s*(\d[\d,]*(?:\.\d{1,2})?)|(\d[\d,]*(?:\.\d{1,2})?)\s*(?:rupees|inr)\b', re.I)
 

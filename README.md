@@ -1,5 +1,9 @@
 # ARAN AI — Cyber Crime Reporting Assistant
 
+## Current release — Phase 5
+
+The API-mode chat retrieves official reporting guidance and analyzes redacted PNG, JPEG, PDF and TXT evidence locally. Users review extracted fields before they enter incident context. Prototype-2 remains active. See the [Phase 5 setup, API contracts, tests and limitations](backend/docs/PHASE5.md). Earlier release sections below are historical.
+
 ## Phase 4.1 verification and release decision
 
 The deployed classifier remains `prototype-1`. Three offline candidates trained on an expanded multilingual corpus. The validation-winning Linear SVM improved held-out synthetic macro-F1 from 0.698 to 0.876, but accepted 11 of 50 routine external banking prompts versus two for the incumbent. It failed the promotion criteria. Live category clarification, mistaken-payment routing and verification-code filtering were updated independently. The [Phase 4.1 guide](backend/ml/phase41/README.md) records data provenance, metrics, reproduction commands, the verified rollback bundle and the official-source manifest.
@@ -319,3 +323,7 @@ Currently implemented Phase 2 endpoints:
 ## License
 
 No open-source license is currently specified for this repository. Please contact the repository owner before redistributing or licensing this project.
+
+### Optional local conversation generation
+
+The existing chat supports Ollama with Qwen3 4B on CPU. The verified Ubuntu host runs the model on loopback; the alternative Compose profile keeps Ollama on a private bridge. Configuration, startup commands, browser checks, benchmarks and fallback limitations are documented in [Phase 5.7 local generation](backend/docs/PHASE5_7.md).

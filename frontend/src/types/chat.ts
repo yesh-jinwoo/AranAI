@@ -11,6 +11,9 @@ export interface ChatMessage {
   createdAt: string;
   /** True for demo-mode sample replies so the UI can label them honestly. */
   demo?: boolean;
+  guidance?: boolean;
+  /** Local generation outcome, when the optional provider is enabled. */
+  generation?: string;
   /** Set by the client when a send fails; cleared on retry. */
   failed?: boolean;
 }

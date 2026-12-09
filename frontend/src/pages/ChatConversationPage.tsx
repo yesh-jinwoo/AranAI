@@ -1,3 +1,5 @@
+import { EvidencePreview } from '@/features/evidence/EvidencePreview';
+import { EvidenceReview } from '@/features/evidence/EvidenceReview';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Download, Eraser, ListTree, RotateCcw, ShieldAlert } from 'lucide-react';
@@ -63,6 +65,7 @@ export function ChatConversationPage() {
   const [reportOpen, setReportOpen] = useState(false);
   const [report, setReport] = useState<IncidentReport | null>(null);
   const [generating, setGenerating] = useState(false);
+  const [uploadPercent, setUploadPercent] = useState(0);
   const [attaching, setAttaching] = useState(false);
   const [clearChatOpen, setClearChatOpen] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -91,6 +94,8 @@ export function ChatConversationPage() {
     void reloadConversations();
   }, [incident, reloadConversations]);
 
+  const [pendingFiles, setPendingFiles] = useState<File[]>([]);
+  const [readings, setReadings] = useState<Record<string, import('@/types/evidence').EvidenceItem>>({});
   async function handleFiles(files: File[]) {
     if (!incident || files.length === 0) return;
     setAttaching(true);
@@ -107,7 +112,9 @@ export function ChatConversationPage() {
       let uploaded = 0;
       for (const file of valid) {
         try {
-          await evidenceService.upload(incident.id, file);
+          setUploadPercent(0);
+          const result = await evidenceService.upload(incident.id, file, setUploadPercent);
+          setReadings(v => ({...v, [result.id]:result}));
           uploaded += 1;
         } catch (cause) {
           toast({
@@ -233,6 +240,7 @@ export function ChatConversationPage() {
     Boolean(incident) &&
     (conversationState === 'ready_for_review' || incident?.status === 'report_generated');
   const showClassification =
+    !messages.filter(m => m.role === 'assistant').at(-1)?.guidance &&
     conversationState === 'awaiting_confirmation' &&
     classification !== null &&
     classification.status === 'proposed';
@@ -341,9 +349,12 @@ export function ChatConversationPage() {
             onChange={(event) => {
               const files = Array.from(event.target.files ?? []);
               event.target.value = '';
-              void handleFiles(files);
+              setPendingFiles(files);
             }}
           />
+          {attaching && <p role="status" className="text-xs text-ink-3"><progress aria-label="Attachment processing" value={uploadPercent < 100 ? uploadPercent : undefined} max={100} /> {uploadPercent < 100 ? `Uploading ${uploadPercent}%` : 'Analyzing evidence…'}</p>}
+      <EvidencePreview files={pendingFiles} onClose={() => setPendingFiles([])}
+        onUpload={() => { setPendingFiles([]); void handleFiles(pendingFiles); }}/>
           <ChatComposer
             onSend={send}
             suggestions={conversationState === 'ready_for_review' ? [] : suggestions}
@@ -385,6 +396,7 @@ export function ChatConversationPage() {
               scrollSignal={scrollSignal}
               footer={
                 <>
+                  {incident.evidence.filter(e => e.fields).map(e => <EvidenceReview key={e.id} incidentId={incident.id} knownAmount={incident.financialLoss.value?.amount} item={readings[e.id]?.revision === e.revision ? readings[e.id] : {...e,fields:e.fields?.map((f,i)=>({...f,value:f.value ?? readings[e.id]?.fields?.[i]?.value}))}} refresh={refreshIncident}/> )}
                   {showClassification && classification ? (
                     <ClassificationCard
                       classification={classification}
@@ -422,7 +434,7 @@ export function ChatConversationPage() {
               </Alert>
             ) : null}
 
-            {progress && progress.percent < 100 && messages.length > 0 ? (
+            {progress && progress.percent < 100 && incident.description?.value && messages.length > 0 ? (
               <p className="mt-5 flex items-start gap-2 rounded-lg border border-line bg-base-2 px-3 py-2 text-[10.5px] leading-relaxed text-ink-3">
                 <ShieldAlert className="mt-0.5 size-3.5 shrink-0 text-ink-3" aria-hidden="true" />
                 You can stop at any time. If money was lost, call 1930 and contact your bank as soon

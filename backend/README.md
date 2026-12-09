@@ -1,5 +1,9 @@
 # ARAN AI backend
 
+## Current release — Phase 5
+
+The API-mode chat retrieves official reporting guidance and analyzes redacted PNG, JPEG, PDF and TXT evidence locally. Users review extracted fields before they enter incident context. Prototype-2 remains active. See the [Phase 5 setup, API contracts, tests and limitations](docs/PHASE5.md). Earlier release sections below are historical.
+
 Phase 4 adds local trained classification to the conversation routes. See the [training and test commands](ml/README.md) and [evaluation report](ml/evaluation/REPORT.md).
 
 Phase 3 adds anonymous session ownership, persistent deterministic conversations,

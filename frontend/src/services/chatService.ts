@@ -21,7 +21,7 @@ export const chatService = {
 
   async sendMessage(incidentId: string, input: SendMessageRequest): Promise<ChatTurnResult> {
     if (env.isMock) return mockSendMessage(incidentId, input);
-    return apiClient.post<ChatTurnResult>(endpoints.incidents.messages(incidentId), input);
+    return apiClient.post<ChatTurnResult>(endpoints.incidents.messages(incidentId), input, { timeoutMs: 130000 });
   },
 
   async confirmCategory(incidentId: string, categoryCode: string): Promise<ChatTurnResult> {

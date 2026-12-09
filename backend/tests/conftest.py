@@ -10,7 +10,7 @@ import app.models  # noqa: F401
 
 @pytest.fixture
 def settings(tmp_path):
-    return Settings(database_url=f"sqlite+pysqlite:///{tmp_path / 'test.db'}", debug=True, cors_allowed_origins=("http://localhost:5173",))
+    return Settings(llm_enabled=False, database_url=f"sqlite+pysqlite:///{tmp_path / 'test.db'}", debug=True, cors_allowed_origins=("http://localhost:5173",))
 
 
 @pytest.fixture

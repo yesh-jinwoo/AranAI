@@ -33,15 +33,21 @@ def represent(incident):
     }
     proposal = None if not ctx.category else {'category': data['category']['value'], 'confidence': ctx.category_confidence,
         'status': 'confirmed' if ctx.category_confirmed else 'proposed', 'rationale': [reasons.get(ctx.category_method, 'Please review the category.')], 'alternatives': []}
+    from app.documents.api import describe
     data.update(id=str(incident.id), reference=incident.reference, version=incident.version,
         status='ready_for_review' if not gaps else 'collecting', createdAt=utc_iso(incident.created_at), updatedAt=now,
-        evidence=[], completeness=progress, conversationState=state, nextField=ctx.pending_question,
+        evidence=[describe(e).model_dump(mode='json') for e in incident.evidence], completeness=progress, conversationState=state, nextField=ctx.pending_question,
         classification=proposal, progress={**progress, 'stage': 'review' if not gaps else 'collect'},
-        reportReady=not gaps, capabilities={'pdf': False, 'uploads': False})
+        reportReady=not gaps, capabilities={'pdf': False, 'uploads': True})
     return data
 
 def persist_context(db, incident, ctx):
     previous_facts = (incident.conversation_context or {}).get('facts', {})
+    # Store field names only. Current user-provided values already live in facts.
+    for key,fact in ctx.facts.items():
+        old=previous_facts.get(key)
+        if key in FIELDS and old and old.get("value") != fact.value:
+            ctx.corrected_fields = ([k for k in ctx.corrected_fields if k!=key]+[key])[-8:]
     incident.conversation_context = snapshot(ctx)
     incident.version += 1
     incident.updated_at = datetime.now(UTC)
@@ -76,5 +82,5 @@ def response(incident, replies):
         'conversationState': data['conversationState'], 'nextField': data['nextField']}
 
 def message_json(message):
-    return {'id': message.client_message_id or str(message.id), 'role': message.role.value,
+    return {**({'generation': message.turn_result['generation']} if (message.turn_result or {}).get('generation') else {}), **({'guidance': True} if (message.turn_result or {}).get('guidance') else {}), 'id': message.client_message_id or str(message.id), 'role': message.role.value,
             'kind': message.kind.value, 'content': sanitize(message.content)[0], 'createdAt': utc_iso(message.created_at)}

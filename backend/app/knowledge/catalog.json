@@ -1,0 +1,373 @@
+[
+  {
+    "id": "ncrp",
+    "title": "Frequently Asked Questions",
+    "publisher": "National Cyber Crime Reporting Portal",
+    "url": "https://cybercrime.gov.in/Webform/FAQ.aspx",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "India",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Report Other Cybercrimes",
+        "topic": "report",
+        "terms": "report complaint website option registration submit police financial phishing identity impersonation harassment stalking hacked shopping ransomware malware job investment portal",
+        "body": "In India, open https://cybercrime.gov.in/ and choose the applicable reporting option. The FAQ groups online financial fraud, hacking and social media crime under Report Other Cybercrimes. Use citizen registration and complete mobile verification only on the official site.",
+        "categories": [
+          "financial_fraud",
+          "upi_fraud",
+          "social_media_hacking",
+          "email_hacking",
+          "phishing",
+          "identity_theft",
+          "online_harassment",
+          "cyberstalking",
+          "fake_website",
+          "other"
+        ]
+      },
+      {
+        "heading": "Can I check the status of my complaint?",
+        "topic": "track",
+        "terms": "track complaint acknowledgement acknowledgment status progress reference",
+        "body": "Keep the acknowledgement number after submission. For a trackable complaint, sign in at https://cybercrime.gov.in/ and use the status option with that number.",
+        "categories": []
+      },
+      {
+        "topic": "submit",
+        "heading": "Will I be informed that my complaint has been submitted successfully?",
+        "terms": "review submit your complaint reference track",
+        "categories": [],
+        "body": "Check the details you entered, then submit the complaint yourself on the portal. Look for its confirmation message. Trackable filings receive a complaint reference."
+      }
+    ]
+  },
+  {
+    "id": "checklist",
+    "title": "Check list for Complainant",
+    "publisher": "National Cyber Crime Reporting Portal",
+    "url": "https://www.cybercrime.gov.in/webform/Crime_AuthoLogin.aspx",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "India",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Mandatory and optional information",
+        "topic": "evidence",
+        "terms": "documents evidence receipt screenshots proof missing required prepare checklist details",
+        "body": "Prepare the incident date, time, a description and available evidence. For financial fraud, prepare the bank or wallet name, amount, transfer date and transaction reference. Keep originals locally. Supply identity documents and verification details only on the official portal. If some information is missing, check the portal’s mandatory and optional lists and leave unknown facts unspecified.",
+        "categories": []
+      }
+    ]
+  },
+  {
+    "id": "i4c",
+    "title": "National Cybercrime Response Mechanism",
+    "publisher": "Ministry of Home Affairs via PIB",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287674",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": "2026-07-22",
+    "jurisdiction": "India",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Citizen Financial Cyber Fraud Reporting and Management System",
+        "topic": "financial",
+        "terms": "ongoing financial fraud unauthorized unauthorised upi bank payment stolen debit investment money",
+        "body": "For suspected financial cyber fraud in India, call 1930 promptly for reporting assistance. The National Cyber Crime Reporting Portal is https://cybercrime.gov.in/.",
+        "categories": [
+          "upi_fraud",
+          "financial_fraud"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "npci",
+    "title": "UPI frequently asked questions",
+    "publisher": "National Payments Corporation of India",
+    "url": "https://www.npci.org.in/what-we-do/upi/faqs",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "India",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Complaints relating to a UPI transaction",
+        "topic": "mistake",
+        "terms": "wrong recipient accidental mistaken authorized transfer upi complaint dispute",
+        "body": "Raise the transaction issue through your UPI app or participating bank. Keep the reference available when contacting them.",
+        "categories": [
+          "upi_fraud"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "google",
+    "title": "Secure a hacked or compromised Google Account",
+    "publisher": "Google",
+    "url": "https://support.google.com/accounts/answer/6294825?hl=en",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "Global",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Recover access and review devices",
+        "topic": "google",
+        "terms": "google gmail account recover recovery devices login hacked",
+        "body": "Use Google’s recovery flow if you cannot sign in. Review recent security events and devices, remove unfamiliar access and enable two-step verification.",
+        "categories": [
+          "email_hacking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ms",
+    "title": "How to recover a hacked or compromised Microsoft account",
+    "publisher": "Microsoft",
+    "url": "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-recover-a-hacked-or-compromised-microsoft-account",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "Global",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Sign-in helper and account settings",
+        "topic": "microsoft",
+        "terms": "microsoft outlook hotmail account recover recovery hacked",
+        "body": "Use Microsoft’s sign-in helper. Scan your device before resetting your password. Review forwarding rules and connected accounts.",
+        "categories": [
+          "email_hacking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meta",
+    "title": "Designing Account Security Across Our Apps",
+    "publisher": "Meta",
+    "url": "https://about.fb.com/news/2022/12/designing-account-security-across-our-apps/",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "Global",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Instagram Account Access Support",
+        "topic": "instagram",
+        "terms": "instagram hacked recover takeover login account",
+        "body": "Open https://www.instagram.com/hacked/ and follow the recovery prompts for the account you lost access to.",
+        "categories": [
+          "social_media_hacking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metasupport",
+    "title": "Making it Easier to Access Account Support on Facebook and Instagram",
+    "publisher": "Meta",
+    "url": "https://about.fb.com/news/2025/12/making-it-easier-to-access-account-support-on-facebook-and-instagram/",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "Global",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Account recovery and support",
+        "topic": "facebook",
+        "terms": "facebook account hacked recovery support",
+        "body": "Use Facebook’s account recovery or support hub. Select the access issue that applies to you and follow the prompts from Facebook.",
+        "categories": [
+          "social_media_hacking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ftc",
+    "title": "Protect yourself from phishing scams",
+    "publisher": "Federal Trade Commission",
+    "url": "https://consumer.ftc.gov/consumer-alerts/2025/04/protect-yourself-phishing-scams",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "US; general prevention only",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Protect yourself from phishing scams",
+        "topic": "phishing",
+        "terms": "phishing suspicious links fake bank messages SMS safety cybersecurity protection",
+        "body": "Leave unexpected links and attachments unopened. Verify the message through a contact channel you already trust. Enable two-factor authentication where available.",
+        "categories": [
+          "phishing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "erss",
+    "title": "Safe City Project/ERSS Section",
+    "publisher": "Ministry of Home Affairs",
+    "url": "https://mha.gov.in/nirbhayaerss-section",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "India",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Emergency Response Support System",
+        "topic": "danger",
+        "terms": "danger threats blackmail stalk assault emergency",
+        "body": "If you are in immediate physical danger in India, call 112 for emergency assistance.",
+        "categories": [
+          "online_harassment",
+          "cyberstalking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cert",
+    "title": "Attack prevention",
+    "publisher": "CERT-In",
+    "url": "https://www.cert-in.org.in/Downloader?fileName=CIPS-2026-0076.pdf&pageid=5&type=2",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "India",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Watch for trouble and be ready to respond, page 20",
+        "topic": "malware",
+        "terms": "ransomware malware virus backups encrypted device isolate",
+        "body": "Isolate the affected device and contact your trusted IT support. Keep offline backups separate from the affected device.",
+        "categories": [
+          "other"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bank",
+    "title": "What To Do if You Were Scammed",
+    "publisher": "Federal Trade Commission",
+    "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "US; general protective actions only",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Bank transfers and payment apps",
+        "topic": "bank",
+        "terms": "scam investment shopping job payment debit seller bank financial",
+        "body": "Contact the bank, card issuer or payment app immediately through a known official channel. Explain the payment and ask whether it can be reversed.",
+        "categories": [
+          "upi_fraud",
+          "financial_fraud",
+          "fake_website"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "indiacode",
+    "title": "The Information Technology Act, 2000",
+    "publisher": "India Code",
+    "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_45_76_00001_200021_1517807324077&filename=a2000-21.pdf&type=actfile",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "India",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "Section 66C",
+        "topic": "identitylaw",
+        "body": "Section 66C concerns identity theft. For advice on how it applies to your circumstances, consult a qualified legal professional.",
+        "categories": [
+          "identity_theft"
+        ],
+        "terms": "identity theft law section statute India"
+      }
+    ]
+  },
+  {
+    "id": "whatsapp",
+    "title": "WhatsApp",
+    "publisher": "eSafety Commissioner",
+    "url": "https://www.esafety.gov.au/key-topics/esafety-guide/whatsapp",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": null,
+    "jurisdiction": "Australia; provider recovery links",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "heading": "How can you report online abuse, block someone or protect your account?",
+        "topic": "whatsapp",
+        "body": "Use the WhatsApp recovery link listed by the eSafety Commissioner under account protection. Follow verification prompts only within the official service.",
+        "categories": [
+          "social_media_hacking"
+        ],
+        "terms": "WhatsApp hacked recovery stolen account"
+      }
+    ]
+  },
+  {
+    "id": "rbi",
+    "title": "Customer Protection – Limiting Liability of Customers in Unauthorised Electronic Banking Transactions",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF",
+    "verified": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "published": "2017-07-06",
+    "jurisdiction": "India",
+    "language": "en",
+    "usage": "Original ARAN summary of public guidance. Publisher retains rights to its material.",
+    "sections": [
+      {
+        "topic": "bank",
+        "heading": "Reporting of unauthorised transactions by customers to banks, paragraph 5",
+        "terms": "unauthorized transactions debit bank card financial fraud upi report promptly missing money",
+        "categories": [
+          "financial_fraud",
+          "upi_fraud"
+        ],
+        "body": "Notify your bank promptly of an unauthorized transaction using its official reporting channel. Keep the complaint reference the bank provides."
+      }
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+import { EvidencePreview } from '@/features/evidence/EvidencePreview';
+import { EvidenceReview } from '@/features/evidence/EvidenceReview';
 import { useRef, useState } from 'react';
 import {
   Eye,
@@ -52,6 +54,8 @@ export function EvidencePanel({
   const [pendingRemove, setPendingRemove] = useState<EvidenceItem | null>(null);
   const [removing, setRemoving] = useState(false);
 
+  const [pendingFiles, setPendingFiles] = useState<File[]>([]);
+  const [readings, setReadings] = useState<Record<string, import('@/types/evidence').EvidenceItem>>({});
   async function handleFiles(files: File[]) {
     if (files.length === 0) return;
     setErrors([]);
@@ -63,7 +67,8 @@ export function EvidencePanel({
     let uploaded = 0;
     for (const file of valid) {
       try {
-        await evidenceService.upload(incidentId, file);
+        const result = await evidenceService.upload(incidentId, file);
+        setReadings(v => ({...v, [result.id]:result}));
         uploaded += 1;
       } catch (error) {
         setErrors((previous) => [...previous, `${file.name}: ${toUserMessage(error)}`]);
@@ -112,6 +117,7 @@ export function EvidencePanel({
       </div>
 
       <div className="space-y-3 p-4">
+        {evidence.filter(e => e.fields).map(e => <EvidenceReview key={e.id} incidentId={incidentId} item={readings[e.id] ?? e} refresh={onChanged}/>)}
         <div
           onDragOver={(event) => {
             event.preventDefault();
@@ -121,7 +127,7 @@ export function EvidencePanel({
           onDrop={(event) => {
             event.preventDefault();
             setDragging(false);
-            void handleFiles(Array.from(event.dataTransfer.files));
+            setPendingFiles(Array.from(event.dataTransfer.files));
           }}
           className={cn(
             'rounded-xl border border-dashed p-4 text-center transition-colors',
@@ -137,7 +143,7 @@ export function EvidencePanel({
             onChange={(event) => {
               const files = Array.from(event.target.files ?? []);
               event.target.value = '';
-              void handleFiles(files);
+              setPendingFiles(files);
             }}
           />
           <p className="text-[12px] leading-relaxed text-ink-2">
@@ -203,7 +209,7 @@ export function EvidencePanel({
                       }
                     >
                       <Badge tone="ok" className="px-1.5 py-0 text-[9px]">
-                        {item.scanStatus === 'clean' ? 'Checked' : item.scanStatus}
+                        {item.fields ? 'Analyzed locally · no malware scan' : item.scanStatus === 'clean' ? 'Checked' : item.scanStatus}
                       </Badge>
                     </span>
                     {item.previewUrl ? (
@@ -239,6 +245,8 @@ export function EvidencePanel({
         </p>
       </div>
 
+      <EvidencePreview files={pendingFiles} onClose={() => setPendingFiles([])}
+        onUpload={() => { setPendingFiles([]); void handleFiles(pendingFiles); }}/>
       <Dialog
         open={Boolean(preview)}
         onClose={() => setPreview(null)}

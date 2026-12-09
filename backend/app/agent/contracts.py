@@ -56,6 +56,11 @@ class Context:
     asked_questions: list[str] = field(default_factory=list)
     guidance_given: set[str] = field(default_factory=set)
 
+    language: str = "en"
+    preferred_language: str | None = None
+    corrected_fields: list[str] = field(default_factory=list)
+    last_topics: list[str] = field(default_factory=list)
+
     def answered(self, key: str) -> bool:
         """Unknown/skipped answers count as addressed, never as invented facts."""
         fact = self.facts.get(key)

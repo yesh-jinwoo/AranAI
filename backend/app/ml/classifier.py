@@ -10,6 +10,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 
+from app.agent.diagnostics import record
 from app.agent.contracts import CategorySuggestion
 from app.agent.detector import RuleDetector
 
@@ -33,26 +34,34 @@ class TrainedDetector:
         signals = self.rules.detect(text).candidates
         families = {FAMILY.get(code, code) for code in signals}
         if len(families) > 1:
+            record(prediction="rules", fallback="mixed_rule_families")
             return CategorySuggestion(signals)
         # Respect an explicitly named legacy subtype, including short category answers.
         if signals == ("upi_fraud",) and re.match(r"^\s*upi fraud\b", text, re.I):
+            record(prediction="rules", fallback="explicit_named_subtype")
             return self.rules.detect(text)
         if self.gate is not None and self.scope_threshold > 0:
             gate_classes = list(self.gate.classes_)
             in_scope_idx = gate_classes.index(True)
             scope_score = float(self.gate.predict_proba([text])[0][in_scope_idx])
             if scope_score < self.scope_threshold:
+                record(inference=True, scope="below_threshold", prediction="abstain", fallback="scope_threshold")
                 return CategorySuggestion((), method="abstain")
+            record(inference=True, scope="accepted")
         probabilities = self.model.predict_proba([text])[0]
         index = int(np.argmax(probabilities))
         label = self.model.classes_[index]
         score = float(probabilities[index])
+        record(inference=True, family=str(label))
         if score < self.threshold or (families and label not in families):
+            record(prediction="abstain", fallback="family_threshold" if score < self.threshold else "rule_family_conflict")
             return CategorySuggestion((), method="abstain")
         # The model predicts families. Only the rules distinguish these two API subtypes.
         for code in FAMILY:
             if code in signals:
+                record(prediction="ml_family_rule_subtype")
                 return CategorySuggestion((code,), method="ml_family_rule_subtype")
+        record(prediction="prototype_ml")
         return CategorySuggestion((str(label),), method="prototype_ml", confidence=score)
 
 
@@ -79,7 +88,11 @@ def load_detector():
             gate = None
         if list(model.classes_) != list(LABELS):
             raise ValueError("incompatible labels")
-        return TrainedDetector(model, threshold, gate=gate, scope_threshold=scope_threshold)
+        if meta["model_version"] == "prototype-2" and gate is None:
+            raise ValueError("missing scope gate")
+        detector = TrainedDetector(model, threshold, gate=gate, scope_threshold=scope_threshold)
+        detector.version = meta["model_version"]
+        return detector
     except Exception:
         logging.getLogger(__name__).warning("Classifier release unavailable. Using category rules.")
         return RuleDetector()

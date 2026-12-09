@@ -22,6 +22,25 @@ SUSPICION = re.compile(r"\b(?:tricked|threatened|coerced|scam\w*|fraud\w*|deceiv
                        r"pretend\w*|impersonat\w*|without (?:my )?(?:permission|consent))\b|ஏமாற்ற|மிரட்டி", re.I)
 
 
+GREETINGS = {
+    "en": "Hi, I’m ARAN AI, your cybercrime reporting assistant. How can I help? Tell me briefly what happened. Please don’t share passwords, OTPs, or UPI PINs.",
+    "ta": "வணக்கம்! நான் ARAN AI, இணையக் குற்றம் குறித்து புகார் அளிக்க உதவும் உதவியாளர். உங்களுக்கு என்ன உதவி வேண்டும்? நடந்ததைச் சுருக்கமாகச் சொல்லுங்கள். கடவுச்சொல், OTP அல்லது UPI PIN பகிர வேண்டாம்.",
+    "ta-Latn": "Vanakkam! Naan ARAN AI, cybercrime report panna udhavura assistant. Enna udhavi venum? Enna nadandhuchu-nu short-ah sollunga. Password, OTP, UPI PIN share panna vendam.",
+}
+
+
+def greeting(text, preferred=None):
+    clean = text.strip().casefold()
+    for lang, pattern in (
+        ("ta", r"(?:வணக்கம்|ஹாய்|ஹலோ)"),
+        ("ta-Latn", r"(?:vanakkam|vanakam)"),
+        ("en", r"(?:hi|hello|hey|good morning|good afternoon|good evening)(?:\s+(?:aran(?:[ .]?ai)?|there))?"),
+    ):
+        if re.fullmatch(pattern + r"[\s!,.?👋]*", clean):
+            return GREETINGS.get(preferred, GREETINGS[lang])
+    return None
+
+
 def explicit_category(text):
     return ALIASES.get(" ".join(text.casefold().strip(" .!?").split()))
 
