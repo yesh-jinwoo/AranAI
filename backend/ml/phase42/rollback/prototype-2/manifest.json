@@ -1,0 +1,42 @@
+{
+  "labels": [
+    "email_hacking",
+    "fake_website",
+    "financial_fraud",
+    "identity_theft",
+    "online_harassment",
+    "other",
+    "phishing",
+    "social_media_hacking"
+  ],
+  "winner": "Multinomial NB",
+  "dataset_version": "phase42",
+  "seed": 41,
+  "threshold": 0.7,
+  "scope_threshold": 0.65,
+  "model_version": "prototype-2",
+  "packages": {
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "joblib": "1.5.2"
+  },
+  "sha256": "786bd3e26efe92fb3cb7e773fc36b637b9147aea145c7c40127bb591248231a9",
+  "data_sha256": {
+    "partitions.tsv": "a91081fb317188539c036038b7e77ffd2f8677dbc6d0cf88564d0b444f7fa20d"
+  },
+  "training_config": {
+    "features": "char",
+    "cv_macro_f1": 0.6644693612538538,
+    "alpha": 0.1
+  },
+  "gate_config": {
+    "features": "word+char",
+    "C": 2.0,
+    "class_weight": null,
+    "val_f1": 0.9243697478991597,
+    "val_log_loss": 0.3082812660079598
+  },
+  "calibration": "3-fold out-of-fold sigmoid, refit",
+  "evaluation": "ml/phase42/results/final.json"
+}

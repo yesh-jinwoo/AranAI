@@ -38,7 +38,7 @@ def represent(incident):
         status='ready_for_review' if not gaps else 'collecting', createdAt=utc_iso(incident.created_at), updatedAt=now,
         evidence=[describe(e).model_dump(mode='json') for e in incident.evidence], completeness=progress, conversationState=state, nextField=ctx.pending_question,
         classification=proposal, progress={**progress, 'stage': 'review' if not gaps else 'collect'},
-        reportReady=not gaps, capabilities={'pdf': False, 'uploads': True})
+        reportReady=not gaps, capabilities={'pdf': True, 'uploads': True})
     return data
 
 def persist_context(db, incident, ctx):

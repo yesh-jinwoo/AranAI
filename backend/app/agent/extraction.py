@@ -50,6 +50,9 @@ class Extractor:
                     date = datetime.strptime(match[0], '%Y-%m-%d').date()
                     if date <= today: put('occurredAt', str(date))
                 except ValueError: pass
+        approximate = re.search(r"\b(?:last (?:week|month|night)|(?:a|\d{1,2}) days? ago)\b", text, re.I)
+        if approximate and 'occurredAt' not in result:
+            put('occurredAt', approximate[0])
         time = re.search(r'\b(morning|afternoon|evening|night|\d{1,2}(?::\d{2})?\s*(?:am|pm))\b', text, re.I)
         if time: put('timeApprox', time[0])
         for platform in ['Instagram', 'Facebook', 'WhatsApp', 'Gmail', 'Outlook', 'Google Pay', 'PhonePe', 'Paytm']:
@@ -60,6 +63,10 @@ class Extractor:
         if re.search(r'cannot (?:log in|access)|locked out|lost access', text, re.I): put('accountAccessible', False)
         if pending in {'transactionAuthorized', 'accountAccessible'} and re.fullmatch(r'yes|no', text, re.I):
             put(pending, text.lower() == 'yes')
+        if re.fullmatch(r"I (?:have |already )?(?:filed|submitted) (?:a|my|an official) (?:cybercrime )?complaint[.! ]*", text, re.I):
+            put('complaintSubmitted', True)
+        elif re.fullmatch(r"I (?:have not|haven't|did not|didn't) (?:file|submit|filed|submitted) (?:a|my) complaint(?: yet)?[.! ]*", text, re.I):
+            put('complaintSubmitted', False)
         if re.search(r'called (?:my |the )?bank|blocked (?:my |the )?card|changed (?:my )?password', text, re.I):
             put('actionsTaken', [text])
         if pending in {'platform', 'suspects', 'actionsTaken', 'evidenceReferences', 'timeApprox'} and not correction and '[sensitive value removed]' not in text:

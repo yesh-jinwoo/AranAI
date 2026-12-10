@@ -1,6 +1,17 @@
 # ARAN AI — Cyber Crime Reporting Assistant
 
-## Current release — Phase 5
+## Current release — Phase 6 (6.1–6.5)
+
+ARAN AI now implements the Phase 6.1–6.5 reporting pipeline on top of the Phase 5 RAG + Document Intelligence stack and `prototype-2` classifier (`82,721` parameters) + local `qwen3:4b-instruct` Ollama provider:
+- **Phase 6.1 — Incident Information Consolidation Engine:** Deterministic, owner-authorized canonical incident consolidation (`GET /api/v1/incidents/{id}/consolidated`) with provenance, conflict detection, and category-aware completeness ([PHASE6_1.md](backend/docs/PHASE6_1.md)).
+- **Phase 6.2 — Intelligent Report Generation:** Structured `ReportDraft` composition (`POST /api/v1/incidents/{id}/reports/draft`) with `qwen3:4b-instruct` prose, deterministic grounding/hallucination validation, and offline fallback ([PHASE6_2.md](backend/docs/PHASE6_2.md)).
+- **Phase 6.3 — Incident Timeline Generation:** Chronological event extraction and normalization (`GET /api/v1/incidents/{id}/timeline`) supporting English, Tamil, and Tanglish temporal expressions ([PHASE6_3.md](backend/docs/PHASE6_3.md)).
+- **Phase 6.4 — Evidence Summary & Reference Management:** Monotonic `EVID-xxx` references (`20261210_0004_evidence_references.py`), SHA-256 integrity boundaries, exact/semantic duplicate detection, and fact/timeline traceability ([PHASE6_4.md](backend/docs/PHASE6_4.md)).
+- **Phase 6.5 — Interactive Report Preview, Editing & User Approval:** Lifecycle-controlled report review (`POST /reports/review`, `PATCH /reports/{report_id}`, `POST .../validate`, `POST .../regenerate`, `POST .../approve`), optimistic concurrency (`409`), and immutable `ApprovedReportSnapshot` with SHA-256 `contentFingerprint` ready for Phase 6.6 PDF generation ([PHASE6_5.md](backend/docs/PHASE6_5.md)).
+
+See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for full architecture, test results, and phase boundaries. Earlier release sections below are historical.
+
+## Phase 5 (historical)
 
 The API-mode chat retrieves official reporting guidance and analyzes redacted PNG, JPEG, PDF and TXT evidence locally. Users review extracted fields before they enter incident context. Prototype-2 remains active. See the [Phase 5 setup, API contracts, tests and limitations](backend/docs/PHASE5.md). Earlier release sections below are historical.
 

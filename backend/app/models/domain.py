@@ -32,6 +32,7 @@ class Incident(Base):
     reference: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
     status: Mapped[IncidentStatus] = mapped_column(Enum(IncidentStatus, native_enum=False), default=IncidentStatus.draft, nullable=False)
     version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    next_evidence_seq: Mapped[int] = mapped_column(Integer, default=1, server_default="1", nullable=False)
     conversation_context: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
@@ -83,8 +84,10 @@ class ClassificationAssessment(Base):
 
 class Evidence(Base):
     __tablename__ = "evidence"
+    __table_args__ = (UniqueConstraint("incident_id", "reference_code", name="uq_evidence_incident_reference"),)
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     incident_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("incidents.id", ondelete="CASCADE"), nullable=False, index=True)
+    reference_code: Mapped[str | None] = mapped_column(String(16), nullable=True)
     file_name: Mapped[str] = mapped_column(String(255), nullable=False)
     analysis: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     storage_key: Mapped[str] = mapped_column(String(512), unique=True, nullable=False)

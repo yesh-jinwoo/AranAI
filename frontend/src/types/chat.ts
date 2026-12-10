@@ -70,6 +70,10 @@ export interface ChatTurnResult {
   progress: ChatProgress;
   conversationState: ConversationState;
   nextField: IncidentFieldKey | null;
+  reportDraft?: import('./report').ReportDraft | null;
+  timeline?: import('./report').IncidentTimeline | null;
+  evidenceSummary?: import('./report').EvidenceSummaryResponse | null;
+  reportReview?: import('./report').ReportReviewResponse | null;
 }
 
 export interface ChatSessionData {

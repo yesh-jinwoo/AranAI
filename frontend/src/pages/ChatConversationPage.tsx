@@ -15,7 +15,11 @@ import { ConversationProgress } from '@/features/chat/components/ConversationPro
 import { IncidentDetailsDialog } from '@/features/chat/components/IncidentDetailsDialog';
 import { IncidentEditDialog } from '@/features/chat/components/IncidentEditDialog';
 import { IncidentSummaryCard } from '@/features/chat/components/IncidentSummaryCard';
+import { EvidenceSummaryPanel } from '@/features/report/EvidenceSummaryPanel';
+import { ReportDraftDialog } from '@/features/report/ReportDraftDialog';
 import { ReportPreviewDialog } from '@/features/report/ReportPreviewDialog';
+import { ReportReviewDialog } from '@/features/report/ReportReviewDialog';
+import { TimelineList } from '@/features/report/TimelineList';
 import { useChatSession } from '@/features/chat/useChatSession';
 import { useConversationHistory } from '@/features/incidents/useConversationHistory';
 import { useToast } from '@/context/ToastContext';
@@ -49,6 +53,14 @@ export function ChatConversationPage() {
     loadError,
     sending,
     sendError,
+    latestDraft,
+    setLatestDraft,
+    latestTimeline,
+    setLatestTimeline,
+    latestEvidenceSummary,
+    setLatestEvidenceSummary,
+    latestReview,
+    setLatestReview,
     reload,
     send,
     retry,
@@ -65,6 +77,16 @@ export function ChatConversationPage() {
   const [reportOpen, setReportOpen] = useState(false);
   const [report, setReport] = useState<IncidentReport | null>(null);
   const [generating, setGenerating] = useState(false);
+  const [draftOpen, setDraftOpen] = useState(false);
+  const [generatingDraft, setGeneratingDraft] = useState(false);
+  const [draftError, setDraftError] = useState<string | null>(null);
+  const [timelineLoading, setTimelineLoading] = useState(false);
+  const [timelineError, setTimelineError] = useState<string | null>(null);
+  const [evidenceSummaryLoading, setEvidenceSummaryLoading] = useState(false);
+  const [evidenceSummaryError, setEvidenceSummaryError] = useState<string | null>(null);
+  const [selectedEvidenceRef, setSelectedEvidenceRef] = useState<string | null>(null);
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [openingReview, setOpeningReview] = useState(false);
   const [uploadPercent, setUploadPercent] = useState(0);
   const [attaching, setAttaching] = useState(false);
   const [clearChatOpen, setClearChatOpen] = useState(false);
@@ -128,6 +150,7 @@ export function ChatConversationPage() {
       if (uploaded > 0) {
         await refreshIncident();
         setReport(null);
+        setLatestDraft((d) => (d ? { ...d, stale: true } : null));
         appendNotice(
           `${uploaded} evidence file${uploaded === 1 ? '' : 's'} attached. Keep the originals on your device as well.`,
         );
@@ -154,8 +177,8 @@ export function ChatConversationPage() {
       await reloadConversations();
       toast({
         tone: 'success',
-        title: 'Report generated',
-        description: 'Review the preview, then save it as a PDF. Nothing has been submitted.',
+        title: 'Report opened',
+        description: 'Review and confirm the filing details before saving a PDF.',
       });
     } catch (cause) {
       toast({
@@ -168,37 +191,82 @@ export function ChatConversationPage() {
     }
   }
 
-  async function handleDownload() {
-    if (!incident || generating) return;
-    if (report) {
-      setReportOpen(true);
-      return;
+  async function handleGenerateDraft() {
+    if (!incident || generatingDraft) return;
+    setGeneratingDraft(true);
+    setDraftError(null);
+    try {
+      const result = await reportService.generateDraft(incident.id, {
+        expectedRevision: incident.version,
+      });
+      setLatestDraft(result);
+      setDraftOpen(true);
+      setDetailsOpen(false);
+    } catch (cause) {
+      const msg = toUserMessage(cause);
+      setDraftError(msg);
+      toast({
+        tone: 'error',
+        title: 'Could not generate draft report',
+        description: msg,
+      });
+    } finally {
+      setGeneratingDraft(false);
     }
+  }
 
-    if (incident.status === 'report_generated') {
-      setGenerating(true);
-      try {
-        const result = await reportService.get(incident.id);
-        setReport(result);
-        setReportOpen(true);
-      } catch (cause) {
-        toast({
-          tone: 'error',
-          title: 'Could not open the report',
-          description: toUserMessage(cause),
-        });
-      } finally {
-        setGenerating(false);
-      }
-      return;
+  async function handleRefreshTimeline() {
+    if (!incident || timelineLoading) return;
+    setTimelineLoading(true);
+    setTimelineError(null);
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const result = await reportService.getTimeline(incident.id, tz);
+      setLatestTimeline(result);
+    } catch (cause) {
+      setTimelineError(toUserMessage(cause));
+    } finally {
+      setTimelineLoading(false);
     }
+  }
 
-    await handleGenerate();
+  async function handleRefreshEvidenceSummary() {
+    if (!incident || evidenceSummaryLoading) return;
+    setEvidenceSummaryLoading(true);
+    setEvidenceSummaryError(null);
+    try {
+      const result = await reportService.getEvidenceSummary(incident.id);
+      setLatestEvidenceSummary(result);
+    } catch (cause) {
+      setEvidenceSummaryError(toUserMessage(cause));
+    } finally {
+      setEvidenceSummaryLoading(false);
+    }
+  }
+
+  async function handleOpenReview() {
+    if (!incident || openingReview) return;
+    setOpeningReview(true);
+    try {
+      const result = await reportService.createOrGetReview(incident.id);
+      setLatestReview(result);
+      setReviewOpen(true);
+      setDetailsOpen(false);
+    } catch (cause) {
+      toast({
+        tone: 'error',
+        title: 'Could not open report review',
+        description: toUserMessage(cause),
+      });
+    } finally {
+      setOpeningReview(false);
+    }
   }
 
   async function handleEvidenceChanged() {
     await refreshIncident();
     setReport(null);
+    setLatestDraft((d) => (d ? { ...d, stale: true } : null));
     await reloadConversations();
   }
 
@@ -219,6 +287,12 @@ export function ChatConversationPage() {
       await resetConversation();
       setReport(null);
       setReportOpen(false);
+      setDraftOpen(false);
+      setReviewOpen(false);
+      setDraftError(null);
+      setTimelineError(null);
+      setEvidenceSummaryError(null);
+      setSelectedEvidenceRef(null);
       setDetailsOpen(false);
       lastUpdatedRef.current = null;
       await reloadConversations();
@@ -235,7 +309,7 @@ export function ChatConversationPage() {
     }
   }
 
-  const canReport = Boolean(progress && progress.percent >= 100 && incident?.capabilities?.pdf !== false);
+  const canReport = Boolean(incident && incident.capabilities?.pdf !== false);
   const showSummary =
     Boolean(incident) &&
     (conversationState === 'ready_for_review' || incident?.status === 'report_generated');
@@ -324,12 +398,12 @@ export function ChatConversationPage() {
             {canReport ? (
               <Button
                 size="sm"
-                onClick={() => void handleDownload()}
+                onClick={() => void handleGenerate()}
                 loading={generating}
                 icon={<Download className="size-4" />}
                 className="px-2.5 sm:px-3"
               >
-                <span className="hidden sm:inline">Download report</span>
+                <span className="hidden sm:inline">Review report</span>
                 <span className="sm:hidden">Report</span>
               </Button>
             ) : null}
@@ -411,8 +485,92 @@ export function ChatConversationPage() {
                       onEdit={() => setEditOpen(true)}
                       onAttach={() => evidenceInputRef.current?.click()}
                       onGenerate={() => void handleGenerate()}
-                      onDownload={() => void handleDownload()}
+                      onDownload={() => void handleGenerate()}
                     />
+                  ) : null}
+                  {latestDraft && latestDraft.metadata.incidentId === incident.id ? (
+                    <section
+                      aria-label="Draft report ready"
+                      className="rounded-xl border border-line bg-base-2/80 p-3.5 text-[12.5px]"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex items-center rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-900 uppercase">
+                            Draft
+                          </span>
+                          <span className="font-medium text-ink">{latestDraft.title}</span>
+                          {latestDraft.stale || latestDraft.metadata.sourceRevision !== incident.version ? (
+                            <span className="text-[11px] text-amber-800">(Needs regeneration)</span>
+                          ) : null}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button size="sm" variant="secondary" onClick={() => setDraftOpen(true)}>
+                            View draft
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            loading={generatingDraft}
+                            onClick={() => void handleGenerateDraft()}
+                          >
+                            Regenerate
+                          </Button>
+                        </div>
+                      </div>
+                    </section>
+                  ) : null}
+                  {latestTimeline && latestTimeline.incidentId === incident.id ? (
+                    <section
+                      aria-label="Incident timeline"
+                      className="rounded-xl border border-line bg-base-2/80 p-3.5 text-[12.5px] space-y-2.5"
+                    >
+                      <h3 className="text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+                        Incident timeline
+                      </h3>
+                      <TimelineList
+                        timeline={latestTimeline}
+                        loading={timelineLoading}
+                        error={timelineError}
+                        onRefresh={() => void handleRefreshTimeline()}
+                        onSelectReference={(code) => setSelectedEvidenceRef(code)}
+                      />
+                    </section>
+                  ) : null}
+                  {latestEvidenceSummary && latestEvidenceSummary.incidentId === incident.id ? (
+                    <section
+                      aria-label="Evidence summary"
+                      className="rounded-xl border border-line bg-base-2/80 p-3.5 text-[12.5px] space-y-2.5"
+                    >
+                      <h3 className="text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+                        Evidence summary
+                      </h3>
+                      <EvidenceSummaryPanel
+                        summary={latestEvidenceSummary}
+                        loading={evidenceSummaryLoading}
+                        error={evidenceSummaryError}
+                        selectedReferenceCode={selectedEvidenceRef}
+                        onSelectReference={(code) => setSelectedEvidenceRef(code)}
+                        onRefresh={() => void handleRefreshEvidenceSummary()}
+                      />
+                    </section>
+                  ) : null}
+                  {latestReview && latestReview.incidentId === incident.id ? (
+                    <section
+                      aria-label="Report review ready"
+                      className="rounded-xl border border-line bg-base-2/80 p-3.5 text-[12.5px]"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-slate-900 uppercase">
+                            {latestReview.lifecycleState.replace(/_/g, ' ')}
+                          </span>
+                          <span className="font-medium text-ink">{latestReview.content.title}</span>
+                        </div>
+                        <Button size="sm" variant="secondary" onClick={() => setReviewOpen(true)}>
+                          Open review
+                        </Button>
+                      </div>
+                    </section>
                   ) : null}
                 </>
               }
@@ -452,13 +610,17 @@ export function ChatConversationPage() {
             progress={progress}
             open={detailsOpen}
             generating={generating}
+            generatingDraft={generatingDraft}
+            openingReview={openingReview}
             onClose={() => setDetailsOpen(false)}
             onEdit={() => {
               setDetailsOpen(false);
               setEditOpen(true);
             }}
             onGenerate={() => void handleGenerate()}
-            onDownload={() => void handleDownload()}
+            onGenerateDraft={() => void handleGenerateDraft()}
+            onOpenReview={() => void handleOpenReview()}
+            onDownload={() => void handleGenerate()}
             onEvidenceChanged={handleEvidenceChanged}
           />
           <IncidentEditDialog
@@ -467,12 +629,36 @@ export function ChatConversationPage() {
             onClose={() => setEditOpen(false)}
             onSaved={() => {
               setReport(null);
+              setLatestDraft((d) => (d ? { ...d, stale: true } : null));
               void refreshIncident();
               void reloadConversations();
             }}
           />
+          <ReportDraftDialog
+            draft={latestDraft?.metadata.incidentId === incident.id ? latestDraft : null}
+            open={draftOpen}
+            currentRevision={incident.version}
+            regenerating={generatingDraft}
+            error={draftError}
+            onClose={() => setDraftOpen(false)}
+            onRegenerate={() => void handleGenerateDraft()}
+          />
+          <ReportReviewDialog
+            review={latestReview?.incidentId === incident.id ? latestReview : null}
+            open={reviewOpen}
+            currentIncidentVersion={incident.version}
+            onClose={() => setReviewOpen(false)}
+            onChange={setLatestReview}
+            onIncidentChanged={async () => {
+              await refreshIncident();
+              await reloadConversations();
+            }}
+          />
           <ReportPreviewDialog
-            report={report}
+            key={report?.revision}
+            report={report?.incidentId === incident.id ? report : null}
+            onChange={setReport}
+            onDeleted={() => { setReport(null); setReportOpen(false); }}
             open={reportOpen}
             onClose={() => setReportOpen(false)}
           />

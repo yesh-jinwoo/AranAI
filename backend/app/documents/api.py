@@ -28,6 +28,7 @@ def describe(row):
     a = row.analysis or {}
     return Attachment(
         id=row.id,
+        referenceCode=row.reference_code,
         fileName=row.file_name,
         mimeType=row.mime_type,
         sizeBytes=row.size_bytes,
@@ -72,12 +73,16 @@ def upload(
     name, mime = file.filename or "", file.content_type or ""
     result = analyze(name, mime, data)
     uid = uuid4()
+    seq = incident.next_evidence_seq or 1
+    ref_code = f"EVID-{seq:03d}"
+    incident.next_evidence_seq = seq + 1
     proposals = result.pop("fields")
     # Persist only position and provenance until the user approves individual values.
     fields = [{k: v for k, v in field.items() if k != "value"} for field in proposals]
     record = Evidence(
         id=uid,
         incident_id=incident.id,
+        reference_code=ref_code,
         file_name="Evidence." + name.rsplit(".", 1)[1].lower(),
         storage_key=uid.hex,
         mime_type=mime,

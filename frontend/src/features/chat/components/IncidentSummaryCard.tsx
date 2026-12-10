@@ -75,7 +75,7 @@ export function IncidentSummaryCard({
           <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-ink-3">
             {generated
               ? 'Check the facts once more, then download the PDF. Nothing has been sent to any authority.'
-              : 'Check every fact below and correct anything the assistant recorded incorrectly. PDF export is not yet available in API mode.'}
+              : 'Check every fact below and correct anything the assistant recorded incorrectly. Review and confirm the report before saving a PDF.'}
           </p>
         </div>
         <span className="font-mono text-[10.5px] text-ink-3">{incident.reference}</span>

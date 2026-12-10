@@ -10,15 +10,23 @@ export function ProgressRail({
   incident,
   progress,
   generating,
+  generatingDraft,
+  openingReview,
   onEdit,
   onGenerate,
+  onGenerateDraft,
+  onOpenReview,
   onDownload,
 }: {
   incident: Incident;
   progress: ChatProgress;
   generating?: boolean;
+  generatingDraft?: boolean;
+  openingReview?: boolean;
   onEdit?: () => void;
   onGenerate?: () => void;
+  onGenerateDraft?: () => void;
+  onOpenReview?: () => void;
   onDownload?: () => void;
 }) {
   const currentIndex = Math.max(
@@ -100,10 +108,30 @@ export function ProgressRail({
           <Button
             onClick={onGenerate}
             loading={generating}
-            disabled={progress.percent < 100 || incident.capabilities?.pdf === false}
+            disabled={incident.capabilities?.pdf === false}
             icon={<FileCheck2 className="size-4" />}
           >
-            Generate report
+            Review report
+          </Button>
+        ) : null}
+        {onGenerateDraft ? (
+          <Button
+            variant="secondary"
+            onClick={onGenerateDraft}
+            loading={generatingDraft}
+            icon={<FileCheck2 className="size-4" />}
+          >
+            Generate draft
+          </Button>
+        ) : null}
+        {onOpenReview ? (
+          <Button
+            variant="secondary"
+            onClick={onOpenReview}
+            loading={openingReview}
+            icon={<FileCheck2 className="size-4" />}
+          >
+            Review & approve
           </Button>
         ) : null}
       </div>

@@ -28,6 +28,7 @@ class Reading(BaseModel):
 
 class Attachment(BaseModel):
     id: UUID
+    referenceCode: str | None = None
     fileName: str
     mimeType: str
     sizeBytes: int

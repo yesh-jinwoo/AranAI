@@ -194,9 +194,16 @@ export function EvidencePanel({
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12px] font-medium text-ink" title={item.fileName}>
-                    {item.fileName}
-                  </p>
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    {item.referenceCode ? (
+                      <span className="shrink-0 rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-900">
+                        {item.referenceCode}
+                      </span>
+                    ) : null}
+                    <p className="truncate text-[12px] font-medium text-ink" title={item.fileName}>
+                      {item.fileName}
+                    </p>
+                  </div>
                   <p className="mt-0.5 text-[10.5px] text-ink-3">
                     {formatBytes(item.sizeBytes)} · {formatDateTime(item.uploadedAt)}
                   </p>

@@ -9,7 +9,7 @@ from app.agent.questions import missing, QUESTIONS
 from app.agent.privacy import sanitize_tree
 
 def restore(data):
-    return Context(corrected_fields=data.get('corrected_fields',[])[:8], preferred_language=data.get('preferred_language'), language=data.get('language','en'), last_topics=data.get('last_topics',[])[:6], state=State(data.get('state', State.NEW)),
+    return Context(last_suggestion=data.get('last_suggestion', {}), corrected_fields=data.get('corrected_fields',[])[:8], preferred_language=data.get('preferred_language'), language=data.get('language','en'), last_topics=data.get('last_topics',[])[:6], state=State(data.get('state', State.NEW)),
         facts={k: Fact(sanitize_tree(v['value']), AnswerStatus(v['status']), v['source_message_id']) for k,v in data.get('facts', {}).items()},
         category=data.get('category'), category_confirmed=data.get('category_confirmed', False),
         category_method=data.get('category_method', 'deterministic_rules'),
@@ -30,7 +30,7 @@ class Engine:
     def turn(self, context, text, message_id, confirm=None):
         notices = []
         if context.state == State.NEW: transition(context, State.IDENTIFY)
-        explicit_change = re.match(r'\s*(?:change|correct|switch)\s+(?:the\s+)?category\b', text, re.I)
+        explicit_change = re.match(r'\s*(?:(?:actually|no|wait|sorry)[,;\s]+)?(?:change|correct|switch)\s+(?:the\s+)?category\b', text, re.I)
         is_confirmation = text.lower().strip() in {'yes', 'correct', 'yes, that’s right', 'no', 'no, it’s different'}
         identify = explicit_change or not context.category
         field_answer = re.fullmatch(
@@ -66,6 +66,8 @@ class Engine:
         ):
             context.category, context.category_confirmed = detected.candidates[0], False
             context.category_method, context.category_confidence = detected.method, detected.confidence
+            context.last_suggestion = {"code": context.category, "method": detected.method,
+                                       "confidence": detected.confidence, "version": getattr(self.detector, "version", None)}
             context.facts.pop('category', None)
         elif len(detected.candidates) > 1 and not context.category_confirmed:
             context.category = None
@@ -108,5 +110,5 @@ class Engine:
             context.asked_questions = context.asked_questions[-100:]
         else:
             transition(context, State.READY)
-            notices.append('Your details are ready for review. Keep original evidence with timestamps and mask secrets in any copies. Review or correct the details; no complaint has been submitted. PDF generation is not available in this phase.')
+            notices.append('Your details are ready for review. Keep original evidence with timestamps and mask secrets in any copies. Review or correct the details; no complaint has been submitted. Open the report to review and confirm it before saving a PDF.')
         return notices

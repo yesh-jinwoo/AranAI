@@ -151,6 +151,10 @@ FIELD_LABELS = {
     "occurredAt": ("Incident date", "சம்பவத் தேதி", "Sambava thethi"),
     "timeApprox": ("Approximate time", "சுமார் நேரம்", "Sumaar neram"),
     "financialLoss": ("Reported loss", "தெரிவித்த இழப்பு", "Sonna izhappu"),
+    "transactionAuthorized": ("Transaction authorized", "பரிவர்த்தனை அனுமதி", "Transaction anumanthi"),
+    "accountAccessible": ("Account accessible", "கணக்கு அணுகல்", "Account access"),
+    "actionsTaken": ("Actions taken", "எடுத்த நடவடிக்கைகள்", "Edutha nadavadikkai"),
+    "complaintSubmitted": ("Complaint submitted", "புகார் சமர்ப்பிப்பு", "Complaint submit"),
     "confirmedDocuments": (
         "Confirmed document details",
         "உறுதிப்படுத்திய ஆவண விவரங்கள்",

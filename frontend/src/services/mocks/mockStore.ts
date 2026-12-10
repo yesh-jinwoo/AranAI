@@ -2,6 +2,7 @@ import { computeCompleteness, emptyIncident, makeField, makeReference, mergeInci
 import { ApiError } from '@/lib/errors';
 import type { ChatMessage } from '@/types/chat';
 import type { EvidenceItem } from '@/types/evidence';
+import type { IncidentReport } from '@/types/report';
 import type { Incident } from '@/types/incident';
 
 /**
@@ -137,7 +138,10 @@ function find(id: string): Incident {
   return incident;
 }
 
+const reports = new Map<string, IncidentReport>();
+
 export const mockStore = {
+  reports,
   listIncidents(): Incident[] {
     return [...load().incidents].sort(
       (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
@@ -192,6 +196,7 @@ export const mockStore = {
     const current = load();
     const index = current.incidents.findIndex((entry) => entry.id === id);
     if (index === -1) throw new ApiError('Incident not found', { code: 'not_found', status: 404 });
+    reports.delete(id);
     current.incidents.splice(index, 1);
     delete current.messages[id];
     persist();
@@ -214,6 +219,7 @@ export const mockStore = {
   },
 
   resetAll(): void {
+    reports.clear();
     state = buildSeed();
     persist();
   },

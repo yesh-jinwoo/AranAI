@@ -1,5 +1,7 @@
 """Explicit answers and requests that should bypass incident-family inference."""
+from dataclasses import dataclass
 import re
+from typing import Literal
 
 from app.agent.detector import CATEGORIES
 
@@ -87,3 +89,273 @@ def nonincident_intent(text):
         if not re.search(r"\b(?:my|me|mine|happened|received)\b", text, re.I):
             return "general_question"
     return None
+
+
+@dataclass(frozen=True)
+class ReportRequest:
+    language: str | None = None
+    wants_missing: bool = False
+
+
+_REPORT_QUESTION_GUARD = re.compile(
+    r"^\s*(?:how|where|when|why|do i|should i|can i|did i|have i|is (?:my|it)|what (?:documents?|evidence|paperwork)|which)\b"
+    r"|எப்படி|எங்கே|\b(?:epdi|eppadi|enga|enge)\b",
+    re.I,
+)
+_REPORT_ENGLISH = re.compile(
+    r"(?:"
+    r"\b(?:generate|prepare|create|make|build|draft|compile|write|produce)\b"
+    r".{0,50}"
+    r"\b(?:(?:cybercrime|complaint|incident|summary|draft)\s+report|report\s+draft|report|complaint\s+draft)\b"
+    r"|\b(?:prepare|draft|generate|compile)\b.{0,35}\b(?:my|a|the)\s+complaint\b"
+    r"|\b(?:make|get)\s+(?:my|the)\s+(?:report|complaint\s+draft)\s+ready\b"
+    r")",
+    re.I,
+)
+_REPORT_TAMIL = re.compile(
+    r"(?:புகார்\s*அறிக்கை|அறிக்கை|புகார்\s*வரைவு|வரைவு).{0,35}(?:தயாரி|தயார்|உருவாக்கு|எழுது|ரெடி)"
+    r"|(?:தயாரி|தயார்|உருவாக்கு|எழுது|ரெடி).{0,35}(?:புகார்\s*அறிக்கை|அறிக்கை|புகார்\s*வரைவு|வரைவு)",
+    re.I,
+)
+_REPORT_TANGLISH = re.compile(
+    r"(?:"
+    r"\b(?:report|complaint|pugaar|arikkai|draft)(?:-[a-z]+)?\b"
+    r".{0,45}"
+    r"\b(?:ready\s*pannu\w*|prepare\s*pannu\w*|create\s*pannu\w*|generate\s*pannu\w*|make\s*pannu\w*|thayaar\s*pannu\w*|pannu(?:nga)?|podu(?:nga)?|kudu(?:nga)?)\b"
+    r"|\b(?:ready|prepare|create|generate|thayaar)\b.{0,35}\b(?:report|complaint|pugaar|arikkai|draft)(?:-[a-z]+)?\b.{0,20}\b(?:pannu(?:nga)?|podu(?:nga)?)\b"
+    r")",
+    re.I,
+)
+_REPORT_MISSING = re.compile(
+    r"\b(?:missing|still need|still required|incomplete|gaps?|what else)\b|விடுபட்ட|தேவை",
+    re.I,
+)
+
+
+def parse_report_request(text: str) -> ReportRequest | None:
+    """Detect English, Tamil, or Tanglish requests to generate a report draft."""
+    clean = text.strip()
+    if not clean or SUBMISSION_STATUS.search(clean) or _REPORT_QUESTION_GUARD.search(clean):
+        return None
+    if re.search(r"\b(?:documents?|evidence|paperwork)\b.{0,25}\bprepare\b|\bprepare\b.{0,25}\b(?:documents?|evidence|paperwork)\b", clean, re.I):
+        return None
+    if not (_REPORT_ENGLISH.search(clean) or _REPORT_TAMIL.search(clean) or _REPORT_TANGLISH.search(clean)):
+        return None
+
+    lang: str | None = None
+    if re.search(r"\b(?:in|into)\s+tamil\b|தமிழில்|\btamil(?:-?la|-?il)\b", clean, re.I):
+        lang = "ta"
+    elif re.search(r"\b(?:in|into)\s+(?:tanglish|thanglish)\b|\b(?:tanglish|thanglish)(?:-?la|-?il)\b", clean, re.I):
+        lang = "ta-Latn"
+    elif re.search(r"\b(?:in|into)\s+english\b|ஆங்கிலத்தில்|\benglish(?:-?la|-?il)\b", clean, re.I):
+        lang = "en"
+
+    return ReportRequest(language=lang, wants_missing=bool(_REPORT_MISSING.search(clean)))
+
+
+@dataclass(frozen=True)
+class TimelineRequest:
+    kind: Literal["full", "first", "after", "when_event", "missing_dates"] = "full"
+    query: str | None = None
+
+
+_TIMELINE_FULL_EN = re.compile(
+    r"\b(?:incident\s+)?timeline\b"
+    r"|\bchronological(?:\s+order)?\b"
+    r"|\bin\s+(?:chronological\s+|time\s+)?order\b"
+    r"|\barrange\b.{0,35}\b(?:in\s+order|order|sequence)\b"
+    r"|^\s*when\s+did\s+(?:everything|all\s+of\s+this|these\s+events?)\s+happen\b",
+    re.I,
+)
+_TIMELINE_FULL_TA = re.compile(
+    r"கால\s*வரிசை|நிகழ்வுகளை.{0,20}வரிசை|சம்பவங்களை.{0,20}வரிசை",
+    re.I,
+)
+_TIMELINE_FULL_TANGLISH = re.compile(
+    r"\b(?:timeline|events?(?:-[a-z]+)?|sambavangal(?:ai)?)\b.{0,40}\b(?:order(?:-?la)?|varisai(?:ya)?|ready\s*pannu\w*|kaattu\w*|sollu(?:nga)?|podu(?:nga)?)\b"
+    r"|\border(?:-?la)?\b.{0,30}\b(?:sollu(?:nga)?|arrange|kaattu\w*)\b",
+    re.I,
+)
+_TIMELINE_FIRST = re.compile(r"^\s*(?:what|which(?:\s+event)?)\s+happened\s+first\b", re.I)
+_TIMELINE_AFTER = re.compile(r"^\s*what\s+happened\s+after\s+(?:the\s+)?(.+?)[?!. ]*$", re.I)
+_TIMELINE_WHEN = re.compile(r"^\s*when\s+did\s+(?:i|we)\s+(.+?)[?!. ]*$", re.I)
+_TIMELINE_MISSING_DATES = re.compile(
+    r"\b(?:what|which)\s+(?:dates?|times?|temporal\s+details?)\b.{0,25}\b(?:missing|needed|unknown|unclear)\b"
+    r"|(?:எந்த\s*தேதி|தேதிகள்).{0,25}(?:விடுபட்ட|தெரியவில்லை)",
+    re.I,
+)
+
+
+def parse_timeline_request(text: str) -> TimelineRequest | None:
+    """Detect English, Tamil, or Tanglish requests to view or query the incident timeline."""
+    clean = text.strip()
+    if not clean or parse_report_request(clean) is not None:
+        return None
+    if _TIMELINE_MISSING_DATES.search(clean):
+        return TimelineRequest(kind="missing_dates")
+    if _TIMELINE_FIRST.search(clean):
+        return TimelineRequest(kind="first")
+    if m := _TIMELINE_AFTER.match(clean):
+        return TimelineRequest(kind="after", query=m[1].strip())
+    if m := _TIMELINE_WHEN.match(clean):
+        if not re.search(r"\bsay\s+(?:it|the\s+incident)\s+happened\b", clean, re.I):
+            return TimelineRequest(kind="when_event", query=m[1].strip())
+    if _TIMELINE_FULL_EN.search(clean) or _TIMELINE_FULL_TA.search(clean) or _TIMELINE_FULL_TANGLISH.search(clean):
+        return TimelineRequest(kind="full")
+    return None
+
+
+@dataclass(frozen=True)
+class EvidenceRequest:
+    kind: Literal["summary", "missing", "conflicts", "confirm_status", "support", "references"] = "summary"
+
+
+_EVIDENCE_RECALL_GUARD = re.compile(
+    r"^(?:what|show(?: me)?) (?:my )?(?:confirmed )?evidence(?: (?:have I|did I) confirm(?:ed)?(?: so far)?)?[?!. ]*$",
+    re.I,
+)
+_EVIDENCE_GENERAL_GUARD = re.compile(
+    r"^\s*(?:please\s+)?list\s+the\s+evidence\b"
+    r"|\bwhat\s+(?:evidence|documents?)\s+(?:do\s+i\s+need|should\s+i\s+(?:prepare|collect|gather|bring|submit|save|preserve|keep))\b"
+    r"|\b(?:save|collect|prepare|preserve|keep)\s+(?:panna\s+)?vendiy[a-z]*\b"
+    r"|\b(?:to\s+(?:save|collect|preserve|keep))\b.{0,20}\b(?:evidence|documents?)\b"
+    r"|சேமிக்க|சேகரிக்க|தேவையான\s+(?:ஆதார|ஆவண)"
+    r"|\b(?:\d+|one|two|three|four|five|six)\s*(?:points?|bullets?|steps?)\b|புள்ளி",
+    re.I,
+)
+_EVIDENCE_CONFLICTS = re.compile(
+    r"\b(?:why\s+are\s+(?:these|the)\s+amounts?\s+different|does\s+my\s+(?:receipt|document|evidence|screenshot)\s+match|evidence\s+conflicts?|amount\s+mismatch)\b",
+    re.I,
+)
+_EVIDENCE_MISSING = re.compile(
+    r"\b(?:what|which)\s+evidence\s+(?:is\s+(?:still\s+)?missing|do\s+i\s+still\s+need)\b",
+    re.I,
+)
+_EVIDENCE_CONFIRM_STATUS = re.compile(
+    r"\b(?:have\s+i\s+confirmed|did\s+i\s+confirm)\b.{0,45}\b(?:screenshot|receipt|document|evidence|attachment|file)\b"
+    r"|\b(?:screenshot|receipt|document|evidence)(?:-[a-z]+)?\b.{0,35}\bconfirm\s*panniruken\b",
+    re.I,
+)
+_EVIDENCE_SUPPORT = re.compile(
+    r"\b(?:which|what)\s+evidence\s+(?:supports?|corroborates?|proves?|shows?)\b",
+    re.I,
+)
+_EVIDENCE_REFERENCES = re.compile(
+    r"\b(?:evidence\s+references?|evid-\d+)\b",
+    re.I,
+)
+_EVIDENCE_SUMMARY_EN = re.compile(
+    r"\b(?:show(?:\s+me)?|list|view|what)\b.{0,25}\b(?:evidence|attachments?|receipts?|screenshots?|documents?)\b.{0,25}\b(?:uploaded|provided|attached|submitted|have)\b"
+    r"|\b(?:summari[sz]e|explain|review|show)\b.{0,25}\b(?:my\s+)?(?:uploaded\s+)?(?:evidence|transaction\s+receipt|receipt|screenshot|document|attachment)s?\b",
+    re.I,
+)
+_EVIDENCE_SUMMARY_TA = re.compile(
+    r"(?:ஆதாரம்|ஆதாரங்கள்|ஆதாரங்களை|ஆவணங்கள்|ஆவணங்களை|ரசீது).{0,35}(?:சுருக்க|காட்டு|விளக்க|கூறு|பட்டியல்)"
+    r"|(?:என்னிடம்\s+உள்ள|பதிவேற்றிய)\s+(?:ஆதார|ஆவண)",
+    re.I,
+)
+_EVIDENCE_SUMMARY_TANGLISH = re.compile(
+    r"\b(?:upload\s+panna|naan\s+(?:upload|kudutha))\b.{0,30}\b(?:evidence|screenshot|receipt|document|aatharam)\b"
+    r"|\b(?:evidence|screenshot|receipt|document|aatharam)(?:-[a-z]+)?\b.{0,35}\b(?:summarize|summary|kaattu|sollu|pannu)\b",
+    re.I,
+)
+
+
+def parse_evidence_request(text: str) -> EvidenceRequest | None:
+    """Detect English, Tamil, or Tanglish requests to inspect or summarize uploaded evidence."""
+    clean = text.strip()
+    if not clean or parse_report_request(clean) is not None or parse_timeline_request(clean) is not None:
+        return None
+    if _EVIDENCE_RECALL_GUARD.fullmatch(clean) or _EVIDENCE_GENERAL_GUARD.search(clean):
+        return None
+    if _EVIDENCE_CONFLICTS.search(clean):
+        return EvidenceRequest(kind="conflicts")
+    if _EVIDENCE_MISSING.search(clean):
+        return EvidenceRequest(kind="missing")
+    if _EVIDENCE_CONFIRM_STATUS.search(clean):
+        return EvidenceRequest(kind="confirm_status")
+    if _EVIDENCE_SUPPORT.search(clean):
+        return EvidenceRequest(kind="support")
+    if _EVIDENCE_REFERENCES.search(clean):
+        return EvidenceRequest(kind="references")
+    if _EVIDENCE_SUMMARY_EN.search(clean) or _EVIDENCE_SUMMARY_TA.search(clean) or _EVIDENCE_SUMMARY_TANGLISH.search(clean):
+        return EvidenceRequest(kind="summary")
+    return None
+
+
+@dataclass(frozen=True)
+class ReportReviewRequest:
+    kind: Literal["show", "edit", "regenerate", "approval_readiness"]
+
+
+_REVIEW_REGENERATE = re.compile(
+    r"\b(?:re-?generate|refresh|rebuild)\b.{0,25}\b(?:my\s+|the\s+)?(?:report|draft)\b"
+    r"|\b(?:report|draft)(?:-[a-z]+)?\b.{0,25}\b(?:re-?generate|refresh)\s*(?:pannu\w*|pannunga)?\b",
+    re.I,
+)
+_REVIEW_APPROVAL = re.compile(
+    r"\b(?:ready\s+(?:for|to)\s+approv(?:e|al)|can\s+i\s+approve|approve\s+(?:my|the)\s+report)\b"
+    r"|(?:அறிக்கை|வரைவு).{0,25}(?:ஒப்புதல்|அங்கீகரிக்க)"
+    r"|\b(?:report|draft)\b.{0,25}\bapprove\s*(?:panna|pannalama)\b",
+    re.I,
+)
+_REVIEW_EDIT = re.compile(
+    r"\b(?:edit|correct|modify|update|revise|fix)\b.{0,25}\b(?:my|the)\s+(?:report|draft)\b"
+    r"|\b(?:report|draft)(?:-[a-z]+)?\b.{0,25}\b(?:edit|correct|change|matha)\s*(?:pannu\w*|pannanum)\b"
+    r"|(?:அறிக்கை|வரைவு).{0,25}(?:திருத்த|மாற்ற)",
+    re.I,
+)
+_REVIEW_SHOW = re.compile(
+    r"^\s*(?:please\s+)?(?:show|view|open|display|see)\s+(?:my|the)\s+(?:cybercrime\s+|incident\s+|complaint\s+)?(?:report|draft)(?:\s+review)?[?!. ]*$"
+    r"|\b(?:en|ennoda)\s+(?:report|draft)(?:-[a-z]+)?\b.{0,20}\b(?:kaattu\w*|show)\b"
+    r"|(?:எனது\s+)?(?:புகார்\s+)?(?:அறிக்கை|வரைவு)(?:யை)?\s*(?:காட்டு|பார்க்க)",
+    re.I,
+)
+
+_CORRECTION_TANGLISH_AMOUNT = re.compile(
+    r"\b(?:amount|loss|panam)\b.{0,25}\b\d+(?:[.,]\d+)?\s*(?:illa|illai|alla)\b[,;\s]*(?:rs\.?|inr|₹)?\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)\b",
+    re.I,
+)
+_CORRECTION_EN_AMOUNT = re.compile(
+    r"\b(?:change|update|correct|fix)\s+(?:the\s+|my\s+)?(?:financial\s+loss|loss|amount)\s+(?:to|as)\s+(?:rs\.?|inr|₹)?\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)\b",
+    re.I,
+)
+
+
+def parse_report_review_request(text: str) -> ReportReviewRequest | None:
+    """Detect English, Tamil, or Tanglish report review/edit/regenerate/approval-readiness requests."""
+    clean = text.strip()
+    if (
+        not clean
+        or SUBMISSION_STATUS.search(clean)
+        or parse_report_request(clean) is not None
+        or parse_timeline_request(clean) is not None
+        or parse_evidence_request(clean) is not None
+    ):
+        return None
+    if _REVIEW_REGENERATE.search(clean):
+        return ReportReviewRequest(kind="regenerate")
+    if _REVIEW_APPROVAL.search(clean):
+        return ReportReviewRequest(kind="approval_readiness")
+    if _REVIEW_EDIT.search(clean):
+        return ReportReviewRequest(kind="edit")
+    if _REVIEW_SHOW.search(clean):
+        return ReportReviewRequest(kind="show")
+    return None
+
+
+def parse_fact_correction(text: str) -> dict[str, object] | None:
+    """Extract an explicit financialLoss factual correction from chat without restarting intake."""
+    clean = text.strip()
+    if not clean:
+        return None
+    m = _CORRECTION_TANGLISH_AMOUNT.search(clean) or _CORRECTION_EN_AMOUNT.search(clean)
+    if not m:
+        return None
+    try:
+        amount = float(m[1].replace(",", ""))
+    except ValueError:
+        return None
+    if amount < 0 or amount > 100_000_000:
+        return None
+    return {"financialLoss": {"amount": amount, "currency": "INR"}}

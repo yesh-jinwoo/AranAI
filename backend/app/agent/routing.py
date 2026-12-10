@@ -1,7 +1,16 @@
 """Select one response owner. A guidance interruption does not answer a pending field."""
 
 import re
-from app.agent.intent import explicit_category, greeting, submission_status
+from app.agent.intent import (
+    explicit_category,
+    greeting,
+    parse_evidence_request,
+    parse_fact_correction,
+    parse_report_request,
+    parse_report_review_request,
+    parse_timeline_request,
+    submission_status,
+)
 from app.agent.diagnostics import record, trace_turn
 from app.knowledge.retrieval import guidance
 
@@ -29,9 +38,24 @@ def route(agent, db, ctx, text, message_id, confirm=None, collected=None):
         if (answer := submission_status(text, ctx.preferred_language or ctx.language)) is not None:
             record(intent="submission_status")
             return [answer], True
+        if parse_report_request(text) is not None:
+            record(intent="report_draft")
+            return ["Preparing your incident report draft for review."], True
+        if parse_timeline_request(text) is not None:
+            record(intent="timeline")
+            return ["Retrieving your incident timeline for review."], True
+        if parse_evidence_request(text) is not None:
+            record(intent="evidence_summary")
+            return ["Retrieving your evidence summary for review."], True
+        if parse_report_review_request(text) is not None:
+            record(intent="report_review")
+            return ["Opening your report review status. Final approval must be confirmed explicitly in the review panel."], True
+        if parse_fact_correction(text) is not None:
+            record(intent="correction")
+            return ["Updated the incident detail without restarting the questionnaire."], True
         correction = bool(
             re.match(
-                r"^(?:(?:change|correct|switch)\s+(?:the\s+)?category)\b",
+                r"^(?:(?:actually|no|wait|sorry)[,;\s]+)?(?:(?:change|correct|switch)\s+(?:the\s+)?category)\b",
                 text.strip(),
                 re.I,
             )

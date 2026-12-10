@@ -1,0 +1,36 @@
+{
+  "sha256": "c2561151062da2af887980e3c3337b4a01b8fb32d2472fc8bbde7f5b56631830",
+  "total_rows": 2626,
+  "by_source_label": [
+    {
+      "source": "clinc/oos-eval",
+      "license": "CC-BY-3.0",
+      "label": "clarify",
+      "count": 1500
+    },
+    {
+      "source": "milesbutler/consumer_complaints",
+      "license": "MIT",
+      "label": "clarify",
+      "count": 285
+    },
+    {
+      "source": "milesbutler/consumer_complaints",
+      "license": "MIT",
+      "label": "financial_fraud",
+      "count": 459
+    },
+    {
+      "source": "milesbutler/consumer_complaints",
+      "license": "MIT",
+      "label": "identity_theft",
+      "count": 305
+    },
+    {
+      "source": "milesbutler/consumer_complaints",
+      "license": "MIT",
+      "label": "phishing",
+      "count": 77
+    }
+  ]
+}

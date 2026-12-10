@@ -2,6 +2,7 @@ export type EvidenceScanStatus = 'pending' | 'clean' | 'rejected';
 
 export interface EvidenceItem {
   id: string;
+  referenceCode?: string | null;
   fileName: string;
   mimeType: string;
   sizeBytes: number;

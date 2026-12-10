@@ -1,36 +1,37 @@
 import { describeFieldValue } from '@/lib/incident';
-import { INCIDENT_STATUS_META } from '@/lib/constants';
-import { guidanceFor } from '@/data/safetyGuidance';
-import { formatBytes, formatDate, formatDateTime } from '@/lib/format';
 import { redactSensitive } from '@/lib/sensitiveInput';
 import type { Incident, IncidentFieldKey } from '@/types/incident';
 import type { IncidentReport, ReportRow } from '@/types/report';
 import { REPORT_DISCLAIMER } from '@/types/report';
 
+export function redactReportValue(value: string): string {
+  return redactSensitive(value)
+    .replace(/https?:\/\/[^\s<>]+/gi, '[link removed]')
+    .replace(/[\w.+-]+@[\w.-]+/g, '[identifier removed]')
+    .replace(/(?<!\d)(?:\+?91[ -]?)?[6-9]\d{9}(?!\d)/g, '[phone removed]')
+    .replace(/\b(?:access token|refresh token|authentication token|api key|recovery code|bearer)\s*(?:is|was|[:=])?\s*[\w./+=-]{4,}/gi, '[sensitive value removed]')
+    .replace(/(?:கடவுச்சொல்|ஓடிபி|ரகசிய எண்)\s*[:=]?\s*\S+/gu, '[sensitive value removed]');
+}
+
 function row(incident: Incident, key: IncidentFieldKey, label: string): ReportRow {
   const field = incident[key];
   const provenance = field.provenance;
-  let value = describeFieldValue(incident, key);
+  const loss = incident.financialLoss.value;
+  const value = key === 'financialLoss' && loss ? `INR ${loss.amount}` : describeFieldValue(incident, key);
 
-  if (key === 'category' && field.provenance === 'ai_suggested') {
-    value = `${value} (suggested by the assistant — not confirmed)`;
+  if (field.value == null || !['user', 'ai_confirmed'].includes(provenance)) {
+    return { field: key, label, value: 'Unknown', provenance: 'system' };
   }
-  if (key === 'occurredAt') {
-    value = formatDate(incident.occurredAt.value);
-  }
-
-  return { label, value: redactSensitive(value), provenance };
+  return { field: key, label, value: redactReportValue(value), provenance };
 }
 
 export function buildReport(incident: Incident): IncidentReport {
-  const categoryCode = incident.category.value?.code ?? null;
-
   const sections = [
     {
       id: 'overview',
       title: 'Incident overview',
       rows: [
-        row(incident, 'category', 'Possible category'),
+        row(incident, 'category', 'Suspected category'),
         row(incident, 'description', 'Description provided by the reporter'),
       ],
     },
@@ -40,12 +41,13 @@ export function buildReport(incident: Incident): IncidentReport {
       rows: [
         row(incident, 'occurredAt', 'Date of incident'),
         row(incident, 'timeApprox', 'Approximate time'),
+        { field: 'timeline', label: 'Sequence of events', value: 'Unknown', provenance: 'system' as const },
       ],
     },
     {
       id: 'context',
-      title: 'Platform and suspect details',
-      rows: [row(incident, 'platform', 'Platform or service'), row(incident, 'suspects', 'Suspect identifiers')],
+      title: 'Affected platform',
+      rows: [row(incident, 'platform', 'Platform or service')],
     },
     {
       id: 'impact',
@@ -60,14 +62,15 @@ export function buildReport(incident: Incident): IncidentReport {
     {
       id: 'evidence',
       title: 'Evidence attached',
-      rows:
-        incident.evidence.length === 0
-          ? [{ label: 'Evidence', value: 'No evidence attached.', provenance: 'user' as const }]
-          : incident.evidence.map((item) => ({
-              label: redactSensitive(item.fileName),
-              value: `${item.mimeType} · ${formatBytes(item.sizeBytes)} · uploaded ${formatDateTime(item.uploadedAt)}`,
-              provenance: 'user' as const,
-            })),
+      rows: [
+        { field: 'evidenceReferences', label: 'Reporter’s redacted references', value: 'Unknown', provenance: 'system' as const },
+        ...incident.evidence.map(item => ({ label: 'Attachment reference', value: item.id, provenance: 'system' as const })),
+      ],
+    },
+    {
+      id: 'assessment',
+      title: 'Assistant assessment',
+      rows: [{ label: 'Provisional classification', value: incident.category.provenance.startsWith('ai_') ? redactReportValue(incident.category.value?.label ?? 'Unavailable') : 'Unavailable', provenance: 'ai_suggested' as const }],
     },
     {
       id: 'official',
@@ -98,11 +101,13 @@ export function buildReport(incident: Incident): IncidentReport {
     incidentId: incident.id,
     reference: incident.reference,
     generatedAt: new Date().toISOString(),
-    statusLabel: INCIDENT_STATUS_META[incident.status].label,
-    categoryLabel: incident.category.value?.label ?? 'Not classified',
+    confirmed: false,
+    revision: crypto.randomUUID(),
+    statusLabel: 'Draft',
+    categoryLabel: sections[0].rows[0].value === 'Unknown' ? 'Incident report' : sections[0].rows[0].value,
     sections,
-    recommendations: guidanceFor(categoryCode),
-    evidence: incident.evidence,
+    recommendations: [],
+    evidence: [],
     disclaimer: REPORT_DISCLAIMER,
   };
 }

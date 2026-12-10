@@ -49,6 +49,7 @@ class Context:
     state: State = State.NEW
     facts: dict[str, Fact] = field(default_factory=dict)
     category: str | None = None
+    last_suggestion: dict = field(default_factory=dict)
     category_confirmed: bool = False
     category_method: str = "deterministic_rules"
     category_confidence: float | None = None

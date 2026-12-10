@@ -1,0 +1,132 @@
+{
+  "sha256": "dca42ab6cf72fea028f290ad8ea79f14a486d685755583eb7c0c795f8702dd69",
+  "base_partitions_sha256": "a91081fb317188539c036038b7e77ffd2f8677dbc6d0cf88564d0b444f7fa20d",
+  "acquired_manifest_sha256": "c2561151062da2af887980e3c3337b4a01b8fb32d2472fc8bbde7f5b56631830",
+  "added_total": 1173,
+  "rejected": {
+    "acq_overlap": 216
+  },
+  "splits": [
+    {
+      "split": "external",
+      "source": "bank-fresh",
+      "count": 256
+    },
+    {
+      "split": "test",
+      "source": "fresh",
+      "count": 60
+    },
+    {
+      "split": "train",
+      "source": "cases",
+      "count": 64
+    },
+    {
+      "split": "train",
+      "source": "clinc",
+      "count": 54
+    },
+    {
+      "split": "train",
+      "source": "clinc-finance",
+      "count": 172
+    },
+    {
+      "split": "train",
+      "source": "clinc/oos-eval",
+      "count": 450
+    },
+    {
+      "split": "train",
+      "source": "incidents",
+      "count": 92
+    },
+    {
+      "split": "train",
+      "source": "milesbutler/consumer_complaints",
+      "count": 500
+    },
+    {
+      "split": "train",
+      "source": "phase42-authored",
+      "count": 57
+    },
+    {
+      "split": "train",
+      "source": "phase44-authored",
+      "count": 46
+    },
+    {
+      "split": "train",
+      "source": "probes",
+      "count": 10
+    },
+    {
+      "split": "train",
+      "source": "support",
+      "count": 30
+    },
+    {
+      "split": "validation",
+      "source": "cases",
+      "count": 24
+    },
+    {
+      "split": "validation",
+      "source": "clarify",
+      "count": 8
+    },
+    {
+      "split": "validation",
+      "source": "clinc-finance",
+      "count": 44
+    },
+    {
+      "split": "validation",
+      "source": "clinc/oos-eval",
+      "count": 80
+    },
+    {
+      "split": "validation",
+      "source": "incidents",
+      "count": 32
+    },
+    {
+      "split": "validation",
+      "source": "milesbutler/consumer_complaints",
+      "count": 97
+    },
+    {
+      "split": "validation",
+      "source": "phase42-authored",
+      "count": 5
+    },
+    {
+      "split": "validation",
+      "source": "probes",
+      "count": 7
+    },
+    {
+      "split": "validation",
+      "source": "support",
+      "count": 10
+    }
+  ],
+  "languages": {
+    "en": 1884,
+    "ta": 114,
+    "tanglish": 100
+  },
+  "labels": {
+    "clarify": 1253,
+    "financial_fraud": 340,
+    "identity_theft": 186,
+    "phishing": 115,
+    "social_media_hacking": 41,
+    "fake_website": 41,
+    "online_harassment": 41,
+    "other": 41,
+    "email_hacking": 40
+  }
+}

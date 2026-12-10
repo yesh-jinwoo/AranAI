@@ -7,6 +7,8 @@ from app.schemas.common import HealthResponse
 router = APIRouter(tags=["system"])
 from app.api.v1.conversations import router as conversations_router
 router.include_router(conversations_router)
+from app.api.v1.reports import router as reports_router
+router.include_router(reports_router)
 from app.documents.api import router as evidence_router
 router.include_router(evidence_router)
 from app.knowledge.api import router as guidance_router

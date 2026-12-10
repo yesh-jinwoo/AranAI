@@ -13,6 +13,12 @@ import type {
   SendMessageRequest,
 } from '@/types/chat';
 import type { Incident, IncidentFieldKey } from '@/types/incident';
+import type {
+  EvidenceSummaryResponse,
+  IncidentTimeline,
+  ReportDraft,
+  ReportReviewResponse,
+} from '@/types/report';
 
 type LoadStatus = 'loading' | 'ready' | 'error';
 
@@ -68,6 +74,11 @@ export function useChatSession(incidentId: string) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
+  const [latestDraft, setLatestDraft] = useState<ReportDraft | null>(null);
+  const [latestTimeline, setLatestTimeline] = useState<IncidentTimeline | null>(null);
+  const [latestEvidenceSummary, setLatestEvidenceSummary] =
+    useState<EvidenceSummaryResponse | null>(null);
+  const [latestReview, setLatestReview] = useState<ReportReviewResponse | null>(null);
   const sendingRef = useRef(false);
 
   const load = useCallback(async () => {
@@ -135,6 +146,10 @@ export function useChatSession(incidentId: string) {
       return { ...previous, ...turn.incidentPatch };
     });
     setClassification(turn.classification);
+    if (turn.reportDraft) setLatestDraft(turn.reportDraft);
+    if (turn.timeline) setLatestTimeline(turn.timeline);
+    if (turn.evidenceSummary) setLatestEvidenceSummary(turn.evidenceSummary);
+    if (turn.reportReview) setLatestReview(turn.reportReview);
     setSendError(null);
   }, []);
 
@@ -228,6 +243,10 @@ export function useChatSession(incidentId: string) {
     setIncident(reset);
     setMessages([]);
     setClassification(null);
+    setLatestDraft(null);
+    setLatestTimeline(null);
+    setLatestEvidenceSummary(null);
+    setLatestReview(null);
     setSendError(null);
   }, [incidentId]);
 
@@ -248,6 +267,14 @@ export function useChatSession(incidentId: string) {
     loadError,
     sending,
     sendError,
+    latestDraft,
+    setLatestDraft,
+    latestTimeline,
+    setLatestTimeline,
+    latestEvidenceSummary,
+    setLatestEvidenceSummary,
+    latestReview,
+    setLatestReview,
     reload: load,
     send,
     retry,

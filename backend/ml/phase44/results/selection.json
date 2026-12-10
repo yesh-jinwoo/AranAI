@@ -1,0 +1,1802 @@
+{
+  "selected_tier": "tier_500k",
+  "winner": "Linear SVM",
+  "family": 0.85,
+  "scope": 0.8,
+  "seed": 41,
+  "dataset": "dca42ab6cf72fea028f290ad8ea79f14a486d685755583eb7c0c795f8702dd69",
+  "sha256": "34216d79893a5d873e15358933d060c19065ac47d5478521dbb49b4d3ba3537a",
+  "tiers": {
+    "tier_100k": {
+      "winner": "Multinomial NB",
+      "gate_config": {
+        "features": "word",
+        "C": 4.0,
+        "class_weight": null,
+        "val_f1": 0.8984375,
+        "val_log_loss": 0.28081629740570563
+      },
+      "tier_train_seconds": 62.232,
+      "artifact_bytes": 1238323,
+      "artifact_mb": 1.2383,
+      "sha256": "dd21c6dc46bc721acbe08d0d9c2d58d0c65cde0c9bac8ec3bbd2e05b69c76d8b",
+      "candidates": {
+        "Multinomial NB": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.6358150396651058,
+              "alpha": 0.05
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.6322357711660782,
+              "fold_ensemble": 0.6567807683021365
+            }
+          },
+          "chosen": {
+            "family": 0.8,
+            "scope": 0.85,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 35,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 90
+          },
+          "validation": {
+            "accuracy": 0.848,
+            "classes": {
+              "email_hacking": {
+                "precision": 0.75,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1-score": 0.9333333333333333,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.875,
+                "recall": 0.8974358974358975,
+                "f1-score": 0.8860759493670886,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 0.9354838709677419,
+                "recall": 0.90625,
+                "f1-score": 0.9206349206349206,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.7142857142857143,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7142857142857143,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.6666666666666666,
+                "recall": 0.5714285714285714,
+                "f1-score": 0.6153846153846154,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.7727272727272727,
+                "recall": 0.8947368421052632,
+                "f1-score": 0.8292682926829268,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 1.0,
+                "recall": 0.42857142857142855,
+                "f1-score": 0.6,
+                "support": 7.0
+              },
+              "accuracy": 0.848,
+              "macro avg": {
+                "precision": 0.8236454405809245,
+                "recall": 0.7837314138712165,
+                "f1-score": 0.7873728532110749,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.8542717497556207,
+                "recall": 0.848,
+                "f1-score": 0.8433152215010812,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                6,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                35,
+                1,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                29,
+                0,
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                5,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                4,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                17,
+                0
+              ],
+              [
+                2,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                3
+              ]
+            ],
+            "log_loss": 0.6322357711660782,
+            "brier": 0.25508979338189475,
+            "median_ms": 1.9628510000302413,
+            "p95_ms": 3.0647055000031287
+          },
+          "params": {
+            "model_word_vocab": 3500,
+            "model_char_vocab": 9000,
+            "model_input_features": 12500,
+            "model_weights": 100000,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 100024,
+            "gate_word_vocab": 3500,
+            "gate_char_vocab": 0,
+            "gate_input_features": 3500,
+            "gate_weights": 3500,
+            "gate_intercepts": 1,
+            "gate_total_params": 3501,
+            "total_trainable_params": 103525
+          },
+          "train_seconds": 8.574
+        },
+        "Logistic Regression": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.7322571796597034,
+              "C": 4.0,
+              "class_weight": "balanced"
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.48445733387134465,
+              "fold_ensemble": 0.5409385053477015
+            }
+          },
+          "chosen": {
+            "family": 0.75,
+            "scope": 0.85,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 34,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 91
+          },
+          "validation": {
+            "accuracy": 0.904,
+            "classes": {
+              "email_hacking": {
+                "precision": 0.7777777777777778,
+                "recall": 1.0,
+                "f1-score": 0.875,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.7777777777777778,
+                "recall": 1.0,
+                "f1-score": 0.875,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.9473684210526315,
+                "recall": 0.9230769230769231,
+                "f1-score": 0.935064935064935,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 1.0,
+                "recall": 0.90625,
+                "f1-score": 0.9508196721311475,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.7142857142857143,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7142857142857143,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.8947368421052632,
+                "recall": 0.8947368421052632,
+                "f1-score": 0.8947368421052632,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 7.0
+              },
+              "accuracy": 0.904,
+              "macro avg": {
+                "precision": 0.8532790309106099,
+                "recall": 0.8940793992192019,
+                "f1-score": 0.8698991097340968,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.9106900584795321,
+                "recall": 0.904,
+                "f1-score": 0.9051500958058334,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                36,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                29,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                5,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                17,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            ],
+            "log_loss": 0.48445733387134465,
+            "brier": 0.21063472110438755,
+            "median_ms": 2.0319919999565172,
+            "p95_ms": 3.2410679999884455
+          },
+          "params": {
+            "model_word_vocab": 3500,
+            "model_char_vocab": 9000,
+            "model_input_features": 12500,
+            "model_weights": 100000,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 100024,
+            "gate_word_vocab": 3500,
+            "gate_char_vocab": 0,
+            "gate_input_features": 3500,
+            "gate_weights": 3500,
+            "gate_intercepts": 1,
+            "gate_total_params": 3501,
+            "total_trainable_params": 103525
+          },
+          "train_seconds": 24.813
+        },
+        "Linear SVM": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.7733105804653366,
+              "C": 0.5,
+              "class_weight": "balanced"
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.35577109786205685,
+              "fold_ensemble": 0.4266758746968702
+            }
+          },
+          "chosen": {
+            "family": 0.9,
+            "scope": 0.85,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 31,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 94
+          },
+          "validation": {
+            "accuracy": 0.904,
+            "classes": {
+              "email_hacking": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.7777777777777778,
+                "recall": 1.0,
+                "f1-score": 0.875,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.9473684210526315,
+                "recall": 0.9230769230769231,
+                "f1-score": 0.935064935064935,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 0.9666666666666667,
+                "recall": 0.90625,
+                "f1-score": 0.9354838709677419,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.8333333333333334,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7692307692307693,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.75,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.85,
+                "recall": 0.8947368421052632,
+                "f1-score": 0.8717948717948718,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 7.0
+              },
+              "accuracy": 0.904,
+              "macro avg": {
+                "precision": 0.8727861319966583,
+                "recall": 0.8940793992192019,
+                "f1-score": 0.8804646630251469,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.90846783625731,
+                "recall": 0.904,
+                "f1-score": 0.9046138742977453,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                36,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                29,
+                0,
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                5,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                17,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                6
+              ]
+            ],
+            "log_loss": 0.35577109786205685,
+            "brier": 0.15484649101462045,
+            "median_ms": 1.5553440000530827,
+            "p95_ms": 2.6188882999917955
+          },
+          "params": {
+            "model_word_vocab": 3500,
+            "model_char_vocab": 9000,
+            "model_input_features": 12500,
+            "model_weights": 100000,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 100024,
+            "gate_word_vocab": 3500,
+            "gate_char_vocab": 0,
+            "gate_input_features": 3500,
+            "gate_weights": 3500,
+            "gate_intercepts": 1,
+            "gate_total_params": 3501,
+            "total_trainable_params": 103525
+          },
+          "train_seconds": 14.782
+        }
+      }
+    },
+    "tier_250k": {
+      "winner": "Linear SVM",
+      "gate_config": {
+        "features": "word+char",
+        "C": 4.0,
+        "class_weight": "balanced",
+        "val_f1": 0.9015151515151515,
+        "val_log_loss": 0.24028098187028304
+      },
+      "tier_train_seconds": 100.227,
+      "artifact_bytes": 2996625,
+      "artifact_mb": 2.9966,
+      "sha256": "889f31cc49fbede424195276b7b5e1c47db9d9c3c776a1b7004273bedd923985",
+      "candidates": {
+        "Multinomial NB": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.6038243217554667,
+              "alpha": 0.05
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.7067082910338651,
+              "fold_ensemble": 0.7640694683574965
+            }
+          },
+          "chosen": {
+            "family": 0.75,
+            "scope": 0.95,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 31,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 94
+          },
+          "validation": {
+            "accuracy": 0.832,
+            "classes": {
+              "email_hacking": {
+                "precision": 0.75,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1-score": 0.9333333333333333,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.8571428571428571,
+                "recall": 0.9230769230769231,
+                "f1-score": 0.8888888888888888,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 0.9354838709677419,
+                "recall": 0.90625,
+                "f1-score": 0.9206349206349206,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.7142857142857143,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7142857142857143,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.5,
+                "recall": 0.2857142857142857,
+                "f1-score": 0.36363636363636365,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.7272727272727273,
+                "recall": 0.8421052631578947,
+                "f1-score": 0.7804878048780488,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 1.0,
+                "recall": 0.42857142857142855,
+                "f1-score": 0.6,
+                "support": 7.0
+              },
+              "accuracy": 0.832,
+              "macro avg": {
+                "precision": 0.7948981462086301,
+                "recall": 0.744643308993638,
+                "f1-score": 0.7501583782071587,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.8324578969417677,
+                "recall": 0.832,
+                "f1-score": 0.8226803223876394,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                6,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                36,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                29,
+                0,
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                5,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                1,
+                2,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                1,
+                0,
+                16,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                3
+              ]
+            ],
+            "log_loss": 0.7067082910338651,
+            "brier": 0.27516058018750006,
+            "median_ms": 2.040398000076493,
+            "p95_ms": 3.144787400037785
+          },
+          "params": {
+            "model_word_vocab": 8000,
+            "model_char_vocab": 22000,
+            "model_input_features": 30000,
+            "model_weights": 240000,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 240024,
+            "gate_word_vocab": 8000,
+            "gate_char_vocab": 22000,
+            "gate_input_features": 30000,
+            "gate_weights": 30000,
+            "gate_intercepts": 1,
+            "gate_total_params": 30001,
+            "total_trainable_params": 270025
+          },
+          "train_seconds": 11.184
+        },
+        "Logistic Regression": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.7617191249491716,
+              "C": 4.0,
+              "class_weight": "balanced"
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.4789617283671321,
+              "fold_ensemble": 0.5452678643255533
+            }
+          },
+          "chosen": {
+            "family": 0.85,
+            "scope": 0.85,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 34,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 91
+          },
+          "validation": {
+            "accuracy": 0.912,
+            "classes": {
+              "email_hacking": {
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1-score": 0.9333333333333333,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.7,
+                "recall": 1.0,
+                "f1-score": 0.8235294117647058,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.9459459459459459,
+                "recall": 0.8974358974358975,
+                "f1-score": 0.9210526315789473,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 1.0,
+                "recall": 0.90625,
+                "f1-score": 0.9508196721311475,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.75,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.8947368421052632,
+                "recall": 0.8947368421052632,
+                "f1-score": 0.8947368421052632,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 7.0
+              },
+              "accuracy": 0.912,
+              "macro avg": {
+                "precision": 0.8778532056492583,
+                "recall": 0.9265885567283594,
+                "f1-score": 0.8975768435070318,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.9213351351351352,
+                "recall": 0.912,
+                "f1-score": 0.9139625708436956,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                35,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                29,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                17,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                7
+              ]
+            ],
+            "log_loss": 0.4789617283671321,
+            "brier": 0.20326066534804607,
+            "median_ms": 2.1728579999944486,
+            "p95_ms": 4.02418699993632
+          },
+          "params": {
+            "model_word_vocab": 8000,
+            "model_char_vocab": 22000,
+            "model_input_features": 30000,
+            "model_weights": 240000,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 240024,
+            "gate_word_vocab": 8000,
+            "gate_char_vocab": 22000,
+            "gate_input_features": 30000,
+            "gate_weights": 30000,
+            "gate_intercepts": 1,
+            "gate_total_params": 30001,
+            "total_trainable_params": 270025
+          },
+          "train_seconds": 46.338
+        },
+        "Linear SVM": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.7922399639130132,
+              "C": 1.0,
+              "class_weight": "balanced"
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.3281596522188504,
+              "fold_ensemble": 0.4064038865316346
+            }
+          },
+          "chosen": {
+            "family": 0.9,
+            "scope": 0.9,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 36,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 89
+          },
+          "validation": {
+            "accuracy": 0.904,
+            "classes": {
+              "email_hacking": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.7,
+                "recall": 1.0,
+                "f1-score": 0.8235294117647058,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.9210526315789473,
+                "recall": 0.8974358974358975,
+                "f1-score": 0.9090909090909091,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 0.9666666666666667,
+                "recall": 0.90625,
+                "f1-score": 0.9354838709677419,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.75,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.8888888888888888,
+                "recall": 0.8421052631578947,
+                "f1-score": 0.8648648648648649,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 7.0
+              },
+              "accuracy": 0.904,
+              "macro avg": {
+                "precision": 0.88546888053467,
+                "recall": 0.9200096093599384,
+                "f1-score": 0.8987639892288848,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.9111461988304093,
+                "recall": 0.904,
+                "f1-score": 0.9054973411223887,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                35,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                29,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                1,
+                0,
+                16,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                7
+              ]
+            ],
+            "log_loss": 0.3281596522188504,
+            "brier": 0.14031930353423674,
+            "median_ms": 1.8389179999758198,
+            "p95_ms": 3.7145819999182095
+          },
+          "params": {
+            "model_word_vocab": 8000,
+            "model_char_vocab": 22000,
+            "model_input_features": 30000,
+            "model_weights": 240000,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 240024,
+            "gate_word_vocab": 8000,
+            "gate_char_vocab": 22000,
+            "gate_input_features": 30000,
+            "gate_weights": 30000,
+            "gate_intercepts": 1,
+            "gate_total_params": 30001,
+            "total_trainable_params": 270025
+          },
+          "train_seconds": 25.412
+        }
+      }
+    },
+    "tier_500k": {
+      "winner": "Linear SVM",
+      "gate_config": {
+        "features": "char",
+        "C": 4.0,
+        "class_weight": "balanced",
+        "val_f1": 0.9063670411985019,
+        "val_log_loss": 0.2625125301292829
+      },
+      "tier_train_seconds": 122.663,
+      "artifact_bytes": 4283149,
+      "artifact_mb": 4.2831,
+      "sha256": "34216d79893a5d873e15358933d060c19065ac47d5478521dbb49b4d3ba3537a",
+      "candidates": {
+        "Multinomial NB": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.5986386603995402,
+              "alpha": 0.05
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.7545950706435918,
+              "fold_ensemble": 0.8093789722358045
+            }
+          },
+          "chosen": {
+            "family": 0.75,
+            "scope": 0.95,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 24,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 101
+          },
+          "validation": {
+            "accuracy": 0.808,
+            "classes": {
+              "email_hacking": {
+                "precision": 0.75,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.782608695652174,
+                "recall": 0.9230769230769231,
+                "f1-score": 0.8470588235294118,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 0.90625,
+                "recall": 0.90625,
+                "f1-score": 0.90625,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.7142857142857143,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.7142857142857143,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.6666666666666666,
+                "recall": 0.2857142857142857,
+                "f1-score": 0.4,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.7777777777777778,
+                "recall": 0.7368421052631579,
+                "f1-score": 0.7567567567567568,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 0.75,
+                "recall": 0.42857142857142855,
+                "f1-score": 0.5454545454545454,
+                "support": 7.0
+              },
+              "accuracy": 0.808,
+              "macro avg": {
+                "precision": 0.7755914639406487,
+                "recall": 0.7136282713996529,
+                "f1-score": 0.7283685871461607,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.8037294685990338,
+                "recall": 0.808,
+                "f1-score": 0.797054834513658,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                6,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                6,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                36,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                29,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                5,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                1,
+                2,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                1,
+                0,
+                14,
+                0
+              ],
+              [
+                2,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                3
+              ]
+            ],
+            "log_loss": 0.7545950706435918,
+            "brier": 0.3029073067821647,
+            "median_ms": 2.825157999950534,
+            "p95_ms": 4.652010700010578
+          },
+          "params": {
+            "model_word_vocab": 15000,
+            "model_char_vocab": 39258,
+            "model_input_features": 54258,
+            "model_weights": 434064,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 434088,
+            "gate_word_vocab": 0,
+            "gate_char_vocab": 45000,
+            "gate_input_features": 45000,
+            "gate_weights": 45000,
+            "gate_intercepts": 1,
+            "gate_total_params": 45001,
+            "total_trainable_params": 479089
+          },
+          "train_seconds": 14.795
+        },
+        "Logistic Regression": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.7504416546288647,
+              "C": 4.0,
+              "class_weight": "balanced"
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.4824468775175261,
+              "fold_ensemble": 0.551304140290077
+            }
+          },
+          "chosen": {
+            "family": 0.8,
+            "scope": 0.8,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 44,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 81
+          },
+          "validation": {
+            "accuracy": 0.912,
+            "classes": {
+              "email_hacking": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.7,
+                "recall": 1.0,
+                "f1-score": 0.8235294117647058,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.9459459459459459,
+                "recall": 0.8974358974358975,
+                "f1-score": 0.9210526315789473,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 1.0,
+                "recall": 0.90625,
+                "f1-score": 0.9508196721311475,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.75,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.8947368421052632,
+                "recall": 0.8947368421052632,
+                "f1-score": 0.8947368421052632,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1-score": 0.9333333333333333,
+                "support": 7.0
+              },
+              "accuracy": 0.912,
+              "macro avg": {
+                "precision": 0.8778532056492583,
+                "recall": 0.9265885567283594,
+                "f1-score": 0.8975768435070317,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.9213351351351352,
+                "recall": 0.912,
+                "f1-score": 0.9139625708436956,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                35,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                29,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                17,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                7
+              ]
+            ],
+            "log_loss": 0.4824468775175261,
+            "brier": 0.2030651190421793,
+            "median_ms": 1.975996000055602,
+            "p95_ms": 3.2059685999456637
+          },
+          "params": {
+            "model_word_vocab": 15000,
+            "model_char_vocab": 39258,
+            "model_input_features": 54258,
+            "model_weights": 434064,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 434088,
+            "gate_word_vocab": 0,
+            "gate_char_vocab": 45000,
+            "gate_input_features": 45000,
+            "gate_weights": 45000,
+            "gate_intercepts": 1,
+            "gate_total_params": 45001,
+            "total_trainable_params": 479089
+          },
+          "train_seconds": 59.709
+        },
+        "Linear SVM": {
+          "config": {
+            "chosen": {
+              "features": "word+char",
+              "cv_macro_f1": 0.7962061390421559,
+              "C": 1.0,
+              "class_weight": "balanced"
+            },
+            "calibration": "refit",
+            "validation_log_losses": {
+              "refit": 0.3278989460772586,
+              "fold_ensemble": 0.4080971906016473
+            }
+          },
+          "chosen": {
+            "family": 0.85,
+            "scope": 0.8,
+            "incidents": 125,
+            "probes": 182,
+            "correct": 54,
+            "wrong": 0,
+            "false_accept": 0,
+            "abstained": 71
+          },
+          "validation": {
+            "accuracy": 0.912,
+            "classes": {
+              "email_hacking": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 7.0
+              },
+              "fake_website": {
+                "precision": 0.7777777777777778,
+                "recall": 1.0,
+                "f1-score": 0.875,
+                "support": 7.0
+              },
+              "financial_fraud": {
+                "precision": 0.9473684210526315,
+                "recall": 0.9230769230769231,
+                "f1-score": 0.935064935064935,
+                "support": 39.0
+              },
+              "identity_theft": {
+                "precision": 0.9666666666666667,
+                "recall": 0.90625,
+                "f1-score": 0.9354838709677419,
+                "support": 32.0
+              },
+              "online_harassment": {
+                "precision": 0.75,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8,
+                "support": 7.0
+              },
+              "other": {
+                "precision": 0.8571428571428571,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8571428571428571,
+                "support": 7.0
+              },
+              "phishing": {
+                "precision": 0.8888888888888888,
+                "recall": 0.8421052631578947,
+                "f1-score": 0.8648648648648649,
+                "support": 19.0
+              },
+              "social_media_hacking": {
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1-score": 0.9333333333333333,
+                "support": 7.0
+              },
+              "accuracy": 0.912,
+              "macro avg": {
+                "precision": 0.8828555764411028,
+                "recall": 0.9232147375650666,
+                "f1-score": 0.9001112326717164,
+                "support": 125.0
+              },
+              "weighted avg": {
+                "precision": 0.9167122807017544,
+                "recall": 0.912,
+                "f1-score": 0.9127502568341279,
+                "support": 125.0
+              }
+            },
+            "matrix": [
+              [
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                36,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                29,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                6,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                1,
+                0,
+                16,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                7
+              ]
+            ],
+            "log_loss": 0.3278989460772586,
+            "brier": 0.1368685878480022,
+            "median_ms": 1.7984919999207705,
+            "p95_ms": 3.3524832999432874
+          },
+          "params": {
+            "model_word_vocab": 15000,
+            "model_char_vocab": 39258,
+            "model_input_features": 54258,
+            "model_weights": 434064,
+            "model_intercepts": 8,
+            "model_calibration_params": 16,
+            "model_total_params": 434088,
+            "gate_word_vocab": 0,
+            "gate_char_vocab": 45000,
+            "gate_input_features": 45000,
+            "gate_weights": 45000,
+            "gate_intercepts": 1,
+            "gate_total_params": 45001,
+            "total_trainable_params": 479089
+          },
+          "train_seconds": 24.282
+        }
+      }
+    }
+  }
+}

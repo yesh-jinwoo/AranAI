@@ -1,0 +1,52 @@
+split	language	label	text
+train	en	financial_fraud	Someone used my debit card online at midnight without my knowledge and spent ₹14,200.
+train	en	financial_fraud	I spotted four unauthorized international card transactions on my monthly bank statement.
+train	en	financial_fraud	A caller pretending to be bank support tricked me into approving a ₹9,800 UPI collect request.
+train	en	financial_fraud	Money was siphoned from my savings account through an unauthorized IMPS transfer I never initiated.
+train	en	financial_fraud	Scammers promised a cashback reward and deducted ₹6,500 via QR code scan.
+train	en	financial_fraud	My credit card was cloned or compromised and charged ₹22,000 at an unfamiliar merchant.
+train	ta	financial_fraud	என் கிரெடிட் கார்டில் இருந்து எனக்குத் தெரியாமல் ₹11,000 ஆன்லைனில் கழிக்கப்பட்டுள்ளது.
+train	ta	financial_fraud	வங்கி அதிகாரி போல பேசி என் கணக்கிலிருந்து ₹7,500 மோசடியாக எடுத்துவிட்டார்கள்.
+train	tanglish	financial_fraud	En credit card la midnight la unauthorized ah ₹12,000 charge aayiduchu.
+train	tanglish	financial_fraud	Cashback varum nu solli QR code scan panna vachu ₹3,500 eduthutaanga.
+train	en	phishing	I received a text message with a shortened URL claiming my electricity connection will be cut tonight.
+train	en	phishing	A fake Income Tax refund email asked me to log into a lookalike portal to claim money.
+train	en	phishing	Someone sent an email disguised as Microsoft security warning me to verify my credentials via a link.
+train	ta	phishing	மின்சார கட்டணம் செலுத்தவில்லை என்றால் இணைப்பு துண்டிக்கப்படும் என போலி லிங்க் வந்தது.
+train	ta	phishing	வரி திரும்பப் பெறும் போலி மின்னஞ்சலில் வங்கி விவரங்களை உள்ளிடச் சொன்னார்கள்.
+train	tanglish	phishing	EB bill pay pannala na current cut aagum nu fake link SMS vandhudhu.
+train	tanglish	phishing	Income tax refund nu sollitu fake login page link anupirukkaanga.
+train	en	fake_website	I paid ₹3,200 on an Instagram ad store for electronics and received an empty box with no support reply.
+train	en	fake_website	A counterfeit travel booking website charged my card ₹18,000 and never issued any ticket.
+train	en	fake_website	Bought a phone from a fraudulent e-commerce portal that vanished immediately after payment.
+train	ta	fake_website	போலி ஆன்லைன் கடையில் பணம் கட்டிய பிறகு இணையதளம் மூடப்பட்டுவிட்டது.
+train	tanglish	fake_website	Instagram ad la paathu fake website la order pannen, panam pochu product varala.
+train	en	social_media_hacking	Hackers took over my Facebook page, removed me as admin, and started posting scam ads.
+train	en	social_media_hacking	My Telegram account was compromised and used to message crypto scams to all my groups.
+train	en	social_media_hacking	Someone bypassed my Instagram login and locked me out by changing the linked phone number.
+train	ta	social_media_hacking	என் பேஸ்புக் கணக்கை ஹேக் செய்து என் நண்பர்களுக்கு மோசடி செய்திகள் அனுப்புகிறார்கள்.
+train	tanglish	social_media_hacking	En Telegram account hack panni ellarukum scam message anupuraanga.
+train	en	email_hacking	Someone accessed my Yahoo mail from another country and set up forwarding rules to steal messages.
+train	en	email_hacking	My work email inbox was breached and used to send fraudulent invoices to clients.
+train	en	email_hacking	I got locked out of my Gmail after an attacker changed my password and backup codes.
+train	ta	email_hacking	என் ஜிமெயில் கணக்கிற்குள் அனுமதி இன்றி நுழைந்து கடவுச்சொல்லை மாற்றிவிட்டார்கள்.
+train	tanglish	email_hacking	En email inbox ah yaaro hack panni auto-forward rule potutaanga.
+train	en	identity_theft	Someone opened a loan account using my PAN card details and photo without my consent.
+train	en	identity_theft	A fake LinkedIn profile is using my name, job title, and headshot to deceive job seekers.
+train	en	identity_theft	My Aadhaar and selfie were misused by a fraudster to register a SIM card in my name.
+train	ta	identity_theft	என் புகைப்படம் மற்றும் பெயரைப் பயன்படுத்தி போலி கணக்கு தொடங்கி பணம் கேட்கிறார்கள்.
+train	tanglish	identity_theft	En PAN card details ah misuse panni yaaro loan apply pannirukkaanga.
+train	en	online_harassment	An ex-acquaintance is threatening to leak my private photos unless I pay money.
+train	en	online_harassment	A group of anonymous handles is cyberbullying me and posting defamatory comments daily.
+train	en	online_harassment	Someone keeps creating new accounts to send me violent threats and stalk my activity.
+train	ta	online_harassment	அடையாளம் தெரியாத நபர் இணையத்தில் தொடர்ந்து மிரட்டல் மற்றும் அவதூறு செய்திகளை அனுப்புகிறார்.
+train	tanglish	online_harassment	Private photos leak panniduven nu blackmail panni panam kekuraanga.
+train	en	other	A malicious browser extension hijacked my sessions and drained my crypto wallet.
+train	en	other	Someone installed spyware on my phone that records my screen and keystrokes.
+train	en	other	Our small business server was hit by ransomware demanding payment to unlock customer files.
+train	ta	other	என் கணினியில் மால்வேர் நுழைந்து அனைத்து கோப்புகளையும் முடக்கிவிட்டது.
+train	tanglish	other	En phone la spyware app install aagi screen record pannudhu nu sandhegama irukku.
+train	ta	clarify	என் வங்கி கிளை எங்கே உள்ளது மற்றும் வேலை நேரம் என்ன?
+train	ta	clarify	கடவுச்சொல்லை எவ்வளவு நாட்களுக்கு ஒருமுறை மாற்ற வேண்டும்?
+train	tanglish	clarify	Bank customer care toll free number enna?
+train	tanglish	clarify	Strong password epdi create panradhu nu sollunga.

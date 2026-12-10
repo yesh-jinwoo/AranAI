@@ -1,0 +1,47 @@
+split	language	label	text
+train	ta	financial_fraud	என் வங்கி கணக்கில் இருந்து எனக்குத் தெரியாமல் ₹18,000 UPI மூலம் மாற்றப்பட்டுள்ளது.
+train	ta	financial_fraud	தெரியாத நபர் அனுப்பிய QR கோடை ஸ்கேன் செய்ததும் என் கணக்கிலிருந்து பணம் கழிக்கப்பட்டது.
+train	ta	financial_fraud	என் டெபிட் கார்டு விவரங்களைத் திருடி ஆன்லைனில் ₹9,500 மோசடியாக செலவு செய்துள்ளார்கள்.
+train	ta	financial_fraud	வங்கி ஊழியர் போல பேசி OTP கேட்டு என் சேமிப்புக் கணக்கிலிருந்து பணம் எடுத்துவிட்டார்கள்.
+train	ta	phishing	என் வங்கி கணக்கு முடக்கப்படும் என போலி SMS லிங்க் அனுப்பி உள்நுழைவு விவரங்களைக் கேட்டார்கள்.
+train	ta	phishing	பரிசு விழுந்துள்ளது என போலியான மின்னஞ்சல் லிங்க் வந்து என் விவரங்களைக் கேட்டது.
+train	ta	phishing	கொரியர் டெலிவரி முகவரி அப்டேட் செய்ய வேண்டும் என சந்தேகத்திற்கிடமான லிங்க் வந்தது.
+train	ta	phishing	போலி வங்கி இணையதள லிங்க் மூலம் என் பயனர்பெயர் மற்றும் கடவுச்சொல்லைத் திருட முயன்றார்கள்.
+train	ta	fake_website	போலி ஆன்லைன் ஷாப்பிங் இணையதளத்தில் ₹3,500 செலுத்தினேன் ஆனால் பொருள் வரவில்லை.
+train	ta	fake_website	இன்ஸ்டாகிராம் விளம்பரத்தில் பார்த்த போலி கடையில் பணம் கட்டியதும் என்னை பிளாக் செய்துவிட்டார்கள்.
+train	ta	fake_website	தள்ளுபடி விலையில் செல்போன் தருவதாகக் கூறி போலி இணையதளம் பணத்தை ஏமாற்றிவிட்டது.
+train	ta	fake_website	போலி டிக்கெட் புக்கிங் இணையதளத்தில் பணம் செலுத்திய பிறகு எந்த டிக்கெட்டும் வரவில்லை.
+train	ta	social_media_hacking	என் இன்ஸ்டாகிராம் கணக்கை யாரோ ஹேக் செய்து கடவுச்சொல்லை மாற்றிவிட்டார்கள்.
+train	ta	social_media_hacking	என் வாட்ஸ்அப் கணக்கை கைப்பற்றி என் நண்பர்களிடம் பணம் கேட்டு மெசேஜ் அனுப்புகிறார்கள்.
+train	ta	social_media_hacking	என் பேஸ்புக் கணக்கில் அனுமதி இன்றி நுழைந்து மோசடி பதிவுகளை இடுகிறார்கள்.
+train	ta	social_media_hacking	என் டெலிகிராம் கணக்கு ஹேக் செய்யப்பட்டு அனைத்து குழுக்களுக்கும் லிங்க் அனுப்பப்படுகிறது.
+train	ta	email_hacking	என் ஜிமெயில் கணக்கிற்குள் தெரியாத நபர் நுழைந்து மீட்பு மின்னஞ்சலை மாற்றிவிட்டார்.
+train	ta	email_hacking	என் அவுட்லுக் மின்னஞ்சல் கணக்கை ஹேக் செய்து முக்கியமான மெயில்களை அழித்துவிட்டார்கள்.
+train	ta	email_hacking	வேறொரு நாட்டிலிருந்து என் மின்னஞ்சல் கணக்கு அணுகப்பட்டு கடவுச்சொல் மாற்றப்பட்டுள்ளது.
+train	ta	email_hacking	என் அலுவலக மின்னஞ்சல் கணக்கை ஹேக் செய்து வாடிக்கையாளர்களுக்கு போலி பில் அனுப்பியுள்ளார்கள்.
+train	ta	identity_theft	என் புகைப்படம் மற்றும் பெயரைப் பயன்படுத்தி போலி இன்ஸ்டாகிராம் கணக்கு உருவாக்கியுள்ளார்கள்.
+train	ta	identity_theft	என் ஆதார் மற்றும் பான் கார்டு விவரங்களைத் திருடி என் பெயரில் கடன் வாங்கியுள்ளார்கள்.
+train	ta	identity_theft	என் அடையாளத்தைப் பயன்படுத்தி போலி சிம் கார்டு வாங்கி மோசடி செய்கிறார்கள்.
+train	ta	identity_theft	என் பெயரில் போலி வாட்ஸ்அப் கணக்கு தொடங்கி என் உறவினர்களிடம் பணம் கேட்கிறார்கள்.
+train	ta	online_harassment	தெரியாத கணக்கிலிருந்து தொடர்ந்து ஆபாச மற்றும் மிரட்டல் செய்திகள் அனுப்பி தொந்தரவு செய்கிறார்கள்.
+train	ta	online_harassment	என் தனிப்பட்ட புகைப்படங்களை வெளியிடுவேன் என இணையத்தில் மிரட்டி பணம் கேட்கிறார்கள்.
+train	ta	online_harassment	சமூக வலைதளத்தில் தொடர்ந்து அவதூறு பரப்பி என்னை மன உளைச்சலுக்கு ஆளாக்குகிறார்கள்.
+train	ta	online_harassment	போலி கணக்குகள் மூலம் தினமும் என்னைப் பின்தொடர்ந்து மிரட்டல் விடுக்கிறார்கள்.
+train	ta	other	என் கணினியில் ரான்சம்வேர் வைரஸ் நுழைந்து அனைத்து கோப்புகளையும் பூட்டி பணம் கேட்கிறார்கள்.
+train	ta	other	என் மொபைலில் ஸ்பைவேர் செயலி நிறுவப்பட்டு என் தகவல்களைத் திருடுகிறது.
+train	ta	other	தீங்கிழைக்கும் பிரவுசர் நீட்டிப்பு மூலம் என் கிரிப்டோ வாலட் பணத்தைத் திருடிவிட்டார்கள்.
+train	ta	other	ஆன்லைன் கேமிங் கணக்கில் மால்வேர் லிங்க் மூலம் என் கணினி தரவுகள் திருடப்பட்டன.
+train	tanglish	financial_fraud	En credit card la midnight la unauthorized ah ₹12,000 charge aayiduchu.
+train	tanglish	financial_fraud	Cashback varum nu solli QR code scan panna vachu ₹3,500 eduthutaanga.
+train	tanglish	phishing	EB bill pay pannala na current cut aagum nu fake link SMS vandhudhu.
+train	tanglish	phishing	Income tax refund nu sollitu fake login page link anupirukkaanga.
+train	tanglish	fake_website	Instagram ad la paathu fake website la order pannen, panam pochu product varala.
+train	tanglish	social_media_hacking	En Telegram account hack panni ellarukum scam message anupuraanga.
+train	tanglish	email_hacking	En email inbox ah yaaro hack panni auto-forward rule potutaanga.
+train	tanglish	identity_theft	En PAN card details ah misuse panni yaaro loan apply pannirukkaanga.
+train	tanglish	online_harassment	Private photos leak panniduven nu blackmail panni panam kekuraanga.
+train	tanglish	other	En phone la spyware app install aagi screen record pannudhu nu sandhegama irukku.
+train	ta	clarify	என் வங்கி கிளை எங்கே உள்ளது மற்றும் வேலை நேரம் என்ன?
+train	ta	clarify	கடவுச்சொல்லை எவ்வளவு நாட்களுக்கு ஒருமுறை மாற்ற வேண்டும்?
+train	tanglish	clarify	Bank customer care toll free number enna?
+train	tanglish	clarify	Strong password epdi create panradhu nu sollunga.
