@@ -8,11 +8,12 @@ interface ExternalLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 }
 
 export function ExternalLink({ href, children, className, showIcon = true, ...props }: ExternalLinkProps) {
-  const isExternal = Boolean(href && /^https?:\/\//i.test(href));
+  const safeHref = href && /^(https?:\/\/|\/|#)/i.test(href.trim()) ? href.trim() : undefined;
+  const isExternal = Boolean(safeHref && /^https?:\/\//i.test(safeHref));
 
   return (
     <a
-      href={href}
+      href={safeHref}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
       className={cn(

@@ -18,7 +18,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in the root .env file}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - aran_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -55,7 +55,7 @@ services:
       LLM_CONCURRENCY: ${LLM_CONCURRENCY:-1}
       UPLOAD_BYTES: ${UPLOAD_BYTES:-5242880}
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"]
       interval: 10s
@@ -76,7 +76,7 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "5173:80"
+      - "127.0.0.1:5173:80"
 
 volumes:
   aran_pgdata:

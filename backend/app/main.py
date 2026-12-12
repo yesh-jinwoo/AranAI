@@ -46,7 +46,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     return error_response(413, 'payload_too_large', 'The request body is too large.')
                 chunks.append(chunk)
             request._body = b''.join(chunks)
-            return await call_next(request)
+            resp = await call_next(request)
+            resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+            resp.headers.setdefault("X-Frame-Options", "DENY")
+            resp.headers.setdefault("Referrer-Policy", "no-referrer")
+            resp.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+            return resp
         finally:
             if upload:
                 upload_connections.release()

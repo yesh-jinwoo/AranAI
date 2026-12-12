@@ -1,5 +1,6 @@
 import asyncio
 from uuid import UUID, uuid4
+from weakref import WeakKeyDictionary
 from fastapi import APIRouter, Body, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import delete, select
@@ -45,7 +46,16 @@ from app.services.report_review import (
 from app.services.reports import VERSION, document, draft, filing_value
 
 router = APIRouter(prefix="/incidents/{incident_id}", tags=["reports"])
-_PDF_SEMAPHORE = asyncio.Semaphore(2)
+_PDF_SEMAPHORES: WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore] = WeakKeyDictionary()
+
+
+def _pdf_semaphore() -> asyncio.Semaphore:
+    loop = asyncio.get_running_loop()
+    sem = _PDF_SEMAPHORES.get(loop)
+    if sem is None:
+        sem = asyncio.Semaphore(2)
+        _PDF_SEMAPHORES[loop] = sem
+    return sem
 
 
 class GenerateReportDraftRequest(BaseModel):
@@ -374,7 +384,7 @@ async def export_report_pdf(
     db.rollback()
 
     try:
-        async with _PDF_SEMAPHORE:
+        async with _pdf_semaphore():
             pdf_result = await run_in_threadpool(
                 render_approved_report_pdf,
                 review,

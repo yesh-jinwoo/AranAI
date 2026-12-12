@@ -1,6 +1,6 @@
 """Best-effort secret removal; never a guarantee of detecting every secret."""
 import re
-from app.core.privacy import _PATTERNS
+from app.core.privacy import _PATTERNS, strip_zero_width
 
 PATTERNS = (*_PATTERNS,
     re.compile(r"""\b(?:my|the)\s+(?:password|passcode)\s+(?:["'][^"'\r\n]+["']|(?!(?:is|was|has|had|got|reset|changed|compromised|leaked|stolen|hacked|manager|policy|requirements)\b)\S+)""", re.I),
@@ -9,10 +9,13 @@ PATTERNS = (*_PATTERNS,
 )
 
 def sanitize(text: str) -> tuple[str, bool]:
-    clean = text
+    stripped = strip_zero_width(text)
+    clean = stripped
     for pattern in PATTERNS:
         clean = pattern.sub('[sensitive value removed]', clean)
-    return clean, clean != text
+    if clean != stripped:
+        return clean, True
+    return text, False
 
 def sanitize_tree(value):
     if isinstance(value, str):
