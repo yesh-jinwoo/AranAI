@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertTriangle, CheckCircle2, Pencil, RefreshCw, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Download, Pencil, RefreshCw, ShieldAlert, Trash2 } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { EvidenceSummaryPanel } from './EvidenceSummaryPanel';
@@ -10,6 +10,8 @@ import { ApiError, toUserMessage } from '@/lib/errors';
 import { formatDateTime } from '@/lib/format';
 import { reportService } from '@/services/reportService';
 import type {
+  EditableNarrativePatch,
+  StructuredFactPatch,
   ReportLifecycleState,
   ReportReviewResponse,
   SupportedLanguage,
@@ -43,6 +45,7 @@ const STATE_BADGES: Record<ReportLifecycleState, { label: string; className: str
     label: 'Approved',
     className: 'border-emerald-300 bg-emerald-50 text-emerald-900',
   },
+  superseded: { label: 'Superseded', className: 'border-line bg-base-2 text-ink-3' },
 };
 
 interface EditFormState {
@@ -81,6 +84,7 @@ export function ReportReviewDialog({
   onClose,
   onChange,
   onIncidentChanged,
+  onDeleted,
 }: {
   review: ReportReviewResponse | null;
   open: boolean;
@@ -88,13 +92,16 @@ export function ReportReviewDialog({
   onClose: () => void;
   onChange: (next: ReportReviewResponse) => void;
   onIncidentChanged?: () => Promise<void> | void;
+  onDeleted?: () => Promise<void> | void;
 }) {
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<EditFormState | null>(null);
   const [busy, setBusy] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmOverwrite, setConfirmOverwrite] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [ackReview, setAckReview] = useState(false);
   const [ackConflicts, setAckConflicts] = useState(false);
   const [selectedRef, setSelectedRef] = useState<string | null>(null);
@@ -107,6 +114,7 @@ export function ReportReviewDialog({
     setAckReview(false);
     setAckConflicts(false);
     setConfirmOverwrite(false);
+    setConfirmDelete(false);
   }, [review?.reportId, review?.reportRevision, editing]);
 
   const handleClose = () => {
@@ -150,23 +158,30 @@ export function ReportReviewDialog({
         .map((s) => s.trim())
         .filter(Boolean);
 
+      const original = formFromReview(current);
+      const narrative: EditableNarrativePatch = {};
+      for (const key of ['title', 'executiveSummary', 'detailedNarrative', 'uncertaintyNotes'] as const) {
+        if (form[key] !== original[key]) narrative[key] = form[key];
+      }
+      const facts: StructuredFactPatch = {};
+      for (const key of ['description', 'occurredAt', 'platform'] as const) {
+        if (form[key] !== original[key]) facts[key] = form[key].trim() || null;
+      }
+      if (form.financialLossAmount !== original.financialLossAmount) {
+        facts.financialLoss = lossNum === null ? null : { amount: lossNum, currency: 'INR' };
+      }
+      if (form.actionsTakenText !== original.actionsTakenText) facts.actionsTaken = actions;
+      const changedFacts = Object.keys(facts).length > 0;
+      const changedNarrative = Object.keys(narrative).length > 0;
+      if (!changedFacts && !changedNarrative) {
+        setEditing(false);
+        return;
+      }
       const updated = await reportService.updateReview(current.incidentId, current.reportId, {
         expectedReportRevision: current.reportRevision,
         expectedIncidentRevision: current.sourceIncidentRevision,
-        narrative: {
-          title: form.title,
-          executiveSummary: form.executiveSummary,
-          detailedNarrative: form.detailedNarrative,
-          uncertaintyNotes: form.uncertaintyNotes,
-          language: form.language,
-        },
-        facts: {
-          description: form.description.trim() || null,
-          occurredAt: form.occurredAt.trim() || null,
-          platform: form.platform.trim() || null,
-          financialLoss: lossNum !== null ? { amount: lossNum, currency: 'INR' } : null,
-          actionsTaken: actions,
-        },
+        ...(changedNarrative && { narrative }),
+        ...(changedFacts && { facts }),
       });
       onChange(updated);
       setEditing(false);
@@ -236,6 +251,43 @@ export function ReportReviewDialog({
     ackReview &&
     (!current.validation.conflictsRemaining || ackConflicts);
 
+  const canDownloadPdf =
+    Boolean(current.exportEligible ?? (current.lifecycleState === 'approved' && !current.stale)) &&
+    !isStale &&
+    !editing;
+
+  async function handleDeleteReport() {
+    if (busy || downloading) return;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await reportService.deleteReview(current.incidentId, current.reportId);
+      setConfirmDelete(false);
+      await onDeleted?.();
+      onClose();
+    } catch (cause) {
+      setError(toUserMessage(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleDownloadPdf() {
+    if (!canDownloadPdf || busy || downloading) return;
+    setDownloading(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await reportService.downloadReportPdf(current.incidentId, current.reportId);
+      setNotice(`Downloaded ${res.filename}.`);
+    } catch (cause) {
+      setError(toUserMessage(cause));
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   return createPortal(
     <div
       ref={ref}
@@ -251,6 +303,9 @@ export function ReportReviewDialog({
         >
           {badge.label}
         </span>
+        {current.reportReference ? (
+          <span className="font-mono text-[11px] text-ink-3">{current.reportReference}</span>
+        ) : null}
         <strong className="mr-auto text-[14px] text-ink truncate">{draft.title}</strong>
 
         {editing ? (
@@ -296,6 +351,24 @@ export function ReportReviewDialog({
             >
               Regenerate
             </Button>
+            <Button
+              size="sm"
+              disabled={!canDownloadPdf || busy}
+              loading={downloading}
+              icon={<Download className="size-3.5" />}
+              onClick={() => void handleDownloadPdf()}
+            >
+              Download PDF
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={busy || downloading}
+              icon={<Trash2 className="size-3.5" />}
+              onClick={() => setConfirmDelete(true)}
+            >
+              Delete report
+            </Button>
           </>
         )}
         <Button size="sm" variant="secondary" disabled={busy} onClick={handleClose}>
@@ -337,6 +410,40 @@ export function ReportReviewDialog({
             <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-[12px] text-emerald-950">
               {notice}
             </p>
+          ) : null}
+
+          {confirmDelete ? (
+            <Alert tone="danger" title="Delete persisted report?">
+              <div className="space-y-2">
+                <p>
+                  This will permanently delete persisted report{' '}
+                  <span className="font-mono font-medium">
+                    {current.reportReference ?? current.reportId}
+                  </span>{' '}
+                  (v{current.reportRevision}). Your incident conversation and uploaded evidence remain
+                  available, and you can generate a new report later. Any PDFs already downloaded to
+                  your device will remain on your device.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    size="sm"
+                    variant="danger"
+                    loading={busy}
+                    onClick={() => void handleDeleteReport()}
+                  >
+                    Confirm delete report
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    disabled={busy}
+                    onClick={() => setConfirmDelete(false)}
+                  >
+                    Keep report
+                  </Button>
+                </div>
+              </div>
+            </Alert>
           ) : null}
 
           {editing ? (
@@ -638,9 +745,23 @@ export function ReportReviewDialog({
                   <p className="text-[11px] text-emerald-900">
                     {current.approvedSnapshot.fingerprintNote}
                   </p>
-                  <p className="text-[11px] text-emerald-900">
-                    PDF download and export will be available in Phase 6.6.
-                  </p>
+                  {isStale ? (
+                    <p className="text-[11.5px] font-medium text-amber-900">
+                      This report has changed since your last approval. Please review and approve the updated report before downloading.
+                    </p>
+                  ) : (
+                    <div className="pt-1">
+                      <Button
+                        size="sm"
+                        disabled={!canDownloadPdf || busy}
+                        loading={downloading}
+                        icon={<Download className="size-3.5" />}
+                        onClick={() => void handleDownloadPdf()}
+                      >
+                        Download PDF
+                      </Button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-2.5 text-[12.5px]">
@@ -670,11 +791,25 @@ export function ReportReviewDialog({
                     </label>
                   ) : null}
 
-                  <div className="pt-1">
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
                     <Button disabled={!canApprove || busy} loading={busy} onClick={() => void handleApprove()}>
                       Approve report
                     </Button>
+                    <Button
+                      variant="secondary"
+                      disabled={!canDownloadPdf || busy}
+                      loading={downloading}
+                      icon={<Download className="size-3.5" />}
+                      onClick={() => void handleDownloadPdf()}
+                    >
+                      Download PDF
+                    </Button>
                   </div>
+                  <p className="text-[11.5px] text-ink-3">
+                    {isStale
+                      ? 'This report has changed since your last approval. Please review and approve the updated report before downloading.'
+                      : 'Approve the report above to enable PDF download.'}
+                  </p>
                 </div>
               )}
             </section>

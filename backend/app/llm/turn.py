@@ -37,18 +37,6 @@ def respond(provider, agent, db, ctx, clean, message_id, memory, used_sections):
         return [welcome], True, "greeting"
     elif (answer := submission_status(clean, lang)) is not None:
         return [answer], True, "submission_status"
-    elif action == "language":
-        return (
-            [
-                {
-                    "en": "I’ll reply in English.",
-                    "ta": "இனி தமிழில் பதிலளிக்கிறேன்.",
-                    "ta-Latn": "Inime Tanglish-la badhil solren.",
-                }[lang]
-            ],
-            True,
-            "language_preference",
-        )
     elif action in {"recall", "missing"}:
         facts = memory.incident["confirmed"]
         if action == "recall":

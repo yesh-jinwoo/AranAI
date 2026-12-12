@@ -398,7 +398,8 @@ export type ReportLifecycleState =
   | 'editing'
   | 'validation_failed'
   | 'stale'
-  | 'approved';
+  | 'approved'
+  | 'superseded';
 
 export type RegenerableSection = 'summary' | 'narrative' | 'timeline' | 'evidence' | 'all';
 
@@ -475,6 +476,7 @@ export interface ApprovedReportSnapshot {
 
 export interface ReportReviewResponse {
   reportId: string;
+  reportReference?: string | null;
   incidentId: string;
   schemaVersion: '1';
   reportRevision: number;
@@ -483,6 +485,7 @@ export interface ReportReviewResponse {
   language: SupportedLanguage;
   lifecycleState: ReportLifecycleState;
   stale: boolean;
+  exportEligible?: boolean;
   stalenessReasons: string[];
   manualEdits: string[];
   validation: ReportValidationResult;
@@ -490,6 +493,27 @@ export interface ReportReviewResponse {
   approvedSnapshot?: ApprovedReportSnapshot | null;
   editableFields: string[];
   protectedFields: string[];
+  createdAt?: string | null;
   updatedAt: string;
   approvedAt?: string | null;
+}
+
+export interface ReportListItem {
+  reportId: string;
+  reportReference: string;
+  reportRevision: number;
+  sourceIncidentRevision: number;
+  category?: string | null;
+  language: SupportedLanguage;
+  lifecycleState: ReportLifecycleState;
+  stale: boolean;
+  exportEligible: boolean;
+  createdAt: string;
+  updatedAt: string;
+  approvedAt?: string | null;
+}
+
+export interface ReportListResponse {
+  items: ReportListItem[];
+  total: number;
 }

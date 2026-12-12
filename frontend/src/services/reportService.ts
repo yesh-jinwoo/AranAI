@@ -1,16 +1,21 @@
 import { env } from '@/lib/env';
-import { apiClient } from './apiClient';
+import { ApiError } from '@/lib/errors';
+import { apiClient, getAccessToken } from './apiClient';
 import { endpoints } from './endpoints';
+import type { ApiErrorBody } from '@/types/api';
 import {
   mockApproveReview,
   mockCreateOrGetReview,
   mockDeleteReport,
+  mockDeleteReview,
+  mockDownloadReportPdf,
   mockGenerateDraft,
   mockGenerateReport,
   mockGetEvidenceSummary,
   mockGetReport,
   mockGetReview,
   mockGetTimeline,
+  mockListReviews,
   mockRegenerateReview,
   mockReview,
   mockUpdateReview,
@@ -23,6 +28,7 @@ import type {
   ReportApproveRequest,
   ReportDraft,
   ReportDraftRequest,
+  ReportListResponse,
   ReportRegenerateRequest,
   ReportReviewCreateRequest,
   ReportReviewResponse,
@@ -70,6 +76,11 @@ export const reportService = {
       options ?? {},
       { timeoutMs: 130000 },
     );
+  },
+
+  async listReviews(incidentId: string): Promise<ReportListResponse> {
+    if (env.isMock) return mockListReviews(incidentId);
+    return apiClient.get<ReportListResponse>(endpoints.incidents.reportsList(incidentId));
   },
 
   async getReview(incidentId: string, reportId: string): Promise<ReportReviewResponse> {
@@ -123,6 +134,73 @@ export const reportService = {
       body,
     );
   },
+
+  async downloadReportPdf(
+    incidentId: string,
+    reportId: string,
+  ): Promise<{ filename: string; sizeBytes: number }> {
+    let blob: Blob;
+    let filename = 'ARAN_AI_Incident_Report.pdf';
+
+    if (env.isMock) {
+      const mocked = mockDownloadReportPdf(incidentId, reportId);
+      blob = mocked.blob;
+      filename = mocked.filename;
+    } else {
+      const headers: Record<string, string> = { Accept: 'application/pdf' };
+      const token = getAccessToken();
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const response = await fetch(
+        `${env.apiBaseUrl}${endpoints.incidents.reportReviewPdf(incidentId, reportId)}`,
+        {
+          method: 'GET',
+          credentials: 'include',
+          headers,
+        },
+      );
+
+      if (!response.ok) {
+        let parsed: ApiErrorBody | null = null;
+        try {
+          parsed = (await response.json()) as ApiErrorBody;
+        } catch {
+          parsed = null;
+        }
+        throw new ApiError(
+          parsed?.error?.message ?? (response.statusText || 'Could not download PDF.'),
+          {
+            code: parsed?.error?.code ?? `http_${response.status}`,
+            status: response.status,
+            details: parsed?.error?.details,
+          },
+        );
+      }
+
+      const disposition = response.headers.get('Content-Disposition') ?? '';
+      const match = /filename="?([^";]+)"?/i.exec(disposition);
+      if (match?.[1]) {
+        const clean = match[1].replace(/[/\\]/g, '').trim();
+        if (clean) filename = clean;
+      }
+      blob = await response.blob();
+    }
+
+    const url = URL.createObjectURL(blob);
+    try {
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = filename;
+      anchor.rel = 'noopener';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+
+    return { filename, sizeBytes: blob.size };
+  },
   async save(report: IncidentReport, changes: Record<string, string>) {
     if (env.isMock) return mockReview(report.incidentId, report.revision, changes);
     return apiClient.patch<IncidentReport>(endpoints.incidents.report(report.incidentId), {
@@ -152,5 +230,9 @@ export const reportService = {
     return apiClient.post<IncidentReport>(endpoints.incidents.report(incidentId), {
       acknowledgeDisclaimer: true,
     });
+  },
+  async deleteReview(incidentId: string, reportId: string): Promise<void> {
+    if (env.isMock) return mockDeleteReview(incidentId, reportId);
+    await apiClient.delete<void>(endpoints.incidents.reportReviewDelete(incidentId, reportId));
   },
 };

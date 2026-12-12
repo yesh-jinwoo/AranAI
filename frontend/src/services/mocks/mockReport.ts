@@ -8,6 +8,7 @@ import type {
   ReportApproveRequest,
   ReportDraft,
   ReportDraftRequest,
+  ReportListResponse,
   ReportRegenerateRequest,
   ReportReviewCreateRequest,
   ReportReviewResponse,
@@ -358,8 +359,10 @@ export function mockCreateOrGetReview(
   }
   const draft = mockGenerateDraft(id, { language: options?.language ?? 'en' });
   const now = new Date().toISOString();
+  const year = new Date().getFullYear();
   const review: ReportReviewResponse = {
     reportId: draft.metadata.draftId,
+    reportReference: `ARAN-RPT-${year}-${draft.metadata.draftId.replace(/-/g, '').slice(0, 6).toUpperCase()}`,
     incidentId: id,
     schemaVersion: '1',
     reportRevision: 1,
@@ -368,6 +371,7 @@ export function mockCreateOrGetReview(
     language: draft.metadata.language,
     lifecycleState: 'review_required',
     stale: false,
+    exportEligible: false,
     stalenessReasons: [],
     manualEdits: [],
     validation: buildValidation(draft, false),
@@ -602,6 +606,7 @@ export function mockApproveReview(
   const approved: ReportReviewResponse = {
     ...current,
     lifecycleState: 'approved',
+    exportEligible: true,
     approvedAt,
     updatedAt: approvedAt,
     approvedSnapshot: {
@@ -622,4 +627,57 @@ export function mockApproveReview(
   };
   reviews.set(id, approved);
   return approved;
+}
+
+export function mockDownloadReportPdf(
+  id: string,
+  reportId: string,
+): { blob: Blob; filename: string } {
+  const current = mockGetReview(id, reportId);
+  if (current.lifecycleState !== 'approved' || current.stale) {
+    throw new ApiError(
+      'This report must be approved and up to date before downloading as PDF.',
+      { code: 'pdf_not_eligible', status: 409 },
+    );
+  }
+  const datePart = (current.approvedAt ?? new Date().toISOString()).slice(0, 10).replace(/-/g, '');
+  const shortId = current.reportId.replace(/-/g, '').slice(0, 4).toUpperCase() || '0000';
+  const filename = `ARAN_AI_Incident_Report_${datePart}_${shortId}.pdf`;
+  const blob = new Blob(['%PDF-1.4\n%ARAN AI Mock PDF\n%%EOF\n'], { type: 'application/pdf' });
+  return { blob, filename };
+}
+
+export function mockListReviews(id: string): ReportListResponse {
+  const current = reviews.get(id);
+  if (!current) return { items: [], total: 0 };
+  const ref =
+    current.reportReference ??
+    `ARAN-RPT-${new Date().getFullYear()}-${current.reportId.replace(/-/g, '').slice(0, 6).toUpperCase()}`;
+  return {
+    items: [
+      {
+        reportId: current.reportId,
+        reportReference: ref,
+        reportRevision: current.reportRevision,
+        sourceIncidentRevision: current.sourceIncidentRevision,
+        category: current.content.classification.categoryLabel ?? current.content.classification.suggestedLabel,
+        language: current.language,
+        lifecycleState: current.lifecycleState,
+        stale: current.stale,
+        exportEligible: current.lifecycleState === 'approved' && !current.stale,
+        createdAt: current.createdAt ?? current.updatedAt,
+        updatedAt: current.updatedAt,
+        approvedAt: current.approvedAt ?? null,
+      },
+    ],
+    total: 1,
+  };
+}
+
+export function mockDeleteReview(id: string, reportId: string): void {
+  const current = reviews.get(id);
+  if (!current || current.reportId !== reportId) {
+    throw new ApiError('Report not found.', { code: 'not_found', status: 404 });
+  }
+  reviews.delete(id);
 }

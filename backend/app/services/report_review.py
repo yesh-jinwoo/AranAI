@@ -20,6 +20,8 @@ from app.schemas.report_review import (
     ApprovedReportSnapshot,
     ReportApproveRequest,
     ReportLifecycleState,
+    ReportListItem,
+    ReportListResponse,
     ReportRegenerateRequest,
     ReportReviewResponse,
     ReportReviewUpdateRequest,
@@ -33,6 +35,11 @@ from app.services.report_composition import compose_report_draft
 from app.services.timeline import build_timeline
 
 REVIEW_GENERATOR_VERSION = "phase6-review-v1"
+MAX_RETAINED_REPORTS_PER_INCIDENT = 5
+
+
+def generate_report_reference(now: datetime, report_id: UUID) -> str:
+    return f"ARAN-RPT-{now.year}-{report_id.hex[:6].upper()}"
 
 MONEY_MENTION_RE = re.compile(r"(?:INR|Rs\.?|₹)\s*(\d+(?:,\d{3})*(?:\.\d{1,2})?)", re.I)
 ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
@@ -58,7 +65,7 @@ def _evidence_revisions(incident: Incident) -> dict[str, int]:
     }
 
 
-def _compute_fingerprint(content_dict: dict) -> str:
+def content_fingerprint(content_dict: dict) -> str:
     canonical = json.dumps(content_dict, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
@@ -213,8 +220,14 @@ def _to_response(
         if snap.get("approvedSnapshot")
         else None
     )
+    created_dt = record.generated_at
+    if created_dt.tzinfo is None:
+        created_dt = created_dt.replace(tzinfo=UTC)
+    ref = record.report_reference or snap.get("reportReference") or generate_report_reference(created_dt, record.id)
+    export_eligible = state == "approved" and not stale and validation.valid and approved_snap is not None
     return ReportReviewResponse(
         reportId=record.id,
+        reportReference=ref,
         incidentId=incident.id,
         reportRevision=snap["reportRevision"],
         sourceIncidentRevision=snap["sourceIncidentRevision"],
@@ -222,11 +235,13 @@ def _to_response(
         language=snap["language"],
         lifecycleState=state,
         stale=stale,
+        exportEligible=export_eligible,
         stalenessReasons=reasons,
         manualEdits=list(snap.get("manualEdits", [])),
         validation=validation,
         content=content,
         approvedSnapshot=approved_snap,
+        createdAt=created_dt,
         updatedAt=datetime.fromisoformat(snap["updatedAt"]),
         approvedAt=datetime.fromisoformat(snap["approvedAt"]) if snap.get("approvedAt") else None,
     )
@@ -281,7 +296,27 @@ def create_or_get_review(
     )
     initial_state: ReportLifecycleState = "review_required" if has_conflicts else "draft"
 
+    prior_records = db.scalars(
+        select(ReportGeneration)
+        .where(
+            ReportGeneration.incident_id == latest_incident.id,
+            ReportGeneration.generator_version == REVIEW_GENERATOR_VERSION,
+        )
+        .order_by(ReportGeneration.generated_at.desc(), ReportGeneration.id.desc())
+    ).all()
+    for idx, prior in enumerate(prior_records):
+        if idx >= MAX_RETAINED_REPORTS_PER_INCIDENT - 1:
+            db.delete(prior)
+        else:
+            p_snap = dict(prior.report_snapshot or {})
+            p_snap["lifecycleState"] = "superseded"
+            prior.report_snapshot = p_snap
+            prior.lifecycle_status = "superseded"
+
+    new_id = uuid4()
+    report_ref = generate_report_reference(now, new_id)
     snap = {
+        "reportReference": report_ref,
         "reportRevision": 1,
         "sourceIncidentRevision": inc_version,
         "evidenceRevisions": ev_revs,
@@ -295,8 +330,12 @@ def create_or_get_review(
         "approvedAt": None,
     }
     record = ReportGeneration(
-        id=uuid4(),
+        id=new_id,
         incident_id=latest_incident.id,
+        report_reference=report_ref,
+        report_revision=1,
+        lifecycle_status=initial_state,
+        approved_at=None,
         report_snapshot=snap,
         generator_version=REVIEW_GENERATOR_VERSION,
         generated_at=now,
@@ -428,6 +467,9 @@ def update_review(
     elif validation.conflictsRemaining and not snap.get("acknowledgeConflicts"):
         snap["lifecycleState"] = "review_required"
     record.report_snapshot = dict(snap)
+    record.report_revision = int(snap["reportRevision"])
+    record.lifecycle_status = snap["lifecycleState"]
+    record.approved_at = None
     db.commit()
     db.refresh(record)
     return _to_response(db, incident, record)
@@ -543,6 +585,9 @@ def regenerate_review(
     snap["lifecycleState"] = "review_required" if has_conflicts else "draft"
 
     record.report_snapshot = snap
+    record.report_revision = int(snap["reportRevision"])
+    record.lifecycle_status = snap["lifecycleState"]
+    record.approved_at = None
     db.commit()
     db.refresh(record)
     return _to_response(db, incident, record)
@@ -583,7 +628,7 @@ def approve_review(
 
     now = at or datetime.now(UTC)
     content_dict = snap["content"]
-    fingerprint = _compute_fingerprint(content_dict)
+    fingerprint = content_fingerprint(content_dict)
     approved_snap = ApprovedReportSnapshot(
         approvedReportId=uuid4(),
         incidentId=incident.id,
@@ -603,6 +648,75 @@ def approve_review(
     snap["approvedSnapshot"] = approved_snap.model_dump(mode="json")
 
     record.report_snapshot = dict(snap)
+    record.report_revision = int(snap["reportRevision"])
+    record.lifecycle_status = "approved"
+    record.approved_at = now
     db.commit()
     db.refresh(record)
     return _to_response(db, incident, record)
+
+
+def list_reviews(
+    db: Session,
+    incident: Incident,
+    *,
+    limit: int = 20,
+) -> ReportListResponse:
+    """Read-only listing of persisted reports for an authorized incident (newest first)."""
+    bounded_limit = max(1, min(limit, 50))
+    rows = db.scalars(
+        select(ReportGeneration)
+        .where(
+            ReportGeneration.incident_id == incident.id,
+            ReportGeneration.generator_version == REVIEW_GENERATOR_VERSION,
+        )
+        .order_by(ReportGeneration.generated_at.desc(), ReportGeneration.id.desc())
+        .limit(bounded_limit)
+    ).all()
+    items: list[ReportListItem] = []
+    for row in rows:
+        snap = row.report_snapshot or {}
+        stale, _, state = invalidate_if_stale(incident, snap)
+        created_dt = row.generated_at
+        if created_dt.tzinfo is None:
+            created_dt = created_dt.replace(tzinfo=UTC)
+        ref = row.report_reference or snap.get("reportReference") or generate_report_reference(created_dt, row.id)
+        content_dict = snap.get("content") or {}
+        cls = content_dict.get("classification") or {}
+        category = cls.get("categoryLabel") or cls.get("suggestedLabel")
+        approved_at = datetime.fromisoformat(snap["approvedAt"]) if snap.get("approvedAt") else row.approved_at
+        if approved_at and approved_at.tzinfo is None:
+            approved_at = approved_at.replace(tzinfo=UTC)
+        export_eligible = state == "approved" and not stale and bool(snap.get("approvedSnapshot"))
+        items.append(
+            ReportListItem(
+                reportId=row.id,
+                reportReference=ref,
+                reportRevision=int(snap.get("reportRevision", row.report_revision)),
+                sourceIncidentRevision=int(snap.get("sourceIncidentRevision", 1)),
+                category=category,
+                language=snap.get("language", "en"),
+                lifecycleState=state,
+                stale=stale,
+                exportEligible=export_eligible,
+                createdAt=created_dt,
+                updatedAt=datetime.fromisoformat(snap["updatedAt"]) if snap.get("updatedAt") else created_dt,
+                approvedAt=approved_at,
+            )
+        )
+    return ReportListResponse(items=items, total=len(items))
+
+
+def delete_review(db: Session, incident: Incident, report_id: UUID) -> None:
+    """Delete a single persisted report record while preserving the incident and evidence."""
+    record = db.scalar(
+        select(ReportGeneration).where(
+            ReportGeneration.id == report_id,
+            ReportGeneration.incident_id == incident.id,
+            ReportGeneration.generator_version == REVIEW_GENERATOR_VERSION,
+        )
+    )
+    if record is None:
+        raise ReviewNotFoundError("Report not found.")
+    db.delete(record)
+    db.commit()

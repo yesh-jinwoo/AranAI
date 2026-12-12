@@ -8,6 +8,7 @@ import statistics as st
 from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
+from urllib.parse import urlsplit
 import httpx
 from PIL import Image, ImageDraw, ImageFont
 from sqlalchemy import create_engine, text
@@ -139,7 +140,9 @@ print(
     "median end-to-end OCR ms",
     round(st.median(durations), 2),
 )
-with httpx.Client(base_url="http://127.0.0.1:38612/api/v1") as c:
+api_url = os.getenv("ARAN_VERIFY_API", "http://127.0.0.1:38612")
+assert urlsplit(api_url).hostname in {"127.0.0.1", "localhost"}
+with httpx.Client(base_url=api_url + "/api/v1") as c:
     incident = c.post("/incidents", json={"source": "web"}).json()["id"]
     lat = []
     for query, _ in LABELS[:6]:

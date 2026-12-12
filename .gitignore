@@ -48,6 +48,16 @@ postgres_data/
 backend/uploads/
 backend/evidence/
 backend/storage/
+backend/reports/
+
+# Ollama model weights & temporary files
+*.gguf
+*.safetensors
+.ollama/
+ollama_models/
+tmp/
+*.tmp
+*.temp
 
 # Node / Frontend
 node_modules/

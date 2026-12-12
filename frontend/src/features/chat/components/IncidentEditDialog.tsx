@@ -68,23 +68,11 @@ function parseSuspects(value: string): SuspectIdentifier[] {
 
 function validate(values: EditValues): Record<string, string> {
   const errors: Record<string, string> = {};
-  if (!values.category) errors.category = 'Choose the closest category';
-  if (values.description.trim().length < 15) {
-    errors.description = 'Describe what happened in at least 15 characters';
-  }
-  if (!values.occurredAt) errors.occurredAt = 'Enter the date of the incident';
-  if (!values.platform.trim()) errors.platform = 'Enter the platform or service involved';
-  if (!values.actionsTaken.trim()) {
-    errors.actionsTaken = 'Describe what you have already done, or say that nothing has been done yet';
-  }
   if (values.lossAmount.trim()) {
     const amount = Number(values.lossAmount.replace(/[,₹\s]/g, ''));
     if (!Number.isFinite(amount) || amount < 0) {
       errors.lossAmount = 'Enter a valid amount, or 0 if nothing was lost';
     }
-  }
-  if (getCategory(values.category)?.financial && !values.lossAmount.trim()) {
-    errors.lossAmount = 'Enter the amount lost, or 0 if nothing was lost';
   }
   return errors;
 }
@@ -128,30 +116,29 @@ export function IncidentEditDialog({
   }
 
   function buildEdit(): IncidentEdit {
-    const loss = values.lossAmount.trim()
-      ? {
-          amount: Math.max(0, Number(values.lossAmount.replace(/[,₹\s]/g, '')) || 0),
-          currency: 'INR' as const,
-          method: values.lossMethod.trim() || undefined,
-        }
-      : null;
-
-    return {
-      category: {
+    const original = fromIncident(incident);
+    const edit: IncidentEdit = {};
+    for (const key of ['description', 'platform', 'occurredAt', 'timeApprox'] as const) {
+      if (values[key] !== original[key]) edit[key] = values[key].trim() || null;
+    }
+    if (values.category !== original.category) {
+      edit.category = values.category ? {
         code: values.category,
         label: getCategory(values.category)?.label ?? values.category,
-      },
-      description: values.description.trim(),
-      occurredAt: values.occurredAt,
-      timeApprox: values.timeApprox.trim(),
-      platform: values.platform.trim(),
-      suspects: parseSuspects(values.suspects),
-      financialLoss: loss,
-      actionsTaken: values.actionsTaken
-        .split(/\n+/)
-        .map((item) => item.trim())
-        .filter(Boolean),
-    };
+      } : null;
+    }
+    if (values.suspects !== original.suspects) edit.suspects = parseSuspects(values.suspects);
+    if (values.actionsTaken !== original.actionsTaken) {
+      edit.actionsTaken = values.actionsTaken.split(/\n+/).map(item => item.trim()).filter(Boolean);
+    }
+    if (values.lossAmount !== original.lossAmount || values.lossMethod !== original.lossMethod) {
+      edit.financialLoss = values.lossAmount.trim() ? {
+        amount: Number(values.lossAmount.replace(/[,₹\s]/g, '')),
+        currency: 'INR',
+        method: values.lossMethod.trim() || undefined,
+      } : null;
+    }
+    return edit;
   }
 
   async function save() {
@@ -159,9 +146,11 @@ export function IncidentEditDialog({
     setErrors(validation);
     if (Object.keys(validation).length > 0) return;
 
+    const edit = buildEdit();
+    if (!Object.keys(edit).length) { onClose(); return; }
     setSaving(true);
     try {
-      const updated = await incidentService.update(incident.id, buildEdit(), incident.version);
+      const updated = await incidentService.update(incident.id, edit, incident.version);
       onSaved(updated);
       toast({
         tone: 'success',

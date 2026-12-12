@@ -1,9 +1,14 @@
 """Eight browser scenarios against the loopback-only test stack documented in PHASE5.md."""
 
 import io
+import os
+from urllib.parse import urlsplit
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 from PIL import Image, ImageDraw, ImageFont
+
+ui = os.getenv("ARAN_VERIFY_UI", "http://127.0.0.1:38611")
+assert urlsplit(ui).hostname in {"localhost", "127.0.0.1"}
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(
@@ -13,7 +18,7 @@ with sync_playwright() as playwright:
     page.on("dialog", lambda dialog: dialog.accept())
 
     def chat(text):
-        page.goto("http://127.0.0.1:38611")
+        page.goto(ui)
         page.locator("#chat-input").fill(text)
         page.get_by_role("button", name="Send message").click()
         page.wait_for_url("**/c/**")

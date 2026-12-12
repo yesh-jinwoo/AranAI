@@ -20,6 +20,7 @@ ReportLifecycleState = Literal[
     "validation_failed",
     "stale",
     "approved",
+    "superseded",
 ]
 
 RegenerableSection = Literal["summary", "narrative", "timeline", "evidence", "all"]
@@ -142,6 +143,7 @@ class ApprovedReportSnapshot(ReviewRecord):
 
 class ReportReviewResponse(ReviewRecord):
     reportId: UUID
+    reportReference: str | None = None
     incidentId: UUID
     schemaVersion: Literal["1"] = "1"
     reportRevision: int = Field(ge=1)
@@ -150,6 +152,7 @@ class ReportReviewResponse(ReviewRecord):
     language: SupportedLanguage
     lifecycleState: ReportLifecycleState
     stale: bool = False
+    exportEligible: bool = False
     stalenessReasons: list[str] = Field(default_factory=list)
     manualEdits: list[str] = Field(default_factory=list)
     validation: ReportValidationResult
@@ -157,5 +160,26 @@ class ReportReviewResponse(ReviewRecord):
     approvedSnapshot: ApprovedReportSnapshot | None = None
     editableFields: list[str] = Field(default_factory=lambda: list(EDITABLE_REPORT_FIELDS))
     protectedFields: list[str] = Field(default_factory=lambda: list(PROTECTED_REPORT_FIELDS))
+    createdAt: datetime | None = None
     updatedAt: datetime
     approvedAt: datetime | None = None
+
+
+class ReportListItem(ReviewRecord):
+    reportId: UUID
+    reportReference: str
+    reportRevision: int = Field(ge=1)
+    sourceIncidentRevision: int = Field(ge=1)
+    category: str | None = None
+    language: SupportedLanguage
+    lifecycleState: ReportLifecycleState
+    stale: bool = False
+    exportEligible: bool = False
+    createdAt: datetime
+    updatedAt: datetime
+    approvedAt: datetime | None = None
+
+
+class ReportListResponse(ReviewRecord):
+    items: list[ReportListItem] = Field(default_factory=list)
+    total: int = Field(ge=0)

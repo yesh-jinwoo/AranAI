@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ChatConversationPage } from '@/pages/ChatConversationPage';
 import { ToastProvider } from '@/context/ToastContext';
@@ -195,6 +195,10 @@ describe('ChatConversationPage Full Flow', () => {
     // Explicit approval requires checking the review checkbox
     const approveBtn = screen.getByRole('button', { name: 'Approve report' });
     expect(approveBtn).toBeDisabled();
+    expect(screen.getAllByRole('button', { name: 'Download PDF' })[0]).toBeDisabled();
+    await waitFor(() => {
+      expect(screen.getByText(/Approve the report above to enable PDF download/i)).toBeInTheDocument();
+    });
 
     fireEvent.click(
       screen.getByLabelText(/I have reviewed the facts, timeline, and evidence references/i),
@@ -208,6 +212,28 @@ describe('ChatConversationPage Full Flow', () => {
       expect(screen.getByText(/Report approved at/i)).toBeInTheDocument();
     });
     expect(screen.getByText(/Fingerprint:/i)).toBeInTheDocument();
-    expect(screen.getByText(/Phase 6\.6/i)).toBeInTheDocument();
+
+    // Download PDF becomes enabled and triggers object URL download + cleanup
+    const createUrl = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-pdf');
+    const revokeUrl = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const downloadBtns = within(dialog).getAllByRole('button', { name: 'Download PDF' });
+    expect(downloadBtns[0]).not.toBeDisabled();
+    fireEvent.click(downloadBtns[0]);
+    await waitFor(() => {
+      expect(within(dialog).getByText(/Downloaded ARAN_AI_Incident_Report_/i)).toBeInTheDocument();
+    });
+    expect(createUrl).toHaveBeenCalledOnce();
+    expect(revokeUrl).toHaveBeenCalledWith('blob:mock-pdf');
+    createUrl.mockRestore();
+    revokeUrl.mockRestore();
+
+    // Phase 6.7: Delete persisted report with explicit confirmation while preserving conversation
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Delete report' }));
+    expect(within(dialog).getByText(/Delete persisted report\?/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/incident conversation and uploaded evidence remain/i)).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm delete report' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Interactive report review' })).not.toBeInTheDocument();
+    });
   });
 });

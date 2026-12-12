@@ -1,6 +1,13 @@
 import re
 
 
+LANGUAGE_ACK = {
+    "en": "I’ll reply in English.",
+    "ta": "இனி தமிழில் பதிலளிக்கிறேன்.",
+    "ta-Latn": "Inime Tanglish-la badhil solren.",
+}
+
+
 def language(text, previous="en"):
     if re.search(r"in English|ஆங்கிலத்தில்", text, re.I):
         return "en"

@@ -1,13 +1,37 @@
 # ARAN AI — Cyber Crime Reporting Assistant
 
-## Current release — Phase 6 (6.1–6.5)
+## Run locally on the existing Ubuntu workstation
 
-ARAN AI now implements the Phase 6.1–6.5 reporting pipeline on top of the Phase 5 RAG + Document Intelligence stack and `prototype-2` classifier (`82,721` parameters) + local `qwen3:4b-instruct` Ollama provider:
+Start Docker Desktop. The current root `.env` selects API mode and connects the backend to the host's local Qwen3 installation at `http://host.docker.internal:11439`. After a reboot, start Ollama in one terminal and leave it open. If the tags endpoint already lists the model, the server is running and this step is unnecessary.
+
+```bash
+runtime="$HOME/.local/share/aran-ollama-0.13.5"
+OLLAMA_HOST=127.0.0.1:11439 OLLAMA_MODELS="$runtime/models" OLLAMA_NUM_PARALLEL=1 OLLAMA_NO_CLOUD=1 "$runtime/bin/ollama" serve
+```
+
+In a second terminal, start the project from its root with the existing configuration.
+
+```bash
+cd /home/jinwoo/Desktop/cyber_ai_project
+docker compose up -d --build --wait postgres backend frontend
+docker compose ps
+curl -fsS http://localhost:8000/health
+```
+
+Open [ARAN AI](http://localhost:5173). The [API documentation](http://localhost:8000/docs) is also available. PostgreSQL data lives in the existing Compose volume. The backend applies migrations and synchronizes the local knowledge catalog during startup. A healthy backend returns `{"status":"ok","database":"available","version":"0.1.0"}`. To verify the configured model separately, run `curl -fsS http://127.0.0.1:11439/api/tags`. To stop the application while keeping its database, run `docker compose stop`, then press Ctrl+C in the Ollama terminal.
+
+For machines configured to run Ollama **inside** Compose, use the separate [Phase 5.7 setup](backend/docs/PHASE5_7.md). For the current audit results, see [the end-to-end test report](ARAN_AI_COMPLETE_TEST_REPORT.md).
+
+## Current release — Phase 6 (6.1–6.7)
+
+ARAN AI now implements the Phase 6.1–6.7 reporting pipeline on top of the Phase 5 RAG + Document Intelligence stack and `prototype-2` classifier (`82,721` parameters) + local `qwen3:4b-instruct` Ollama provider:
 - **Phase 6.1 — Incident Information Consolidation Engine:** Deterministic, owner-authorized canonical incident consolidation (`GET /api/v1/incidents/{id}/consolidated`) with provenance, conflict detection, and category-aware completeness ([PHASE6_1.md](backend/docs/PHASE6_1.md)).
 - **Phase 6.2 — Intelligent Report Generation:** Structured `ReportDraft` composition (`POST /api/v1/incidents/{id}/reports/draft`) with `qwen3:4b-instruct` prose, deterministic grounding/hallucination validation, and offline fallback ([PHASE6_2.md](backend/docs/PHASE6_2.md)).
 - **Phase 6.3 — Incident Timeline Generation:** Chronological event extraction and normalization (`GET /api/v1/incidents/{id}/timeline`) supporting English, Tamil, and Tanglish temporal expressions ([PHASE6_3.md](backend/docs/PHASE6_3.md)).
 - **Phase 6.4 — Evidence Summary & Reference Management:** Monotonic `EVID-xxx` references (`20261210_0004_evidence_references.py`), SHA-256 integrity boundaries, exact/semantic duplicate detection, and fact/timeline traceability ([PHASE6_4.md](backend/docs/PHASE6_4.md)).
-- **Phase 6.5 — Interactive Report Preview, Editing & User Approval:** Lifecycle-controlled report review (`POST /reports/review`, `PATCH /reports/{report_id}`, `POST .../validate`, `POST .../regenerate`, `POST .../approve`), optimistic concurrency (`409`), and immutable `ApprovedReportSnapshot` with SHA-256 `contentFingerprint` ready for Phase 6.6 PDF generation ([PHASE6_5.md](backend/docs/PHASE6_5.md)).
+- **Phase 6.5 — Interactive Report Preview, Editing & User Approval:** Lifecycle-controlled report review (`POST /reports/review`, `PATCH /reports/{report_id}`, `POST .../validate`, `POST .../regenerate`, `POST .../approve`), optimistic concurrency (`409`), and immutable `ApprovedReportSnapshot` with SHA-256 `contentFingerprint` ([PHASE6_5.md](backend/docs/PHASE6_5.md)).
+- **Phase 6.6 — Professional PDF Report Generation:** In-memory A4 PDF rendering (`GET /api/v1/incidents/{id}/reports/{report_id}/pdf`) via WeasyPrint + Pango/HarfBuzz (`Noto Sans` / `Noto Sans Tamil`), `_blocked_url_fetcher`, `pypdf` metadata sanitization, and authorized browser download ([PHASE6_6.md](backend/docs/PHASE6_6.md)).
+- **Phase 6.7 — Secure Report Persistence & Download Management:** PostgreSQL-backed approved report snapshot persistence (`ARAN-RPT-YYYY-XXXXXX`), `GET /api/v1/incidents/{id}/reports` & `DELETE /api/v1/incidents/{id}/reports/{report_id}`, bounded retention (`MAX_RETAINED_REPORTS_PER_INCIDENT = 5`), staleness & `latestReport` reload recovery, and UI delete/download controls ([PHASE6_7.md](backend/docs/PHASE6_7.md)).
 
 See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for full architecture, test results, and phase boundaries. Earlier release sections below are historical.
 

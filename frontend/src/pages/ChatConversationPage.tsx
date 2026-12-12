@@ -38,6 +38,10 @@ interface LocationState {
 
 export function ChatConversationPage() {
   const { incidentId = '' } = useParams();
+  return <Conversation key={incidentId} incidentId={incidentId} />;
+}
+
+function Conversation({ incidentId }: { incidentId: string }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -87,6 +91,7 @@ export function ChatConversationPage() {
   const [selectedEvidenceRef, setSelectedEvidenceRef] = useState<string | null>(null);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [openingReview, setOpeningReview] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [uploadPercent, setUploadPercent] = useState(0);
   const [attaching, setAttaching] = useState(false);
   const [clearChatOpen, setClearChatOpen] = useState(false);
@@ -263,6 +268,27 @@ export function ChatConversationPage() {
     }
   }
 
+  async function handleDownloadReviewPdf() {
+    if (!incident || !latestReview || downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      const res = await reportService.downloadReportPdf(incident.id, latestReview.reportId);
+      toast({
+        tone: 'success',
+        title: 'PDF downloaded',
+        description: res.filename,
+      });
+    } catch (cause) {
+      toast({
+        tone: 'error',
+        title: 'Could not download PDF',
+        description: toUserMessage(cause),
+      });
+    } finally {
+      setDownloadingPdf(false);
+    }
+  }
+
   async function handleEvidenceChanged() {
     await refreshIncident();
     setReport(null);
@@ -378,6 +404,7 @@ export function ChatConversationPage() {
             <Button
               variant="ghost"
               size="sm"
+              aria-label="Details"
               onClick={() => setDetailsOpen(true)}
               disabled={!incident}
               icon={<ListTree className="size-4" />}
@@ -554,6 +581,62 @@ export function ChatConversationPage() {
                       />
                     </section>
                   ) : null}
+                  {(!latestReview || latestReview.incidentId !== incident.id) &&
+                  incident.latestReport ? (
+                    <section
+                      aria-label="Persisted report status"
+                      className="rounded-xl border border-line bg-base-2/80 p-3.5 text-[12.5px]"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-slate-900 uppercase">
+                            {incident.latestReport.stale
+                              ? 'stale'
+                              : incident.latestReport.lifecycleState.replace(/_/g, ' ')}
+                          </span>
+                          <span className="font-mono text-[11px] text-ink-3">
+                            {incident.latestReport.reportReference}
+                          </span>
+                          <span className="text-ink-2">v{incident.latestReport.reportRevision}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() => {
+                              const lr = incident.latestReport;
+                              if (!lr) return;
+                              void reportService
+                                .getReview(incident.id, lr.reportId)
+                                .then((rev) => {
+                                  setLatestReview(rev);
+                                  setReviewOpen(true);
+                                })
+                                .catch(() => {
+                                  void handleOpenReview();
+                                });
+                            }}
+                          >
+                            Open report
+                          </Button>
+                          {incident.latestReport.exportEligible && !incident.latestReport.stale ? (
+                            <Button
+                              size="sm"
+                              loading={downloadingPdf}
+                              icon={<Download className="size-3.5" />}
+                              onClick={() => {
+                                const lr = incident.latestReport;
+                                if (!lr) return;
+                                void reportService.downloadReportPdf(incident.id, lr.reportId);
+                              }}
+                            >
+                              Download PDF
+                            </Button>
+                          ) : null}
+                        </div>
+                      </div>
+                    </section>
+                  ) : null}
                   {latestReview && latestReview.incidentId === incident.id ? (
                     <section
                       aria-label="Report review ready"
@@ -566,9 +649,23 @@ export function ChatConversationPage() {
                           </span>
                           <span className="font-medium text-ink">{latestReview.content.title}</span>
                         </div>
-                        <Button size="sm" variant="secondary" onClick={() => setReviewOpen(true)}>
-                          Open review
-                        </Button>
+                        <div className="flex items-center gap-2">
+                          <Button size="sm" variant="secondary" onClick={() => setReviewOpen(true)}>
+                            Open review
+                          </Button>
+                          {latestReview.lifecycleState === 'approved' &&
+                          !latestReview.stale &&
+                          latestReview.sourceIncidentRevision === incident.version ? (
+                            <Button
+                              size="sm"
+                              loading={downloadingPdf}
+                              icon={<Download className="size-3.5" />}
+                              onClick={() => void handleDownloadReviewPdf()}
+                            >
+                              Download PDF
+                            </Button>
+                          ) : null}
+                        </div>
                       </div>
                     </section>
                   ) : null}
@@ -650,6 +747,11 @@ export function ChatConversationPage() {
             onClose={() => setReviewOpen(false)}
             onChange={setLatestReview}
             onIncidentChanged={async () => {
+              await refreshIncident();
+              await reloadConversations();
+            }}
+            onDeleted={async () => {
+              setLatestReview(null);
               await refreshIncident();
               await reloadConversations();
             }}

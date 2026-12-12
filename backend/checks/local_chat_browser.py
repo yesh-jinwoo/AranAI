@@ -65,7 +65,7 @@ with sync_playwright() as playwright:
         first = messages[0]["content"]
         expect(
             page.get_by_text(
-                first.splitlines()[0].split(". ", 1)[-1][:25], exact=False
+                first.splitlines()[0].split(". ", 1)[-1].replace("**", "")[:25], exact=False
             ).last
         ).to_be_visible()
         if label in {"mixed", "compound", "followup", "tamil", "tanglish"}:

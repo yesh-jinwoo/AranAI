@@ -6,6 +6,7 @@ from app.agent.intent import (
     greeting,
     parse_evidence_request,
     parse_fact_correction,
+    parse_pdf_download_request,
     parse_report_request,
     parse_report_review_request,
     parse_timeline_request,
@@ -38,6 +39,9 @@ def route(agent, db, ctx, text, message_id, confirm=None, collected=None):
         if (answer := submission_status(text, ctx.preferred_language or ctx.language)) is not None:
             record(intent="submission_status")
             return [answer], True
+        if parse_pdf_download_request(text) is not None:
+            record(intent="pdf_download")
+            return ["Please review and approve your report first; once approved, you can download the PDF from the Report Review panel."], True
         if parse_report_request(text) is not None:
             record(intent="report_draft")
             return ["Preparing your incident report draft for review."], True

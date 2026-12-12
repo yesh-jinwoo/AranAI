@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.agent.intent import (
     parse_evidence_request,
     parse_fact_correction,
+    parse_pdf_download_request,
     parse_report_request,
     parse_report_review_request,
     parse_timeline_request,
@@ -547,6 +548,99 @@ def test_nl_review_and_factual_correction_never_auto_approve(app):
         assert r4.status_code == 200
         r_check = client.get(f"/api/v1/incidents/{inc_id}/reports/{rev['reportId']}")
         assert r_check.json()["lifecycleState"] != "approved"
+
+
+def test_pdf_export_endpoint_and_nl_triggers(app):
+    with Session(get_engine()) as db, db.begin():
+        ingest(db, json.loads(CATALOG.read_text()))
+
+    with TestClient(app) as owner, TestClient(app) as stranger:
+        inc_id, _ = _create_incident(owner)
+        stranger.post("/api/v1/incidents", json={})
+
+        owner.post(
+            f"/api/v1/incidents/{inc_id}/messages",
+            json={"clientMessageId": "m1", "content": "Someone scammed me of INR 4200 via UPI on PhonePe."},
+        )
+        rev = owner.post(f"/api/v1/incidents/{inc_id}/reports/review", json={}).json()
+        report_id = rev["reportId"]
+        pdf_url = f"/api/v1/incidents/{inc_id}/reports/{report_id}/pdf"
+
+        # Unapproved -> 409
+        assert owner.get(pdf_url).status_code == 409
+        # Cross-session -> 404
+        assert stranger.get(pdf_url).status_code == 404
+
+        # NL download before approval guides to approve first
+        nl_before = owner.post(
+            f"/api/v1/incidents/{inc_id}/messages",
+            json={"clientMessageId": "m2", "content": "Download my report"},
+        )
+        assert nl_before.status_code == 200
+        assert "approved" in nl_before.json()["messages"][0]["content"].lower()
+        assert nl_before.json()["reportReview"]["lifecycleState"] != "approved"
+
+        # Approve
+        app_res = owner.post(
+            f"/api/v1/incidents/{inc_id}/reports/{report_id}/approve",
+            json={
+                "expectedReportRevision": rev["reportRevision"],
+                "expectedIncidentRevision": rev["sourceIncidentRevision"],
+                "acknowledgeReview": True,
+                "acknowledgeConflicts": True,
+            },
+        )
+        assert app_res.status_code == 200
+
+        # Export PDF -> 200 application/pdf
+        pdf_res = owner.get(pdf_url)
+        assert pdf_res.status_code == 200
+        assert pdf_res.headers["content-type"] == "application/pdf"
+        assert pdf_res.headers["cache-control"] == "private, no-store"
+        assert pdf_res.headers["x-content-type-options"] == "nosniff"
+        assert "attachment; filename=\"ARAN_AI_Incident_Report_" in pdf_res.headers["content-disposition"]
+        assert pdf_res.content.startswith(b"%PDF-")
+
+        # NL download after approval attaches reportReview and guides to button
+        nl_after = owner.post(
+            f"/api/v1/incidents/{inc_id}/messages",
+            json={"clientMessageId": "m3", "content": "Export my complaint as PDF"},
+        )
+        assert nl_after.status_code == 200
+        assert nl_after.json()["reportReview"]["lifecycleState"] == "approved"
+        assert "Download PDF" in nl_after.json()["messages"][0]["content"]
+
+        # Stale after incident edit -> 409 on PDF export
+        owner.patch(f"/api/v1/incidents/{inc_id}", json={"platform": "Google Pay"})
+        assert owner.get(pdf_url).status_code == 409
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Download my report",
+        "Export my complaint as PDF",
+        "Give me the PDF version",
+        "Can I download my incident report?",
+        "En report-a PDF-ah kudu",
+        "எனது அறிக்கையை PDF வடிவில் பதிவிறக்க வேண்டும்",
+    ],
+)
+def test_parse_pdf_download_request_matches(text):
+    assert parse_pdf_download_request(text) is not None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "What is a PDF?",
+        "How do I download my receipt from the cybercrime portal?",
+        "Did you already submit my report?",
+    ],
+)
+def test_parse_pdf_download_request_ignores_general_questions(text):
+    assert parse_pdf_download_request(text) is None
+
 
 
 

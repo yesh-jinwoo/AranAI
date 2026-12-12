@@ -1,8 +1,10 @@
+import asyncio
 from uuid import UUID, uuid4
 from fastapi import APIRouter, Body, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from app.agent.engine import restore
 from app.api.v1.conversations import access
@@ -11,6 +13,7 @@ from app.models.domain import Incident, ReportGeneration
 from app.schemas.report_draft import SupportedLanguage
 from app.schemas.report_review import (
     ReportApproveRequest,
+    ReportListResponse,
     ReportRegenerateRequest,
     ReportReviewResponse,
     ReportReviewUpdateRequest,
@@ -19,6 +22,11 @@ from app.schemas.report_review import (
 from app.schemas.reports import ConfirmReportRequest, GenerateReportRequest, ReviewReportRequest
 from app.services.consolidation import consolidate
 from app.services.ownership import owner
+from app.services.pdf_export import (
+    PdfEligibilityError,
+    PdfValidationError,
+    render_approved_report_pdf,
+)
 from app.services.report_composition import compose_report_draft, mark_stale_if_needed
 from app.services.report_review import (
     REVIEW_GENERATOR_VERSION,
@@ -27,7 +35,9 @@ from app.services.report_review import (
     ReviewValidationError,
     approve_review,
     create_or_get_review,
+    delete_review,
     get_review,
+    list_reviews,
     regenerate_review,
     update_review,
     validate_review,
@@ -35,6 +45,7 @@ from app.services.report_review import (
 from app.services.reports import VERSION, document, draft, filing_value
 
 router = APIRouter(prefix="/incidents/{incident_id}", tags=["reports"])
+_PDF_SEMAPHORE = asyncio.Semaphore(2)
 
 
 class GenerateReportDraftRequest(BaseModel):
@@ -141,7 +152,10 @@ def confirm(body: ConfirmReportRequest, record=Depends(required_record), db: Ses
 
 @router.delete("/report", status_code=204)
 def remove(incident=Depends(owned_incident), db: Session = Depends(get_session)):
-    db.execute(delete(ReportGeneration).where(ReportGeneration.incident_id == incident.id))
+    db.execute(delete(ReportGeneration).where(
+        ReportGeneration.incident_id == incident.id,
+        ReportGeneration.generator_version == VERSION,
+    ))
     db.commit()
 
 
@@ -200,6 +214,21 @@ def generate_draft(
     return draft_doc.model_dump(mode="json")
 
 
+@router.get("/reports", response_model=ReportListResponse)
+def list_reviews_endpoint(
+    incident_id: UUID,
+    request: Request,
+    res: Response,
+    limit: int = 20,
+    db: Session = Depends(get_session),
+):
+    incident = access(db, request, res, incident_id)
+    res.headers["Cache-Control"] = "private, no-store"
+    result = list_reviews(db, incident, limit=limit)
+    db.rollback()
+    return result
+
+
 @router.post("/reports/review", response_model=ReportReviewResponse)
 def create_or_get_review_endpoint(
     incident_id: UUID,
@@ -232,6 +261,7 @@ def get_review_endpoint(
     db: Session = Depends(get_session),
 ):
     incident = access(db, request, res, incident_id)
+    res.headers["Cache-Control"] = "private, no-store"
     try:
         result = get_review(db, incident, report_id)
         db.rollback()
@@ -314,5 +344,86 @@ def approve_review_endpoint(
     record = _review_record(db, incident, report_id)
     try:
         return approve_review(db, incident, record, body)
+    except (ReviewNotFoundError, ReviewConflictError, ReviewValidationError) as exc:
+        raise _map_review_error(exc) from None
+
+
+@router.get("/reports/{report_id}/pdf")
+async def export_report_pdf(
+    incident_id: UUID,
+    report_id: UUID,
+    request: Request,
+    res: Response,
+    db: Session = Depends(get_session),
+):
+    incident = access(db, request, res, incident_id)
+    request.app.state.lookup_limit.check(f"report_pdf:{incident.owner_session_id}")
+    try:
+        review = get_review(db, incident, report_id)
+    except (ReviewNotFoundError, ReviewConflictError, ReviewValidationError) as exc:
+        raise _map_review_error(exc) from None
+
+    if review.lifecycleState != "approved" or review.approvedSnapshot is None:
+        raise HTTPException(409, detail="Only an approved report can be exported to PDF.")
+    if review.stale:
+        raise HTTPException(409, detail="Cannot export a stale report; regenerate and re-approve first.")
+
+    incident_ref = incident.reference
+    expected_rev = review.reportRevision
+    # Release DB transaction/locks before CPU-bound WeasyPrint rendering in threadpool.
+    db.rollback()
+
+    try:
+        async with _PDF_SEMAPHORE:
+            pdf_result = await run_in_threadpool(
+                render_approved_report_pdf,
+                review,
+                incident_reference=incident_ref,
+            )
+    except PdfEligibilityError as exc:
+        raise HTTPException(409, detail=str(exc)) from None
+    except PdfValidationError as exc:
+        raise HTTPException(422, detail=str(exc)) from None
+
+    db.expire_all()
+    latest_incident = access(db, request, res, incident_id)
+
+    try:
+        latest_review = get_review(db, latest_incident, report_id)
+    except ReviewNotFoundError:
+        raise HTTPException(404) from None
+    finally:
+        db.rollback()
+
+    if (
+        latest_review.lifecycleState != "approved"
+        or latest_review.stale
+        or latest_review.reportRevision != expected_rev
+    ):
+        raise HTTPException(409, detail="Report was modified or invalidated during PDF export.")
+
+    return Response(
+        content=pdf_result.content,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{pdf_result.filename}"',
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
+
+
+@router.delete("/reports/{report_id}", status_code=204)
+def delete_review_endpoint(
+    incident_id: UUID,
+    report_id: UUID,
+    request: Request,
+    res: Response,
+    db: Session = Depends(get_session),
+):
+    incident = access(db, request, res, incident_id)
+    request.app.state.lookup_limit.check(f"report_delete:{incident.owner_session_id}")
+    try:
+        delete_review(db, incident, report_id)
     except (ReviewNotFoundError, ReviewConflictError, ReviewValidationError) as exc:
         raise _map_review_error(exc) from None

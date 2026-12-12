@@ -23,6 +23,7 @@ from app.agent.intent import (
     TimelineRequest,
     parse_evidence_request,
     parse_fact_correction,
+    parse_pdf_download_request,
     parse_report_request,
     parse_report_review_request,
     parse_timeline_request,
@@ -30,7 +31,8 @@ from app.agent.intent import (
 from app.agent.privacy import sanitize, sanitize_tree
 from app.agent.contracts import Fact, AnswerStatus
 from app.llm.composition import INJECTION
-from app.llm.language import language
+from app.llm.followup import intent as followup_intent, output_language
+from app.llm.language import language, LANGUAGE_ACK
 from app.models.domain import AnonymousSession, Incident, Message, MessageRole, MessageKind, ReportGeneration
 from app.schemas.evidence_summary import EvidenceSummaryResponse
 from app.schemas.incidents import CreateIncidentRequest, CategoryCode, FinancialLoss
@@ -42,6 +44,7 @@ from app.services.report_review import (
     REVIEW_GENERATOR_VERSION,
     ReviewConflictError,
     create_or_get_review,
+    get_review,
     regenerate_review,
 )
 from app.services.timeline import build_timeline
@@ -377,12 +380,47 @@ def process(agent, db, item, text, key=None, confirm=None, provider=None):
     generated_review = None
     fact_correction_applied = False
     can_match_nl = not confirm and not INJECTION.search(clean)
-    report_req = parse_report_request(clean) if can_match_nl else None
-    timeline_req = parse_timeline_request(clean) if (report_req is None and can_match_nl) else None
-    evidence_req = parse_evidence_request(clean) if (report_req is None and timeline_req is None and can_match_nl) else None
-    review_req = parse_report_review_request(clean) if (report_req is None and timeline_req is None and evidence_req is None and can_match_nl) else None
-    fact_correction = parse_fact_correction(clean) if (report_req is None and timeline_req is None and evidence_req is None and review_req is None and can_match_nl) else None
-    if report_req is not None:
+    pdf_req = parse_pdf_download_request(clean) if can_match_nl else None
+    report_req = parse_report_request(clean) if (pdf_req is None and can_match_nl) else None
+    timeline_req = parse_timeline_request(clean) if (pdf_req is None and report_req is None and can_match_nl) else None
+    evidence_req = parse_evidence_request(clean) if (pdf_req is None and report_req is None and timeline_req is None and can_match_nl) else None
+    review_req = parse_report_review_request(clean) if (pdf_req is None and report_req is None and timeline_req is None and evidence_req is None and can_match_nl) else None
+    fact_correction = parse_fact_correction(clean) if (pdf_req is None and report_req is None and timeline_req is None and evidence_req is None and review_req is None and can_match_nl) else None
+    if can_match_nl and followup_intent(clean) == "language":
+        lang = output_language(clean, ctx, "language")
+        notices, interrupted, generation = [LANGUAGE_ACK[lang]], True, "language_preference"
+    elif pdf_req is not None:
+        latest_record = db.scalar(
+            select(ReportGeneration)
+            .where(
+                ReportGeneration.incident_id == item.id,
+                ReportGeneration.generator_version == REVIEW_GENERATOR_VERSION,
+            )
+            .order_by(ReportGeneration.generated_at.desc(), ReportGeneration.id.desc())
+        )
+        if latest_record is not None:
+            generated_review = get_review(db, item, latest_record.id)
+            if generated_review.lifecycleState == "approved" and not generated_review.stale:
+                notices = [
+                    f"Your approved report (v{generated_review.reportRevision}) is ready for PDF export. "
+                    "Use the Download PDF button in the Report Review panel to download it."
+                ]
+            elif generated_review.stale:
+                notices = [
+                    f"Your report (v{generated_review.reportRevision}) is stale because the incident or evidence changed. "
+                    "Please regenerate, review, and re-approve it before downloading the PDF."
+                ]
+            else:
+                notices = [
+                    f"Your report (v{generated_review.reportRevision}, state: {generated_review.lifecycleState}) "
+                    "must be reviewed and explicitly approved in the Report Review panel before downloading the PDF."
+                ]
+        else:
+            notices = [
+                "No approved report exists yet. Please generate, review, and approve your report first before downloading a PDF."
+            ]
+        interrupted, generation = True, "controlled"
+    elif report_req is not None:
         target_lang = report_req.language or ctx.preferred_language or language(clean, ctx.language) or "en"
         if target_lang not in {"en", "ta", "ta-Latn"}:
             target_lang = "en"
@@ -418,44 +456,66 @@ def process(agent, db, item, text, key=None, confirm=None, provider=None):
         notices = [format_evidence_summary(generated_evidence, evidence_req, target_lang)]
         interrupted, generation = True, generated_evidence.generationMethod
     elif review_req is not None:
-        target_lang = ctx.preferred_language or language(clean, ctx.language) or "en"
-        if target_lang not in {"en", "ta", "ta-Latn"}:
-            target_lang = "en"
-        incident_id, owner_session_id = item.id, item.owner_session_id
-        generated_review = create_or_get_review(db, item, language=target_lang, provider=provider)
-        regen_conflict = None
-        if review_req.kind == "regenerate":
-            record = db.scalar(
-                select(ReportGeneration).where(
-                    ReportGeneration.id == generated_review.reportId,
-                    ReportGeneration.incident_id == incident_id,
+        if review_req.kind == "delete":
+            latest_record = db.scalar(
+                select(ReportGeneration)
+                .where(
+                    ReportGeneration.incident_id == item.id,
                     ReportGeneration.generator_version == REVIEW_GENERATOR_VERSION,
                 )
+                .order_by(ReportGeneration.generated_at.desc(), ReportGeneration.id.desc())
             )
-            if record is not None:
-                try:
-                    generated_review = regenerate_review(
-                        db,
-                        db.get(Incident, incident_id),
-                        record,
-                        ReportRegenerateRequest(
-                            expectedReportRevision=generated_review.reportRevision,
-                            sections=["all"],
-                            overwriteManualEdits=False,
-                        ),
-                        provider=provider,
+            if latest_record is not None:
+                generated_review = get_review(db, item, latest_record.id)
+                notices = [
+                    f"To delete persisted report {generated_review.reportReference or generated_review.reportId} "
+                    "(v{rev}), open the Report Review panel and use the Delete report button with explicit confirmation. "
+                    "Your incident conversation and evidence will remain available.".format(
+                        rev=generated_review.reportRevision
                     )
-                except ReviewConflictError as exc:
-                    regen_conflict = str(exc)
-        item = db.scalar(
-            select(Incident)
-            .where(Incident.id == incident_id, Incident.owner_session_id == owner_session_id)
-            .with_for_update()
-        )
-        if item is None:
-            raise HTTPException(404)
-        notices = [format_review_summary(generated_review, review_req, regenerate_conflict=regen_conflict)]
-        interrupted, generation = True, generated_review.content.metadata.generationMethod
+                ]
+            else:
+                notices = ["No persisted report exists for this incident."]
+            interrupted, generation = True, "controlled"
+        else:
+            target_lang = ctx.preferred_language or language(clean, ctx.language) or "en"
+            if target_lang not in {"en", "ta", "ta-Latn"}:
+                target_lang = "en"
+            incident_id, owner_session_id = item.id, item.owner_session_id
+            generated_review = create_or_get_review(db, item, language=target_lang, provider=provider)
+            regen_conflict = None
+            if review_req.kind == "regenerate":
+                record = db.scalar(
+                    select(ReportGeneration).where(
+                        ReportGeneration.id == generated_review.reportId,
+                        ReportGeneration.incident_id == incident_id,
+                        ReportGeneration.generator_version == REVIEW_GENERATOR_VERSION,
+                    )
+                )
+                if record is not None:
+                    try:
+                        generated_review = regenerate_review(
+                            db,
+                            db.get(Incident, incident_id),
+                            record,
+                            ReportRegenerateRequest(
+                                expectedReportRevision=generated_review.reportRevision,
+                                sections=["all"],
+                                overwriteManualEdits=False,
+                            ),
+                            provider=provider,
+                        )
+                    except ReviewConflictError as exc:
+                        regen_conflict = str(exc)
+            item = db.scalar(
+                select(Incident)
+                .where(Incident.id == incident_id, Incident.owner_session_id == owner_session_id)
+                .with_for_update()
+            )
+            if item is None:
+                raise HTTPException(404)
+            notices = [format_review_summary(generated_review, review_req, regenerate_conflict=regen_conflict)]
+            interrupted, generation = True, generated_review.content.metadata.generationMethod
     elif fact_correction is not None:
         validated_loss = FinancialLoss.model_validate(fact_correction["financialLoss"])
         ctx.facts["financialLoss"] = Fact(validated_loss.model_dump(mode="json"), AnswerStatus.PROVIDED, key or "chat-correction")
@@ -480,7 +540,7 @@ def process(agent, db, item, text, key=None, confirm=None, provider=None):
     if redacted:
         outcomes.insert(0, "controlled" if provider else None)
         notices.insert(0, 'Sensitive values were removed. Please do not share credentials, tokens, or recovery codes.')
-    if generated_draft is None and generated_timeline is None and generated_evidence is None and generated_review is None and not fact_correction_applied:
+    if pdf_req is None and generated_draft is None and generated_timeline is None and generated_evidence is None and generated_review is None and not fact_correction_applied:
         persist_context(db, item, ctx)
     replies = []
     for index,(content, outcome) in enumerate(zip(notices, outcomes)):

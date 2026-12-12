@@ -46,8 +46,20 @@ export interface Completeness {
   percent: number;
 }
 
+export interface LatestReportSummary {
+  reportId: string;
+  reportReference: string;
+  reportRevision: number;
+  lifecycleState: import('./report').ReportLifecycleState;
+  stale: boolean;
+  exportEligible: boolean;
+  updatedAt: string;
+  approvedAt?: string | null;
+}
+
 export interface Incident {
   capabilities?: { pdf: boolean; uploads: boolean };
+  latestReport?: LatestReportSummary | null;
   conversationState?: import('./chat').ConversationState;
   nextField?: IncidentFieldKey | null;
   progress?: import('./chat').ChatProgress;
@@ -72,12 +84,12 @@ export interface Incident {
 
 /** User-editable subset used by the review screen. */
 export interface IncidentEdit {
-  description?: string;
-  occurredAt?: string;
-  timeApprox?: string;
-  platform?: string;
+  description?: string | null;
+  occurredAt?: string | null;
+  timeApprox?: string | null;
+  platform?: string | null;
   suspects?: SuspectIdentifier[];
   financialLoss?: FinancialLoss | null;
   actionsTaken?: string[];
-  category?: CategoryRef;
+  category?: CategoryRef | null;
 }

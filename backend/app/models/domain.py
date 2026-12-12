@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, Enum, Float, ForeignKey, Integer, JSON, String, Text, UniqueConstraint, func
+from sqlalchemy import DateTime, Enum, Float, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -100,8 +100,15 @@ class Evidence(Base):
 
 class ReportGeneration(Base):
     __tablename__ = "report_generations"
+    __table_args__ = (
+        Index("ix_report_generations_incident_version", "incident_id", "generator_version"),
+    )
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     incident_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("incidents.id", ondelete="CASCADE"), nullable=False, index=True)
+    report_reference: Mapped[str | None] = mapped_column(String(32), unique=True, nullable=True)
+    report_revision: Mapped[int] = mapped_column(Integer, default=1, server_default="1", nullable=False)
+    lifecycle_status: Mapped[str] = mapped_column(String(32), default="draft", server_default="draft", nullable=False)
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     report_snapshot: Mapped[dict] = mapped_column(JSON, nullable=False)
     generator_version: Mapped[str] = mapped_column(String(64), nullable=False)
     generated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)

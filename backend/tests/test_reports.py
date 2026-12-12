@@ -91,3 +91,26 @@ def test_legacy_reviewed_fields_and_unconfirmed_extraction(app):
         assert suggested["provenance"] == "ai_suggested" and suggested["value"] == "INR 120.0"
         assert client.patch(path, json={"platform": "Updated fixture"}).is_success
         assert client.get(url).json()["sourceChanged"]
+
+
+def test_deleting_worksheet_preserves_review(app):
+    with TestClient(app) as client:
+        incident = client.post("/api/v1/incidents", json={}).json()["id"]
+        base = f"/api/v1/incidents/{incident}"
+        assert client.patch(base, json={"description": "A synthetic shop failed to deliver."}).status_code == 200
+        review = client.post(base + "/reports/review", json={})
+        assert review.status_code == 200
+        review_url = base + "/reports/" + review.json()["reportId"]
+        assert client.post(base + "/report", json={"acknowledgeDisclaimer": True}).status_code == 200
+        assert client.delete(base + "/report").status_code == 204
+        assert client.get(base + "/report").status_code == 404
+        assert client.get(review_url).status_code == 200
+
+
+def test_review_respects_explicit_language_offline(app):
+    with TestClient(app) as client:
+        base = "/api/v1/incidents/" + client.post("/api/v1/incidents", json={}).json()["id"]
+        response = client.post(base + "/messages", json={"clientMessageId":"language", "content":"Please switch to Tamil"})
+        assert response.json()["messages"][0]["generation"] == "language_preference"
+        assert client.get(base).json()["description"]["value"] is None
+        assert client.post(base + "/reports/review", json={}).json()["language"] == "ta"

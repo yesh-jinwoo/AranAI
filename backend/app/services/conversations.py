@@ -34,11 +34,34 @@ def represent(incident):
     proposal = None if not ctx.category else {'category': data['category']['value'], 'confidence': ctx.category_confidence,
         'status': 'confirmed' if ctx.category_confirmed else 'proposed', 'rationale': [reasons.get(ctx.category_method, 'Please review the category.')], 'alternatives': []}
     from app.documents.api import describe
+    from app.services.report_review import REVIEW_GENERATOR_VERSION, generate_report_reference, invalidate_if_stale
+    review_rows = sorted(
+        (r for r in incident.reports if r.generator_version == REVIEW_GENERATOR_VERSION),
+        key=lambda r: (r.generated_at, str(r.id)),
+        reverse=True,
+    )
+    latest_report = None
+    if review_rows:
+        top = review_rows[0]
+        snap = top.report_snapshot or {}
+        stale, _, r_state = invalidate_if_stale(incident, snap)
+        created_dt = top.generated_at if top.generated_at.tzinfo else top.generated_at.replace(tzinfo=UTC)
+        ref = top.report_reference or snap.get("reportReference") or generate_report_reference(created_dt, top.id)
+        latest_report = {
+            "reportId": str(top.id),
+            "reportReference": ref,
+            "reportRevision": int(snap.get("reportRevision", top.report_revision)),
+            "lifecycleState": r_state,
+            "stale": stale,
+            "exportEligible": r_state == "approved" and not stale and bool(snap.get("approvedSnapshot")),
+            "updatedAt": snap.get("updatedAt", utc_iso(top.generated_at)),
+            "approvedAt": snap.get("approvedAt"),
+        }
     data.update(id=str(incident.id), reference=incident.reference, version=incident.version,
         status='ready_for_review' if not gaps else 'collecting', createdAt=utc_iso(incident.created_at), updatedAt=now,
         evidence=[describe(e).model_dump(mode='json') for e in incident.evidence], completeness=progress, conversationState=state, nextField=ctx.pending_question,
         classification=proposal, progress={**progress, 'stage': 'review' if not gaps else 'collect'},
-        reportReady=not gaps, capabilities={'pdf': True, 'uploads': True})
+        reportReady=not gaps, capabilities={'pdf': True, 'uploads': True}, latestReport=latest_report)
     return data
 
 def persist_context(db, incident, ctx):

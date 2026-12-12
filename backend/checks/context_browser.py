@@ -81,7 +81,9 @@ with sync_playwright() as p:
         if label == "links":
             assert msg["generation"] == "verified_links"
         if label == "tanglish":
-            assert "pannunga" in answer.lower() or "thayaar" in answer.lower()
+            assert re.search(r"pannunga|thayaar|vechukkonga|paarunga", answer, re.I)
+            if os.getenv("ARAN_CONTEXT_TRACKING"):
+                assert "acknowledgement" in answer.lower() and "[ncrp]" in answer
         if label == "recall":
             assert "4500" in answer and "5000" not in answer
         if label == "missing":

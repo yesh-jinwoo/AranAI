@@ -26,14 +26,18 @@ export const endpoints = {
     evidenceItem: (id: string, evidenceId: string) => `/incidents/${id}/evidence/${evidenceId}`,
     report: (id: string) => `/incidents/${id}/report`,
     reportsDraft: (id: string) => `/incidents/${id}/reports/draft`,
+    reportsList: (id: string) => `/incidents/${id}/reports`,
     reportsReview: (id: string) => `/incidents/${id}/reports/review`,
     reportReviewItem: (id: string, reportId: string) => `/incidents/${id}/reports/${reportId}`,
+    reportReviewDelete: (id: string, reportId: string) => `/incidents/${id}/reports/${reportId}`,
     reportReviewValidate: (id: string, reportId: string) =>
       `/incidents/${id}/reports/${reportId}/validate`,
     reportReviewRegenerate: (id: string, reportId: string) =>
       `/incidents/${id}/reports/${reportId}/regenerate`,
     reportReviewApprove: (id: string, reportId: string) =>
       `/incidents/${id}/reports/${reportId}/approve`,
+    reportReviewPdf: (id: string, reportId: string) =>
+      `/incidents/${id}/reports/${reportId}/pdf`,
     timeline: (id: string) => `/incidents/${id}/timeline`,
     evidenceSummary: (id: string) => `/incidents/${id}/evidence-summary`,
     reportPdf: (id: string) => `/incidents/${id}/report.pdf`,

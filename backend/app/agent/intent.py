@@ -285,7 +285,7 @@ def parse_evidence_request(text: str) -> EvidenceRequest | None:
 
 @dataclass(frozen=True)
 class ReportReviewRequest:
-    kind: Literal["show", "edit", "regenerate", "approval_readiness"]
+    kind: Literal["show", "edit", "regenerate", "approval_readiness", "delete"]
 
 
 _REVIEW_REGENERATE = re.compile(
@@ -294,9 +294,15 @@ _REVIEW_REGENERATE = re.compile(
     re.I,
 )
 _REVIEW_APPROVAL = re.compile(
-    r"\b(?:ready\s+(?:for|to)\s+approv(?:e|al)|can\s+i\s+approve|approve\s+(?:my|the)\s+report)\b"
+    r"\b(?:ready\s+(?:for|to)\s+approv(?:e|al)|can\s+i\s+approve|approve\s+(?:my|the)\s+report|is\s+my\s+report\s+still\s+approved)\b"
     r"|(?:அறிக்கை|வரைவு).{0,25}(?:ஒப்புதல்|அங்கீகரிக்க)"
     r"|\b(?:report|draft)\b.{0,25}\bapprove\s*(?:panna|pannalama)\b",
+    re.I,
+)
+_REVIEW_DELETE = re.compile(
+    r"\b(?:delete|remove)\b.{0,25}\b(?:my|the|this|previous)?\s*(?:persisted\s+|saved\s+)?(?:report|draft)\b"
+    r"|\b(?:report|draft)(?:-[a-z]+)?\b.{0,25}\b(?:delete|remove)\s*(?:pannu\w*|pannanum)?\b"
+    r"|(?:அறிக்கை|வரைவு)(?:யை)?\s*(?:நீக்க|அழிக்க)",
     re.I,
 )
 _REVIEW_EDIT = re.compile(
@@ -306,9 +312,10 @@ _REVIEW_EDIT = re.compile(
     re.I,
 )
 _REVIEW_SHOW = re.compile(
-    r"^\s*(?:please\s+)?(?:show|view|open|display|see)\s+(?:my|the)\s+(?:cybercrime\s+|incident\s+|complaint\s+)?(?:report|draft)(?:\s+review)?[?!. ]*$"
-    r"|\b(?:en|ennoda)\s+(?:report|draft)(?:-[a-z]+)?\b.{0,20}\b(?:kaattu\w*|show)\b"
-    r"|(?:எனது\s+)?(?:புகார்\s+)?(?:அறிக்கை|வரைவு)(?:யை)?\s*(?:காட்டு|பார்க்க)",
+    r"^\s*(?:please\s+)?(?:show|view|open|display|see)\s+(?:my|the)\s+(?:previous\s+|saved\s+|cybercrime\s+|incident\s+|complaint\s+)?(?:report|draft)(?:\s+review)?[?!. ]*$"
+    r"|\bwhere\s+is\s+(?:the\s+|my\s+)?report\s+i\s+generated\b"
+    r"|\b(?:en|ennoda)\s+(?:previous\s+)?(?:report|draft)(?:-[a-z]+)?\b.{0,20}\b(?:kaattu\w*|show)\b"
+    r"|(?:எனது\s+)?(?:முந்தைய\s+)?(?:புகார்\s+)?(?:அறிக்கை|வரைவு)(?:யை)?\s*(?:காட்டு|பார்க்க)",
     re.I,
 )
 
@@ -335,6 +342,8 @@ def parse_report_review_request(text: str) -> ReportReviewRequest | None:
         return None
     if _REVIEW_REGENERATE.search(clean):
         return ReportReviewRequest(kind="regenerate")
+    if _REVIEW_DELETE.search(clean):
+        return ReportReviewRequest(kind="delete")
     if _REVIEW_APPROVAL.search(clean):
         return ReportReviewRequest(kind="approval_readiness")
     if _REVIEW_EDIT.search(clean):
@@ -359,3 +368,40 @@ def parse_fact_correction(text: str) -> dict[str, object] | None:
     if amount < 0 or amount > 100_000_000:
         return None
     return {"financialLoss": {"amount": amount, "currency": "INR"}}
+
+
+@dataclass(frozen=True)
+class PdfDownloadRequest:
+    explicit_pdf: bool = True
+
+
+_PDF_GUARD = re.compile(
+    r"^\s*(?:what\s+is|how\s+do\s+i|where\s+do\s+i)\b|\b(?:portal|ncrp|cybercrime\.gov\.in)\b",
+    re.I,
+)
+_PDF_EN = re.compile(
+    r"\b(?:download|export|save|get|give\s+me)\b.{0,35}\b(?:(?:my|the)\s+(?:incident\s+|cybercrime\s+|complaint\s+)?)?(?:report|complaint|pdf(?:\s+version)?)\b"
+    r"|\bcan\s+i\s+download\s+(?:my|the)\s+(?:incident\s+|cybercrime\s+)?(?:report|pdf)\b"
+    r"|\b(?:report|complaint)\b.{0,20}\b(?:as|in)\s+pdf\b",
+    re.I,
+)
+_PDF_TA = re.compile(
+    r"(?:அறிக்கை|வரைவு|புகார்).{0,30}(?:PDF|பதிவிறக்க|டவுன்லோட்)"
+    r"|(?:PDF|பதிவிறக்க).{0,30}(?:அறிக்கை|வரைவு)",
+    re.I,
+)
+_PDF_TANGLISH = re.compile(
+    r"\b(?:report|complaint|draft)(?:-[a-z]+)?\b.{0,30}\b(?:pdf(?:-?(?:ah|la|aa))?|download)\b.{0,20}\b(?:kudu(?:nga)?|pannu(?:nga)?|venum|podu(?:nga)?)\b"
+    r"|\b(?:en|ennoda)\s+(?:report|complaint|draft)(?:-[a-z]+)?\b.{0,25}\bpdf\b",
+    re.I,
+)
+
+
+def parse_pdf_download_request(text: str) -> PdfDownloadRequest | None:
+    """Detect English, Tamil, or Tanglish requests to download/export the report as PDF."""
+    clean = text.strip()
+    if not clean or SUBMISSION_STATUS.search(clean) or _PDF_GUARD.search(clean):
+        return None
+    if _PDF_EN.search(clean) or _PDF_TA.search(clean) or _PDF_TANGLISH.search(clean):
+        return PdfDownloadRequest(explicit_pdf=("pdf" in clean.lower()))
+    return None
