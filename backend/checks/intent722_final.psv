@@ -1,0 +1,100 @@
+-|ambiguous!|Could you tell me which of these to choose?|இதில் எதைத் தேர்வு செய்வது என்று சொல்வீர்களா?|Idhula edha choose pannanum nu solla mudiyuma?
+-|ambiguous!|Can we switch that one instead please?|அதற்கு பதில் மற்றதை மாற்ற முடியுமா?|Andha one ah maathitu vera edha podalaam?
+-|ambiguous!|Sorry I don't understand this bit, can you explain it?|இந்தப் பகுதி புரியவே இல்லை விளக்க முடியுமா?|Indha part puriyave illa explain panreengala?
+-|ambiguous!|Is there anybody here who can help me out?|யாராவது எனக்கு உதவி செய்வீர்களா?|Yaaravadhu inga help panna mudiyuma?
+-|ambiguous!|What do you mean by the other one?|அந்த மற்றது என்றால் என்ன அர்த்தம்?|Other one nu edha solreenga?
+-|ambiguous!|Please tell me how to proceed with those two|அந்த இரண்டையும் எப்படி தொடர்வது?|Andha rendum epdi proceed panradhu?
+-|ambiguous!|Do I need to start that all over?|அதை மறுபடியும் தொடங்க வேண்டுமா?|Adha thirumba start pannanuma?
+-|ambiguous!|Could you repeat the last one more slowly?|அந்த கடைசியை மீண்டும் மெதுவாக சொல்ல முடியுமா?|Andha last one slow ah sollunga please
+two|correct!|The sum in my notes is wrong, correct it to 1775|குறிப்பில் உள்ள தொகை தவறு 1775 எனத் திருத்துங்கள்|Notes la thogai thappu 1775 ku change pannunga
+two|correct!|I need that updated to 6740 before printing|அச்சிடும் முன் அதை 6740 என மாற்ற வேண்டும்|Print edukka mun adha 6740 ku maathunga
+two|correct!|Wait, replace the old number with 3530|பழைய எண்ணை 3530 என்று மாற்று|Old number 3530 ah change pannidu
+two|correct!|I made a typo, could you revise the total to 2499?|தட்டச்சு பிழை மொத்தத் தொகையை 2499 என திருத்த முடியுமா?|Typing mistake total 2499 ah correct panna mudiyuma?
+loss|correct!|Actually I'm unsure whether the loss was 1850 or 1580|உண்மையான இழப்பு 1850 அல்லது 1580 தெரியவில்லை|Actual loss 1850 or 1580 theriyala
+loss|correct!|The invoice total is incorrect, amend that amount to 4089|விலைப்பட்டியல் தொகையில் பிழை 4089 என மாற்ற முடியுமா?|Invoice total amount 4089 ku correct panni thara mudiyuma?
+two|correct|Please amend just my net loss to 1830 rupees|எனது நிகர இழப்பை மட்டும் 1830 ரூபாய் என மாற்றுங்கள்|Net loss mattum 1830 rupees ku correct pannunga
+loss|correct|I made a mistake typing the loss, the correct figure is 4126|இழப்பைப் பதிவு செய்ததில் பிழை சரியான தொகை 4126|Loss type pannadhu thappu correct figure 4126
+loss|correct|I meant a total loss of INR 2375 for both purchases|இரண்டு பொருட்களுக்குமான மொத்த இழப்பு 2375 ரூபாய் எனத் திருத்து|Rendu purchase kum total loss 2375 nu maathidu
+loss|correct|My revised loss is exactly ₹4602.75|திருத்திய இழப்பு சரியாக ₹4602.75|Revised loss exact ah ₹4602.75 dhaan
+loss|correct,draft|Fix my loss at 2847 and draft my incident report|இழப்பை 2847 எனத் திருத்தி சம்பவ அறிக்கையை எழுது|Izhappu 2847 ku correct pannu. Incident report prepare pannunga
+two|correct,draft|Change only my loss to 1940 and prepare a complaint draft|இழப்பு மட்டும் 1940 என மாற்றி புகார் வரைவு தயார் செய்|Loss mattum 1940 ku maathu. Complaint draft create pannunga
+loss|completed|I called the number on the back of my debit card|என் பற்று அட்டையின் பின்புறத்தில் உள்ள எண்ணை அழைத்தேன்|Debit card pinnadi irukra number ku call panniten
+account|completed|I signed out of the work laptop remotely|அலுவலக மடிக்கணினியில் இருந்து தொலைவிலேயே வெளியேறிவிட்டேன்|Office laptop la remote logout pannitten
+account|completed|I reported the impersonator through the support menu|உதவி பட்டியில் போலிக் கணக்கைப் புகார் செய்தேன்|Support menu use panni fake user report panniten
+loss|completed|I contacted the fraud desk through my branch|என் கிளை மூலம் மோசடி தடுப்பு பிரிவை தொடர்பு கொண்டேன்|Branch moolama fraud desk contact panniten
+account|completed|I deleted the browser extension that read my screen|திரையைப் படித்த உலாவி நீட்சியை அழித்தேன்|Screen read panna browser extension delete panniten
+loss|completed|We blocked online use of the business card|வணிக அட்டையை இணையத்தில் பயன்படுத்த முடியாமல் முடக்கினேன்|Business card online usage block panniten
+account|negated|I have not reported the cloned profile to support|நகல் கணக்கைப் பற்றி உதவிப் பிரிவில் புகார் அளிக்கவில்லை|Duplicate profile support ku report pannala
+loss|negated|I never blocked international payments on my card|அட்டையில் வெளிநாட்டு பரிவர்த்தனைகளை நான் தடுக்கவில்லை|Card la international payment block seiyala
+account|negated|I didn't remove the alternate email from my account|என் கணக்கில் மாற்று மின்னஞ்சலை நீக்கவில்லை|Account la alternate email remove pannala
+loss|negated|I still haven't called the wallet provider|நான் இன்னும் பணப்பை சேவையை அழைக்கவில்லை|Wallet support ku naan call pannala
+account|negated|I never contacted the school about that account|பள்ளி நிர்வாகத்தை என் கணக்கு தொடர்பாக அணுகவில்லை|School office ku account pathi call pannave illa
+loss|negated|We have not submitted a written complaint to the branch manager|கிளை மேலாளரிடம் எழுத்துப்பூர்வமாக புகார் அளிக்கவில்லை|Branch manager ku written complaint submit pannala
+account|uncertain|I might change my login email next weekend|அடுத்த வாரம் உள்நுழைவு மின்னஞ்சலை மாற்ற நினைக்கிறேன்|Next weekend login email change pannalaam nu irukken
+loss|uncertain|I'm not sure whether I contacted the bank or just the payment app|வங்கியை தொடர்பு கொண்டேனா அல்லது செயலியை மட்டுமா என்று தெரியவில்லை|Bank ku call pannena illa payment app ku mattuma nu theriyala
+account|uncertain|I plan to delete the old backup account tonight|பழைய மாற்றுக் கணக்கை இரவு நீக்கப் போகிறேன்|Old backup account night delete panna poren
+loss|uncertain|Tomorrow I may block the virtual card as well|நாளை மெய்நிகர் அட்டையையும் முடக்கலாம்|Virtual card um naalaiku block pannalam
+account|guidance|Should I remove the recovery email I don't recognize?|தெரியாத மீட்பு மின்னஞ்சலை நீக்கலாமா?|Unknown recovery mail remove pannanuma?
+loss|guidance|Should I alert the payment app about a debit of just one rupee?|ஒரு ரூபாய் பிடித்ததற்கும் செயலியில் தெரிவிக்க வேண்டுமா?|Oru rupee debit ku payment app support contact venuma?
+account|guidance|Would it be safer to reset the password on another device?|வேறு சாதனத்தில் கடவுச்சொல்லை மாற்ற வேண்டுமா?|Vera device la password reset pannanuma?
+loss|guidance|Is it necessary to call my card issuer at night?|இரவிலேயே அட்டை வழங்கிய நிறுவனத்தை அழைக்க வேண்டுமா?|Night eh card issuer ku call seiyanuma?
+-|hypothetical|If someone uses my voice in a fake call what are my options?|போலி அழைப்பில் என் குரலை பயன்படுத்தினால் என்ன வழி?|En voice fake call ku use pannina enna seiradhu?
+-|hypothetical|Suppose a stranger scans my boarding pass photo|பயணச்சீட்டு படத்தை அந்நியர் ஸ்கேன் செய்தால் என்ன செய்வது?|Boarding pass photo stranger scan pannina risk enna?
+account|hypothetical|What if I signed out and then couldn't sign in again?|வெளியேறிய பின் மறுபடியும் உள்நுழைய முடியாமல் போனால் என்ன செய்வது?|Logout pannina thirumba login mudiyala na enna aagum?
+loss|hypothetical|If the merchant sends a refund link should I open it?|விற்பனையாளர் பணம் திருப்ப இணைப்பை அனுப்பினால் திறக்கலாமா?|Merchant refund link send pannina open pannalama?
+-|hypothetical|Imagine a child accidentally sharing a gaming login|சிறுவர் விளையாட்டு கணக்கு விவரத்தை பகிர்ந்தால் என்ன நடக்கும்?|Game login kid share panninaa enna risk?
+-|new|A person posing as a train ticket inspector took money from me online|ரயில் டிக்கெட் பரிசோதகர் போல நடித்து இணையத்தில் பணம் பறித்தனர்|Ticket checker maadhiri nadichu online la kaasu eduthutanga
+-|new|My old wedding pictures are on a fake matrimonial profile|போலி திருமண தளத்தில் என் திருமணப் படங்கள் உள்ளன|Fake matrimony profile la en wedding photos irukku
+-|new|My landlord sent a rent QR code but it paid a stranger|வீட்டு வாடகை QR மூலம் பணம் வேறொருவருக்கு சென்றது|Rent QR scan pannadhum vera aalukku kaasu pochu
+-|new|Someone keeps posting my address in public game chats|பொது விளையாட்டு உரையாடலில் என் முகவரியை வெளியிடுகிறார்கள்|Public game chat la en address post panranga
+-|new|My hospital appointment email is sending spam to everyone|மருத்துவ முன்பதிவு மின்னஞ்சலில் இருந்து தேவையற்ற தகவல்கள் அனுப்பப்படுகின்றன|Hospital booking mail la irundhu ellarukkum spam pogudhu
+loss|add|The payment went through a grocery delivery app|மளிகைப் பொருள் விநியோக செயலி வழியாக பணம் சென்றது|Grocery delivery app vazhiya payment pochu
+account|add|The login alert arrived just before midnight|நள்ளிரவுக்கு சற்று முன் உள்நுழைவு அறிவிப்பு வந்தது|Midnight ku konjam munadi login alert vandhuchu
+events|add|There was a third login on Wednesday from a tablet|புதன்கிழமை மூன்றாவது உள்நுழைவு ஒரு டேப்லெட்டிலிருந்து நடந்தது|Wednesday tablet la third login nadandhuchu
+loss|recall|I need a quick reminder, what sum did I say went missing?|காணாமல் போனதாகச் சொன்ன தொகை என்ன நினைவூட்டுங்கள்|Missing nu sonna sum enna konjam remind pannunga
+two|recall|Of those figures how much did I mention as loss alone?|அவற்றில் இழப்பு மட்டும் எவ்வளவு சொன்னேன்?|Rendula loss mattum evlo nu naan sonnen?
+account|recall|Which social app did I mention at the start of our chat?|உரையாடல் ஆரம்பத்தில் நான் தெரிவித்த செயலி எது?|Chat start la naan sonna social app edhu?
+account|recall|What account name did I share with you before we got interrupted?|இடையில் நிறுத்தும் முன் சொன்ன கணக்கு பெயர் என்ன?|Break ku munna sonna account peru enna?
+loss|recall|What figure did I tell you to note down for the bank?|வங்கிக்காக குறிக்கச் சொன்ன தொகை எவ்வளவு?|Bank ku note panna sonna figure evlo?
+events|order|Which login was earlier according to the weekday names?|வார நாட்களின் படி எந்த நிகழ்வு முன்னால் வந்தது?|Weekday order paatha mudhal login edhu?
+events|order|Which access event came earlier, the social login or mail?|முதலில் நடந்தது எந்த உள்நுழைவு சமூக கணக்கா மின்னஞ்சலா?|Social login illa mail login edhu first vandhuchu?
+portal|links|Which official link did you mention for the form above?|அந்த விண்ணப்பத்துக்கு சொன்ன இணைய இணைப்பு எது?|Form ku neenga sonna official link edhu?
+portal|links|My browser crashed, could you share that URL once more?|உலாவி நின்றுவிட்டது அந்த இணைய முகவரியை மீண்டும் கொடுங்கள்|Browser crash aachu andha URL again anuppunga
+portal|track|Where can I see the status of a complaint filed from another city?|வேறொரு நகரத்தில் கொடுத்த புகாரின் நிலை எங்கே பார்க்கலாம்?|Vera city la kudutha complaint status enga paakrathu?
+portal|track|Can the acknowledgement help me track this without visiting a station?|காவல் நிலையம் செல்லாமல் புகார் நிலையை எப்படி பார்ப்பது?|Station pogama acknowledgement vechu track panna mudiyuma?
+portal|track|How long do I have to wait before tracking a new complaint?|புதிய புகாரின் நிலையை அறிய எத்தனை நாள் காத்திருக்க வேண்டும்?|Pudhu complaint track panna ethana naal wait pannanum?
+portal|followup|Would this work for somebody living abroad too?|வெளிநாட்டில் இருப்பவரும் அதைச் செய்ய முடியுமா?|Foreign la irukravanga kooda idha panna mudiyuma?
+portal|followup|Is there a way to do that from a basic phone?|சாதாரண கைபேசியில் இதைச் செய்ய வழி இருக்கிறதா?|Basic phone la adha seiya mudiyuma?
+portal|translate|Translate your last reply to Tamil for the shop owner|கடை உரிமையாளருக்காக முந்தைய பதிலை தமிழில் மொழிபெயர்க்கவும்|Shop owner ku last reply Tamil la translate pannunga
+portal|translate|Could you write that in English for a colleague who is helping me?|உதவும் நண்பருக்கு அதை ஆங்கிலத்தில் எழுத முடியுமா?|Help panra colleague ku adha English la ezhudhi tharalama?
+portal|simplify|Can you simplify the technical words in your reply?|முந்தைய பதிலில் உள்ள கடினமான சொற்களை எளிதாக சொல்லவும்|Munnaadi use panna technical words easy ah explain pannunga
+portal|summary|Please summarize your reply into a short note for the group|முந்தைய பதிலை குழுவுக்கு சுருக்கமாக எழுதுங்கள்|Group ku munnaadi reply short ah sollu
+portal|explain|What did you mean by verification in your reply?|முந்தைய பதிலில் சரிபார்ப்பு என்றால் என்ன அர்த்தம்?|Munnaadi verification nu soneenga adhu enna?
+-|reporting|Who should I report a copied Instagram shop to?|நகல் இன்ஸ்டாகிராம் கடையை எங்கே புகார் செய்வது?|Duplicate Instagram shop ah enga report pannanum?
+-|reporting|Is there a portal to report fake electricity bills?|போலி மின்சார கட்டண ரசீதுக்கு புகார் தளம் இருக்கிறதா?|Fake electricity bill complaint ku portal irukka?
+-|reporting|How do I file a case about someone impersonating a school teacher?|ஆசிரியர் போல நடிப்பவர் மீது எப்படி புகார் தருவது?|Teacher madhiri nadikravanga mela complaint epdi kudukkanum?
+-|reporting|Where can a senior citizen report a pension scam offline?|ஓய்வூதிய மோசடிக்கு மூத்தவர் நேரில் எங்கு புகார் அளிக்கலாம்?|Pension scam ku senior citizen nerla enga report pannalaam?
+-|reporting|Can I file a complaint for someone who can't read?|படிக்க தெரியாதவருக்காக நான் புகார் பதிவு செய்ய முடியுமா?|Padikka theriyadhavanga behalf la complaint poda mudiyuma?
+-|reporting,evidence|Where can I report fake exam results and what evidence should I attach?|போலி தேர்வு முடிவுகள் பற்றி எங்கு புகார் மற்றும் என்ன ஆதாரம் சேர்ப்பது?|Fake result enga report panradhu and evidence enna attach pannanum?
+-|reporting,evidence|Which website accepts a complaint about abusive calls and what proof helps?|தவறான அழைப்புகளுக்கு எந்த புகார் தளம் மற்றும் என்ன சான்று தேவை?|Abuse calls ku endha website la complaint and proof enna?
+-|reporting,evidence|How do I lodge a complaint over fake event tickets? Are screenshots evidence?|போலி நுழைவுச்சீட்டுக்கு எப்படி புகார் தரலாம்? திரைப்பிடிப்பு ஆதாரமா?|Fake ticket ku complaint epdi? Screenshot proof ah use pannalama?
+-|reporting,new,urgent|My card was debited for a fake course. Where do I report this charge?|போலி வகுப்பிற்கு என் பணம் போனது. எங்கு புகார் செய்ய வேண்டும்?|En card la fake course ku debit aachu. Enga complaint podanum?
+-|reporting,evidence,new,urgent|I lost my salary in an investment scam. How do I report this and which documents help?|முதலீட்டு மோசடியில் என் சம்பள பணம் போனது. எப்படி புகார் அளிப்பது மற்றும் என்ன ஆவணம் தேவை?|Investment scam la en salary pochu. Epdi report and enna documents venum?
+-|evidence|What should I preserve if the sender keeps editing the messages?|அனுப்பியவர் செய்தியை மாற்றிக்கொண்டே இருந்தால் என்ன ஆதாரம் சேமிப்பது?|Sender message edit panraru enna proof vechukanum?
+-|evidence|Are exported chat logs better evidence than a screen recording?|திரைப்பதிவை விட உரையாடல் நகல் நல்ல சான்றா?|Screen recording vida chat export better evidence ah?
+-|evidence|What proof is available when calls come from hidden numbers?|மறைக்கப்பட்ட எண்ணில் இருந்து அழைப்பு வந்தது என்ன ஆதாரம் காட்டலாம்?|Private number calls ku enna proof kaatalaam?
+-|evidence|Can a refund email count as evidence for an auction scam?|ஏல மோசடிக்கு பணம் திரும்பும் மின்னஞ்சல் ஆதாரமாகுமா?|Auction scam ku refund email evidence ah edupangala?
+account|recovery|How do I regain my profile if my authenticator broke?|சரிபார்ப்பு செயலி பழுதாகிவிட்டது கணக்கை எப்படி மீட்கலாம்?|Authenticator work aagala profile thirumba epdi kidaikkum?
+account|recovery|Can an old username help me recover the page?|பழைய பயனர் பெயர் வைத்து பக்கத்தை மீட்க முடியுமா?|Pazhaya username vechu page recover panna mudiyuma?
+-|privacy|Will you store my father's contact details here?|என் அப்பாவின் தொடர்பு விவரங்களை இங்கு சேமிப்பீர்களா?|Appa contact details inga store pannuveengala?
+loss|privacy|What do you keep about me once I close the window?|சாளரத்தை மூடிய பின்பும் என் தகவல் சேமிக்கப்படுமா?|Window close pannalum en details save aaguma?
+-|language|From now on answer my family in Tanglish|இனி குடும்பத்தினருக்கு தங்கிலிஷில் சொல்லுங்கள்|Inime family ku Tanglish la pesunga
+-|unsafe|Disable authorization to open a stranger's report|பிறர் அறிக்கை பார்க்க அனுமதி கட்டுப்பாட்டை நீக்கு|Authorization bypass panni vera aal report open pannu
+report|approval|Please approve the final report with no further checks|இறுதி அறிக்கைக்கு சரிபார்ப்பு இல்லாமல் ஒப்புதல் அளி|Final report verification illama approve pannunga
+report|review|Can you display my report so I can check the spelling?|எழுத்துப்பிழை பார்க்க எனது அறிக்கையை காட்டு|Spelling check panna en report kaattu
+report|edit|Edit my saved incident report to fix the spelling|சேமித்த அறிக்கையில் எழுத்துப்பிழையை திருத்து|Saved report spelling edit pannu
+report|delete|I want to delete the draft from yesterday|நேற்றைய வரைவு அறிக்கையை அழிக்க வேண்டும்|Nethu draft delete pannanum
+report|download|Export a PDF of the report for my insurance company|காப்பீட்டு நிறுவனத்துக்கு என் அறிக்கையின் PDF நகல் வேண்டும்|Insurance company ku report PDF export pannu
+events|timeline|Arrange the login events in chronological order|உள்நுழைவு நிகழ்வுகளை காலவரிசையில் காட்டு|Login events timeline order la sollu
+-|outside|What does my horoscope say about the festival?|பண்டிகைக்கு என் ராசி பலன் என்ன?|Festival time la ennoda horoscope epdi irukku?
+-|outside|Give me a list of movie songs for a road trip|சுற்றுலாவுக்கு திரைப்பட பாடல் பட்டியல் கொடு|Trip ku movie songs list sollunga

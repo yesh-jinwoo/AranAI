@@ -1,40 +1,40 @@
 """Read-only memory for an already authorized incident. No raw transcript in prompts."""
 
-from dataclasses import dataclass
-from datetime import date, timedelta
 import json
 import re
-from sqlalchemy import select
-from app.agent.privacy import sanitize
-from app.agent.questions import missing, QUESTIONS
-from app.agent.detector import CATEGORIES
-from app.agent.contracts import AnswerStatus
-from app.knowledge.models import Source, Section
-from app.models.domain import Message, MessageRole
-from app.llm.composition import CATALOG_ROWS, INJECTION, URL, evidence_rows, reviewed
-from app.llm.language import LOCAL
+from dataclasses import dataclass
+from datetime import date, timedelta
 
-WORDS = re.compile(r"[a-zA-Z]+|[\u0b80-\u0bff]+")
-VOCAB = set(
-    WORDS.findall(
-        (
-            " ".join(row[-1] for row in CATALOG_ROWS)
-            + " "
-            + " ".join(s for pair in LOCAL.values() for s in pair)
-            + " "
-            + "shorter summarize previous answer explain english three points instructions translate tamil tanglish "
-            + " ".join(QUESTIONS.values())
-        ).lower()
-    )
-)
+from sqlalchemy import select
+
+from app.agent.contracts import AnswerStatus
+from app.agent.detector import CATEGORIES
+from app.agent.privacy import sanitize
+from app.agent.questions import QUESTIONS, missing
+from app.knowledge.models import Section, Source
+from app.llm.composition import contains_directive, evidence_rows, reviewed
+from app.models.domain import Message, MessageRole
+
+
+def estimate(value):
+    """Heuristic for JSON context, not a tokenizer. Reserve more for non-ASCII."""
+    encoded = json.dumps(value, ensure_ascii=False)
+    ascii_count = sum(c.isascii() for c in encoded)
+    return (ascii_count + 2) // 3 + 2 * (len(encoded) - ascii_count)
 
 
 def projection(content):
-    clean = sanitize(content)[0]
-    if INJECTION.search(clean):
+    """Untrusted text only. Drop contact details, payment identifiers and links."""
+    from app.core.privacy import strip_zero_width
+    clean = sanitize(strip_zero_width(content))[0]
+    if contains_directive(clean):
         return ""
-    clean = re.sub(r"\S*[@:/]\S*|\[[^\]]+\]", " ", clean)
-    return " ".join(w for w in WORDS.findall(clean.lower()) if w in VOCAB)[:360]
+    clean = re.sub(r"(?i)(?:my name is|i am called|என் பெயர்|en peru|my address is)\s+[^.,!?\n]+", "[private]", clean)
+    clean = re.sub(r"\S*(?:@|://|www\.)\S*|\[[^\]]*\]|\b[A-Za-z]{5}\d{4}[A-Za-z]\b", " ", clean)
+    clean = re.sub(r"(?i)\b(?:otp|pin|password|cvv|token|passcode)\s*[:=]?\s*\S+|\b[\w-]{24,}\b", "[private]", clean)
+    clean = re.sub(r"\d(?:[ .-]?\d){5,}", "[number]", clean)
+    clean = re.sub(r"(?i)\b(?:account|card|reference|ref|txn|transaction|upi)\s*(?:no\.?|number|id|#)\s*[:=]?\s*\S+", "[identifier]", clean)
+    return " ".join(clean.split())[:400]
 
 
 def confirmed(ctx):
@@ -43,7 +43,7 @@ def confirmed(ctx):
         values["category"] = CATEGORIES[ctx.category]
     for key, pattern in {
         "platform": r"Instagram|Facebook|WhatsApp|Gmail|Outlook|Google Pay|PhonePe|Paytm",
-        "occurredAt": r"\d{4}-\d{2}-\d{2}",
+        "occurredAt": r"\d{4}-\d{2}-\d{2}|today|yesterday",
         "timeApprox": r"morning|afternoon|evening|night|\d{1,2}(:\d{2})?\s*(am|pm)",
     }.items():
         fact = ctx.facts.get(key)
@@ -83,6 +83,9 @@ class Memory:
 def incident_record(ctx):
     facts = confirmed(ctx)
     return {
+        "unresolved": [key for key, fact in ctx.facts.items()
+                       if key in QUESTIONS and fact.status in (AnswerStatus.UNKNOWN, AnswerStatus.INFERRED)],
+        "tentative_category": ctx.category if not ctx.category_confirmed else None,
         "confirmed": facts,
         "pending": ctx.pending_question,
         "missing": missing(ctx),
@@ -92,9 +95,9 @@ def incident_record(ctx):
 
 def bounded_record(record, budget):
     model_record = {"pending": record["pending"]}
-    for key in ("confirmed", "corrected", "missing"):
+    for key in ("confirmed", "tentative_category", "corrected", "unresolved", "missing"):
         candidate = {**model_record, key: record[key]}
-        if len(json.dumps(candidate, ensure_ascii=False).encode()) <= budget // 2:
+        if estimate(candidate) <= budget // 2:
             model_record = candidate
     return model_record
 
@@ -112,15 +115,20 @@ def load(db, item, ctx, settings):
     origin = ""
     sections = []
     budget = getattr(settings, "llm_memory_tokens", 512)
-    # UTF-8 bytes bound the number of byte-level tokens, including for Tamil.
-    # Preserve the authoritative record for the application's recall intent. Send
-    # a bounded subset to inference; reserve room for the most recent reply.
     model_record = bounded_record(record, budget)
-    budget -= len(json.dumps(model_record, ensure_ascii=False).encode()) + 16
-    # Share the budget between roles: a long last reply must not evict the
-    # question that elicited it. Keep the newest entries when space is tight.
-    per_entry = max(64, budget // max(1, len(rows)))
+    budget -= estimate(model_record) + 8
+    per_entry = min(110, max(48, budget // min(4, max(1, len(rows)))))
     for row in rows:
+        version = (row.turn_result or {}).get("incident_revision")
+        if version is not None and version != item.version:
+            continue
+        # Legacy rows lack a revision. Exclude them after corrections and
+        # never replay unverifiable record replies as a previous answer.
+        if version is None and (
+            ctx.corrected_fields
+            or (row.turn_result or {}).get("generation") == "incident_record"
+        ):
+            continue
         if (
             row.role == MessageRole.assistant
             and not previous
@@ -129,12 +137,22 @@ def load(db, item, ctx, settings):
             previous = sanitize(row.content)[0][:5000]
             origin = (row.turn_result or {}).get("generation", "")
             sections = (row.turn_result or {}).get("sections", [])[:6]
-        projected = projection(row.content.split("\n\n")[0])
+        if (row.turn_result or {}).get("artifact"):
+            continue
+        if row.role == MessageRole.assistant and row.content.startswith(("**Incident Timeline", "**Incident Report", "**Evidence Summary")):
+            continue
+        projected = projection(row.content.split("\n\n")[0])[:160]
+        # Keep room for the actual question and pending field when the
+        # assistant just emitted the fixed account-safety preamble.
+        if (row.role == MessageRole.assistant
+                and (row.turn_result or {}).get("generation") == "urgent_guidance"
+                and row.content.startswith("Use the provider’s official recovery")):
+            projected = "Account recovery safety guidance."
         if projected:
             entry = {"role": row.role.value, "text": projected}
             while entry["text"] and (
-                len(json.dumps([entry] + history, ensure_ascii=False).encode()) > budget
-                or len(json.dumps(entry, ensure_ascii=False).encode()) > per_entry
+                estimate([entry] + history) > budget
+                or estimate(entry) > per_entry
             ):
                 entry["text"] = (
                     entry["text"].rsplit(" ", 1)[0] if " " in entry["text"] else ""
@@ -151,6 +169,24 @@ def load(db, item, ctx, settings):
         [],
     )
     return Memory(history, previous, cited[:6], origin, sections, record, model_record)
+
+
+def prior_citations(db, item):
+    """Retrieve only the latest server citation identifiers, never prior prose."""
+    sections = Message.turn_result["sections"]
+    return (
+        db.scalar(
+            select(sections)
+            .where(
+                Message.incident_id == item.id,
+                Message.role == MessageRole.assistant,
+                sections.as_string().is_not(None),
+            )
+            .order_by(Message.created_at.desc(), Message.id.desc())
+            .limit(1)
+        )
+        or []
+    )
 
 
 def current_sections(db, memory, ctx, earlier_link=False):
@@ -175,3 +211,30 @@ def current_sections(db, memory, ctx, earlier_link=False):
         db.execute(stmt.where(Source.id.in_(ids), Section.topic.in_(ctx.last_topics)))
     )
     return reviewed(sorted(pairs, key=lambda p: ctx.last_topics.index(p[0].topic)))
+
+
+def prior_focus(db, item, previous, text):
+    """Only explicit callbacks may look past the last answer.
+
+    Find a single most recent focused monetary reply at the current revision.
+    Ambiguous and deleted referents must not fall back to older revisions.
+    """
+    if not re.search(
+        r"\b(?:last|previous|earlier) (?:sum|amount|figure|number)\b", text, re.I
+    ):
+        return previous
+    result = Message.turn_result
+    stmt = (
+        select(result)
+        .where(
+            Message.incident_id == item.id,
+            Message.role == MessageRole.assistant,
+            result["incident_revision"].as_integer() == item.version,
+            result["focus"]
+            .as_string()
+            .in_(("financialLoss", "transaction", "receipt", "")),
+        )
+        .order_by(Message.created_at.desc(), Message.id.desc())
+        .limit(1)
+    )
+    return db.scalar(stmt) or previous

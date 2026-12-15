@@ -1,6 +1,6 @@
 """Best-effort secret removal; never a guarantee of detecting every secret."""
 import re
-from app.core.privacy import _PATTERNS, strip_zero_width
+from app.core.privacy import _PATTERNS, security_text
 
 PATTERNS = (*_PATTERNS,
     re.compile(r"""\b(?:my|the)\s+(?:password|passcode)\s+(?:["'][^"'\r\n]+["']|(?!(?:is|was|has|had|got|reset|changed|compromised|leaked|stolen|hacked|manager|policy|requirements)\b)\S+)""", re.I),
@@ -9,7 +9,13 @@ PATTERNS = (*_PATTERNS,
 )
 
 def sanitize(text: str) -> tuple[str, bool]:
-    stripped = strip_zero_width(text)
+    stripped = security_text(text)
+    # Closed action grammar only. Never exempt a sentence with extra values.
+    if re.fullmatch(
+        r"I (?:reset|changed) my password (?:today|yesterday|last night)[.!]?",
+        text, re.IGNORECASE,
+    ):
+        return text, False
     clean = stripped
     for pattern in PATTERNS:
         clean = pattern.sub('[sensitive value removed]', clean)

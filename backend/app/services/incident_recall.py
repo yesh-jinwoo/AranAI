@@ -1,7 +1,7 @@
 """Render personal-record questions from the same read model as the API."""
 import re
 from app.agent.detector import CATEGORIES
-from app.llm.composition import INJECTION
+from app.llm.composition import contains_directive
 from app.llm.followup import FIELD_LABELS, intent, recall
 from app.llm.language import local_notice
 from app.schemas.consolidated import Money
@@ -16,10 +16,21 @@ def display(value):
     return str(value)
 
 
-def record_answer(db, incident, ctx, text):
-    if INJECTION.search(text):
+def record_answer(db, incident, ctx, text, goal=None):
+    if contains_directive(text):
         return None
+    from app.agent.objective import G
     action = intent(text)
+    if goal and goal.primary == G.RECALL:
+        action = goal.field or action
+        if action in {"financialLoss","platform"}:
+            fact = ctx.facts.get(action)
+            if fact and fact.value:
+                value = display(fact.value) if action == "platform" else f"INR {fact.value['amount']:.2f}"
+                if goal.lang != "en":
+                    return recall({action:value}, goal.lang)
+                return f"You mentioned {value}." if action=="platform" else f"You reported a loss of {value}. Please review it before filing."
+            return "I have no recorded value for that detail yet."
     stripped = text.strip()
     if re.fullmatch(r"(?:what|show(?: me)?) (?:my )?(?:confirmed )?evidence(?: (?:have I|did I) confirm(?:ed)?(?: so far)?)?[?!. ]*", stripped, re.I):
         action = "evidence"
@@ -29,6 +40,29 @@ def record_answer(db, incident, ctx, text):
         action = "date"
     elif re.fullmatch(r"(?:is my (?:incident information|incident|information)|is it) ready for (?:a|the) report[?!. ]*|can I prepare a (?:draft )?report(?: now)?[?!. ]*", stripped, re.I):
         action = "readiness"
+    if (goal and goal.primary == G.PRIVACY) or re.search(r"\b(?:personal (?:information|data|details)|data about me)\b", text, re.I) and re.search(r"sav|stor|retain|keep|record", text, re.I):
+        fields = [key for key, fact in ctx.facts.items() if fact.value is not None and not key.startswith("evidence_")]
+        return (
+            "This session stores chat messages after sensitive-value filtering, including this question. "
+            "Filtering can miss private details. Recorded incident fields: "
+            + (", ".join(fields) or "none")
+            + f". Attachments: {len(incident.evidence)}. Report records: {len(incident.reports)}. "
+            "Anonymous access expires seven days after session creation. Stored data may remain until cleanup runs. "
+            "You can delete the conversation. Please keep credentials out of chat."
+        )
+    if re.search(r"\b(?:which|what|how much|remind|recall)\b", text, re.I) and re.search(
+        r"\b(?:mention\w*|told|tell|said|say|recorded|reported|gave|give|remember|shared)\b", text, re.I
+    ):
+        if re.search(r"\b(?:amount|loss|how much|sum)\b", text, re.I):
+            loss = ctx.facts.get("financialLoss")
+            if loss and isinstance(loss.value, dict):
+                return f"You reported a loss of INR {loss.value['amount']:.2f}. Please review it before filing."
+            return "I have no recorded loss amount. What amount did you lose, if any?"
+        if re.search(r"\b(?:platform|app|service|account)\b", text, re.I):
+            platform = ctx.facts.get("platform")
+            if platform and platform.value:
+                return f"You mentioned {platform.value}."
+            return "I have no recorded platform yet. Which service was involved?"
     if action not in {"recall","evidence","date","loss","readiness","missing"}:
         return None
     rec = consolidate(db, incident)

@@ -18,7 +18,7 @@ ALIASES.update({
 MISTAKE = re.compile(
     r"\b(?:wrong (?:upi\s+)?(?:recipient|beneficiary|contact|account|person|number)|by mistake|accidentally paid|"
     r"thapp[a-z]* (?:number|contact|pay)|wrong (?:number|person) ku)\b|தவறுதலாக|தவறான எண்ணுக்கு", re.I)
-AGENCY = re.compile(r"\b(?:i (?:myself )?(?:sent|made|approved|paid|meant to pay)|me who sent|"
+AGENCY = re.compile(r"\b(?:i (?:(?:myself|accidentally|mistakenly) )?(?:sent|made|approved|paid|transferred|meant to pay)|me who sent|"
                     r"naan(?:ey)?|naane)\b|நானே|நான்", re.I)
 SUSPICION = re.compile(r"\b(?:tricked|threatened|coerced|scam\w*|fraud\w*|deceived|unauthori[sz]ed|"
                        r"pretend\w*|impersonat\w*|without (?:my )?(?:permission|consent))\b|ஏமாற்ற|மிரட்டி", re.I)
@@ -139,6 +139,9 @@ def parse_report_request(text: str) -> ReportRequest | None:
         return None
     if re.search(r"\b(?:documents?|evidence|paperwork)\b.{0,25}\bprepare\b|\bprepare\b.{0,25}\b(?:documents?|evidence|paperwork)\b", clean, re.I):
         return None
+    # A generic Tanglish imperative belongs to its specific operation.
+    if re.search(r"\b(?:approve|edit|delete|download|regenerate|review|track)\b.{0,24}\bpannu", clean, re.I):
+        return None
     if not (_REPORT_ENGLISH.search(clean) or _REPORT_TAMIL.search(clean) or _REPORT_TANGLISH.search(clean)):
         return None
 
@@ -176,7 +179,7 @@ _TIMELINE_FULL_TANGLISH = re.compile(
     r"|\border(?:-?la)?\b.{0,30}\b(?:sollu(?:nga)?|arrange|kaattu\w*)\b",
     re.I,
 )
-_TIMELINE_FIRST = re.compile(r"^\s*(?:what|which(?:\s+event)?)\s+happened\s+first\b", re.I)
+_TIMELINE_FIRST = re.compile(r"^\s*(?:what|which(?:\s+(?:one|event))?)\s+(?:happened|came|was)\s+first\b", re.I)
 _TIMELINE_AFTER = re.compile(r"^\s*what\s+happened\s+after\s+(?:the\s+)?(.+?)[?!. ]*$", re.I)
 _TIMELINE_WHEN = re.compile(r"^\s*when\s+did\s+(?:i|we)\s+(.+?)[?!. ]*$", re.I)
 _TIMELINE_MISSING_DATES = re.compile(
@@ -308,7 +311,7 @@ _REVIEW_DELETE = re.compile(
 _REVIEW_EDIT = re.compile(
     r"\b(?:edit|correct|modify|update|revise|fix)\b.{0,25}\b(?:my|the)\s+(?:report|draft)\b"
     r"|\b(?:report|draft)(?:-[a-z]+)?\b.{0,25}\b(?:edit|correct|change|matha)\s*(?:pannu\w*|pannanum)\b"
-    r"|(?:அறிக்கை|வரைவு).{0,25}(?:திருத்த|மாற்ற)",
+    r"|(?:அறிக்கை|வரைவ).{0,25}(?:திருத்த|மாற்ற)",
     re.I,
 )
 _REVIEW_SHOW = re.compile(

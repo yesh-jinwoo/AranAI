@@ -9,7 +9,7 @@ FIELDS = ['category', 'description', 'occurredAt', 'timeApprox', 'platform', 'su
 
 def utc_iso(value):
     # SQLite drops the timezone on read; all stored timestamps are UTC.
-    return value.replace(tzinfo=UTC).isoformat() if value.tzinfo is None else value.isoformat()
+    return value.replace(tzinfo=UTC).isoformat() if value.tzinfo is None else value.astimezone(UTC).isoformat()
 
 def represent(incident):
     ctx = restore(incident.conversation_context or {})

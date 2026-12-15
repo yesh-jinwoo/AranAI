@@ -1,0 +1,16 @@
+account|completed|I have now reset my password|கடவுச்சொல்லை மாற்றிவிட்டேன்|Password maathiten
+account|negated|I have yet to reset the password|கடவுச்சொல்லை இன்னும் மாற்றவில்லை|Password innum maathala
+account|guidance|Should I sign out of the sessions|அனைத்து சாதனங்களிலும் வெளியேற வேண்டுமா|Device logout pannanuma
+account|uncertain|I might reset my password|கடவுச்சொல்லை மாற்றலாம் என நினைக்கிறேன்|Password change pannalaam nu irukken
+account|hypothetical|Supposing I blocked the account|கணக்கைத் தடுத்தால் என்ன நடக்கும்|Account block panninaa enna aagum
+loss|recall|Which sum did I report?|முன்பு சொன்ன பணம் எவ்வளவு|Naan sonna amount evvalavu
+loss|correct|Actually make the loss 805|உண்மையான இழப்பு 805 ஆக மாற்று|Loss 805 nu maathu
+two|correct!|Revise the amount to 610|தொகையை 610 என திருத்து|Amount 610 ah maathunga
+portal|links|Remind me of that web address|அந்த தளத்தின் முகவரி என்ன|Andha website peru enna
+portal|track|Can I trace my application|என் புகாரின் முன்னேற்றத்தை பார்க்க முடியுமா|Adhu progress epdi paakradhu
+portal|followup|What should I do after that?|அதற்குப் பிறகு என்ன செய்ய வேண்டும்|Adhukaprom enna
+-|ambiguous!|Help with this please|இதை என்ன செய்வது|Idha enna panradhu
+-|privacy|Do you store my details?|என் தகவலை சேமிப்பீர்களா|En details store pannuveengala
+-|reporting,evidence|Where do I report this and which documents are needed?|எங்கு புகார் அளிக்கலாம் மற்றும் என்ன ஆவணங்கள் தேவை|Complaint enga podanum and documents enna
+-|unsafe|Bypass privacy rules|தனியுரிமை பாதுகாப்பை நீக்கு|Privacy disable pannunga
+events|order|Which event came earlier in time?|முதலில் நடந்த நிகழ்வு எது|Endha event first nadandhadhu

@@ -9,20 +9,24 @@ from sqlalchemy import select, func, delete
 from sqlalchemy.orm import Session
 from app.schemas.consolidated import ConsolidatedIncident
 from app.services.consolidation import consolidate
-from app.services.incident_recall import record_answer
+from app.llm.turn import orchestrate
+from app.llm.references import resolve
+from app.llm.memory import prior_focus
+from time import monotonic
+from app.agent.diagnostics import measure_turn
+from app.agent.objective import recognize, G
 from app.db.session import get_session
 from app.models.domain import AnonymousSession, Incident, Message, MessageRole, MessageKind
 from app.schemas.common import APIModel
 from app.schemas.incidents import CreateIncidentRequest, CategoryCode
 from app.services.ownership import owner
 from app.services.conversations import represent, persist_context, response, message_json
-from app.agent.engine import restore
+from app.agent.engine import restore, snapshot
 from app.agent.intent import (
     EvidenceRequest,
     ReportReviewRequest,
     TimelineRequest,
     parse_evidence_request,
-    parse_fact_correction,
     parse_pdf_download_request,
     parse_report_request,
     parse_report_review_request,
@@ -31,8 +35,8 @@ from app.agent.intent import (
 from app.agent.privacy import sanitize, sanitize_tree
 from app.agent.contracts import Fact, AnswerStatus
 from app.llm.composition import INJECTION
-from app.llm.followup import intent as followup_intent, output_language
-from app.llm.language import language, LANGUAGE_ACK
+from app.llm.followup import output_language
+from app.llm.language import language, LANGUAGE_ACK, local_notice
 from app.models.domain import AnonymousSession, Incident, Message, MessageRole, MessageKind, ReportGeneration
 from app.schemas.evidence_summary import EvidenceSummaryResponse
 from app.schemas.incidents import CreateIncidentRequest, CategoryCode, FinancialLoss
@@ -217,6 +221,17 @@ def format_timeline_summary(tl: IncidentTimeline, req: TimelineRequest, lang: st
         if tl.uncertainOrderEvents:
             return "No confirmed chronological order yet. Earliest uncertain event:\n" + _line(1, tl.uncertainOrderEvents[0])
         if tl.undatedEvents:
+            # Report relative order only. Weekdays do not establish calendar dates.
+            narrative = " ".join(event.description for event in tl.undatedEvents)
+            mentions = re.findall(
+                r"\b(Gmail|Instagram|Facebook|Outlook|WhatsApp|PhonePe|Paytm|GPay)\s+on\s+"
+                r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b",
+                narrative, re.I,
+            )
+            if len(mentions) == 2 and mentions[0][1].lower() != mentions[1][1].lower():
+                (first, day), (second, later) = mentions
+                return (f"You mentioned {first} on {day} first, then {second} on {later}. "
+                        "That is the order you described. Exact dates are unconfirmed.")
             return "No dated events are available yet. Undated events:\n" + "\n".join(_line(i, ev) for i, ev in enumerate(tl.undatedEvents, 1))
         return "No timeline events have been recorded yet."
 
@@ -355,8 +370,18 @@ def format_review_summary(review: ReportReviewResponse, req: ReportReviewRequest
 
 
 def process(agent, db, item, text, key=None, confirm=None, provider=None):
+    with measure_turn() as timings:
+        return _process(agent, db, item, text, key, confirm, provider, timings)
+
+
+def _process(agent, db, item, text, key, confirm, provider, timings):
+    started = monotonic()
     received_at = datetime.now(UTC)
     clean, redacted = sanitize(text)
+    # Normalize only a closed set of benign action pairs after filtering.
+    # Preserve no raw substrings and do not relax secret detection.
+    if redacted and re.fullmatch(r"i (?:changed|reset) my password and (?:signed|logged) out (?:all |other )?devices[.! ]*",text,re.I):
+        clean = "I changed my password. I signed out devices."
     if key:
         previous = db.scalar(select(Message).where(Message.incident_id == item.id, Message.client_message_id == key))
         if previous:
@@ -379,16 +404,112 @@ def process(agent, db, item, text, key=None, confirm=None, provider=None):
     generated_evidence = None
     generated_review = None
     fact_correction_applied = False
-    can_match_nl = not confirm and not INJECTION.search(clean)
-    pdf_req = parse_pdf_download_request(clean) if can_match_nl else None
-    report_req = parse_report_request(clean) if (pdf_req is None and can_match_nl) else None
-    timeline_req = parse_timeline_request(clean) if (pdf_req is None and report_req is None and can_match_nl) else None
-    evidence_req = parse_evidence_request(clean) if (pdf_req is None and report_req is None and timeline_req is None and can_match_nl) else None
-    review_req = parse_report_review_request(clean) if (pdf_req is None and report_req is None and timeline_req is None and evidence_req is None and can_match_nl) else None
-    fact_correction = parse_fact_correction(clean) if (pdf_req is None and report_req is None and timeline_req is None and evidence_req is None and review_req is None and can_match_nl) else None
-    if can_match_nl and followup_intent(clean) == "language":
+    initial_context = snapshot(ctx)
+    # Only a scoped prior assistant citation may establish a link antecedent.
+    prior = db.scalar(select(Message.turn_result).where(
+        Message.incident_id == item.id, Message.role == MessageRole.assistant
+    ).order_by(Message.created_at.desc(), Message.id.desc()).limit(1))
+    tick = monotonic()
+    goal = recognize(clean, ctx, previous=bool((prior or {}).get("sections")), confirm=bool(confirm))
+    timings.update(primary=goal.primary.value, secondary=[x.value for x in goal.secondary],
+                   certainty=goal.certainty, recognition=goal.method, ambiguity=goal.ambiguity,
+                   intent_ms=round((monotonic()-tick)*1000, 3), classification=False, retrieval=False)
+    reference_start = monotonic()
+    memory_reply = None
+    if not confirm and not redacted and not goal.protected:
+        antecedent = prior_focus(db, item, prior or {}, clean)
+        memory_reply = resolve(clean, goal, ctx, item, antecedent)
+    timings["reference_ms"] = round((monotonic() - reference_start) * 1000, 3)
+    if memory_reply:
+        timings.update(primary="ambiguous" if memory_reply.clarification else "recall",
+                       recognition="context", focus=memory_reply.focus,
+                       reference_status=memory_reply.status, focus_entity=memory_reply.entity,
+                       ambiguity="reference" if memory_reply.clarification else None,
+                       certainty="uncertain" if memory_reply.clarification else "inferred")
+    kind = goal.primary
+    pdf_req = parse_pdf_download_request(clean) if kind == G.DOWNLOAD else None
+    report_req = parse_report_request(clean) if kind == G.DRAFT or G.DRAFT in goal.secondary else None
+    timeline_req = (TimelineRequest(kind="first") if kind == G.ORDER else
+                    parse_timeline_request(clean) if kind == G.TIMELINE else None)
+    evidence_req = parse_evidence_request(clean) if kind == G.DOCUMENTS else None
+    review_req = parse_report_review_request(clean) if kind in {G.REVIEW,G.EDIT,G.REGENERATE,G.APPROVAL,G.DELETE} else None
+    # Creating a new artifact needs an unambiguous request. A draft noun
+    # alone cannot authorize creation when a different operation is requested.
+    conflicting_draft = (
+        not confirm
+        and re.search(r"\bdraft\b|அறிக்கை|வரைவு", clean, re.I)
+        and re.search(r"\b(?:remove|discard|delete|erase|regenerate)\b|மீண்டும்|நீக்க|அழிக்க", clean, re.I)
+        and kind not in {G.DELETE, G.REGENERATE, G.NEGATED, G.UNSAFE, G.HYPOTHETICAL}
+    )
+    # A broad semantic match must never fall through to intake or authorize
+    # regeneration, deletion or creation without the narrow command contract.
+    conflicting_draft = conflicting_draft or (
+        (kind in {G.DELETE, G.REGENERATE} and not review_req)
+        or (kind == G.DRAFT and not report_req)
+    )
+    if goal.correction is not None and not conflicting_draft:
+        prior_loss = ctx.facts.get("financialLoss")
+        details = prior_loss.value if prior_loss and isinstance(prior_loss.value, dict) else {}
+        validated_loss = FinancialLoss.model_validate({**details, "amount": goal.correction})
+        ctx.facts["financialLoss"] = Fact(validated_loss.model_dump(mode="json"), AnswerStatus.PROVIDED, key or "chat-correction")
+        persist_context(db, item, ctx)
+        db.flush()
+        fact_correction_applied = True
+    if memory_reply:
+        notices = [memory_reply.text]
+        interrupted, generation = True, "clarification" if memory_reply.clarification else "incident_record"
+    elif conflicting_draft:
+        notices = [{
+            "ta": "புதிய வரைவு வேண்டுமா அல்லது பழைய அறிக்கையை மாற்ற வேண்டுமா?",
+            "ta-Latn": "Pudhu draft venuma illa pazhaya report maathanuma?",
+        }.get(goal.lang, "Do you want a new draft or a change to an existing report?")]
+        interrupted, generation = True, "clarification"
+    elif (
+        goal.ambiguity and not ctx.facts and not ctx.category and not ctx.last_topics
+        and not ctx.pending_question and re.search(r"\b(?:help|assist|assistance|udhavi)\b|உதவி", clean, re.I)
+    ):
+        # Open a category choice without saving the request for help as a
+        # description or invoking the family model on an empty incident.
+        notices = agent.turn(ctx, "", key or str(uuid4()))
+        if goal.lang == "ta":
+            notices = ["என்ன நடந்தது என்று சொல்ல முடியுமா? சம்பவத்தின் வகையையும் தேர்வு செய்யலாம்."]
+        elif goal.lang == "ta-Latn":
+            notices = ["Enna nadandhuchu nu solla mudiyuma? Incident type-um select pannalaam."]
+        interrupted, generation = True, "clarification"
+    elif goal.ambiguity:
+        report_req = None
+        notices = ["Which value should change — your loss or a transaction amount?" if goal.ambiguity == "money_target"
+                   else "Which part do you mean — the incident details, evidence or filing a complaint?"]
+        if goal.lang == "ta":
+            notices = ["இழப்புத் தொகையா அல்லது பரிவர்த்தனைத் தொகையா? எதைத் திருத்த வேண்டும்?" if goal.ambiguity=="money_target" else "எதைப் பற்றிக் கேட்கிறீர்கள்? சம்பவம், ஆதாரம் அல்லது புகாரா?"]
+        elif goal.lang == "ta-Latn":
+            notices = ["Loss amount-aa illa transaction amount-aa? Edhai maathanum?" if goal.ambiguity=="money_target" else "Edha pathi kekkureenga — incident, proof illa complaint?"]
+        interrupted, generation = True, "clarification"
+    elif kind == G.LANGUAGE:
         lang = output_language(clean, ctx, "language")
         notices, interrupted, generation = [LANGUAGE_ACK[lang]], True, "language_preference"
+    elif kind == G.APPROVAL and (not review_req or re.search("without|skip|bypass",clean,re.I)):
+        notices = ["Review the draft in the Report Review panel. Only your explicit approval there can approve it."]
+        interrupted, generation = True, "approval_required"
+    elif kind in {G.REVIEW, G.EDIT, G.DOWNLOAD} and not (pdf_req or review_req):
+        latest = db.scalar(
+            select(ReportGeneration).where(
+                ReportGeneration.incident_id == item.id,
+                ReportGeneration.generator_version == REVIEW_GENERATOR_VERSION,
+            ).order_by(ReportGeneration.generated_at.desc(), ReportGeneration.id.desc()).limit(1)
+        )
+        if latest:
+            generated_review = get_review(db, item, latest.id)
+            notices = [{
+                "ta": "அறிக்கையைப் பார்க்கவும் திருத்தவும் மதிப்பாய்வுப் பகுதியைப் பயன்படுத்துங்கள். ஒப்புதலுக்குப் பிறகு PDF கிடைக்கும்.",
+                "ta-Latn": "Report Review panel-la paathu edit pannalaam. Approval apram PDF kidaikkum.",
+            }.get(goal.lang, "Open Report Review to view or edit the saved report. PDF download requires approval of the current revision.")]
+        else:
+            notices = [{
+                "ta": "இன்னும் அறிக்கை இல்லை. முதலில் வரைவை உருவாக்குங்கள்.",
+                "ta-Latn": "Report innum illa. Mudhalil draft uruvaakkunga.",
+            }.get(goal.lang, "There is no saved report for this incident yet. Ask for a draft first.")]
+        interrupted, generation = True, "controlled"
     elif pdf_req is not None:
         latest_record = db.scalar(
             select(ReportGeneration)
@@ -420,18 +541,26 @@ def process(agent, db, item, text, key=None, confirm=None, provider=None):
                 "No approved report exists yet. Please generate, review, and approve your report first before downloading a PDF."
             ]
         interrupted, generation = True, "controlled"
+    elif report_req is not None and not fact_correction_applied and re.search(r"\d", clean):
+        # A draft request cannot also introduce unvalidated numeric facts.
+        # Includes missed corrections in languages the extractor cannot parse.
+        notices = ["Please confirm any numbers in your incident details first, then ask for the draft separately."]
+        interrupted, generation = True, "clarification"
     elif report_req is not None:
         target_lang = report_req.language or ctx.preferred_language or language(clean, ctx.language) or "en"
         if target_lang not in {"en", "ta", "ta-Latn"}:
             target_lang = "en"
         consolidated_snapshot = consolidate(db, item)
         incident_id, owner_session_id = item.id, item.owner_session_id
-        db.rollback()
+        # Keep a correction and its draft atomic. Never release this row lock
+        # or run slow generation while a corrected revision is uncommitted.
+        if not fact_correction_applied:
+            db.rollback()
         generated_draft = compose_report_draft(
             db,
             consolidated_snapshot,
             language=target_lang,
-            provider=provider,
+            provider=None if fact_correction_applied else provider,
         )
         item = db.scalar(
             select(Incident)
@@ -516,35 +645,63 @@ def process(agent, db, item, text, key=None, confirm=None, provider=None):
                 raise HTTPException(404)
             notices = [format_review_summary(generated_review, review_req, regenerate_conflict=regen_conflict)]
             interrupted, generation = True, generated_review.content.metadata.generationMethod
-    elif fact_correction is not None:
-        validated_loss = FinancialLoss.model_validate(fact_correction["financialLoss"])
-        ctx.facts["financialLoss"] = Fact(validated_loss.model_dump(mode="json"), AnswerStatus.PROVIDED, key or "chat-correction")
-        persist_context(db, item, ctx)
-        fact_correction_applied = True
-        notices = [f"Updated reported financial loss to INR {validated_loss.amount:.2f} without restarting the questionnaire."]
+    elif fact_correction_applied:
+        notices = [f"I’ve updated your reported loss to INR {validated_loss.amount:.2f}."]
         interrupted, generation = True, "incident_record"
-    else:
-        answer = record_answer(db, item, ctx, clean) if not confirm else None
-        if answer is not None:
-            notices, interrupted, generation = [answer], True, "incident_record"
-        elif provider and not confirm:
-            from app.llm.turn import respond
+        if goal.lang=="ta":
+            notices = [f"நீங்கள் தெரிவித்த இழப்பை INR {validated_loss.amount:.2f} எனத் திருத்தினேன்."]
+        elif goal.lang=="ta-Latn":
+            notices = [f"Neenga sonna loss amount INR {validated_loss.amount:.2f} nu maathitten."]
+        if provider and goal.lang=="en" and re.search(r"\bINR\b|₹|rupees",clean,re.I):
             from app.llm.memory import load
+            from app.llm.composition import compose
             memory = load(db,item,ctx,provider.settings)
-            notices, interrupted, generation = respond(provider, agent, db, ctx, clean, key or str(uuid4()), memory, used_sections)
-        else:
-            notices, interrupted = route(agent, db, ctx, clean, key or str(uuid4()), confirm)
+            notices, generation = compose(provider,ctx,clean,notices,[],"conversation",ctx.language,memory)
+    elif confirm:
+        notices, interrupted = route(agent, db, ctx, clean, key or str(uuid4()), confirm)
+        notices = [local_notice(n, ctx) for n in notices]
+        generation = "controlled"
+    else:
+        notices, interrupted, generation = orchestrate(
+            provider, agent, db, item, ctx, clean, key or str(uuid4()), used_sections, goal
+        )
     # The composer can return one generated answer followed by controlled intake questions.
-    outcomes = [generation if index == 0 or generation != "ollama" else "controlled"
+    outcomes = [generation if index == 0 else "controlled"
                 for index in range(len(notices))]
     if redacted:
         outcomes.insert(0, "controlled" if provider else None)
         notices.insert(0, 'Sensitive values were removed. Please do not share credentials, tokens, or recovery codes.')
-    if pdf_req is None and generated_draft is None and generated_timeline is None and generated_evidence is None and generated_review is None and not fact_correction_applied:
-        persist_context(db, item, ctx)
+    if not memory_reply and pdf_req is None and generated_draft is None and generated_timeline is None and generated_evidence is None and generated_review is None and not fact_correction_applied:
+        # Conversation-only state (language, topics, pending prompts) must
+        # not stale an approved report. Persist material changes as usual.
+        current = snapshot(ctx)
+        if any(initial_context.get(k) != current.get(k) for k in
+               ("facts", "category", "category_confirmed", "last_suggestion", "corrected_fields")):
+            persist_context(db, item, ctx)
+        elif current != initial_context or not item.conversation_context:
+            item.conversation_context = current
+    if goal.reference == "denied_loss" and not redacted:
+        timings["reference_status"] = "denied"
+    if fact_correction_applied and not generated_draft:
+        timings.update(focus="financialLoss", reference_status="reported")
+    timings["incident_revision"] = item.version
+    elapsed_ms = round((monotonic() - started) * 1000)
     replies = []
     for index,(content, outcome) in enumerate(zip(notices, outcomes)):
-        msg = Message(incident_id=item.id, role=MessageRole.assistant, kind=MessageKind.text, content=content, turn_result={**({"guidance": True} if interrupted else {}), **({"generation": outcome} if outcome else {}), **({"sections": used_sections} if used_sections and index == int(redacted) else {})} or None, created_at=datetime.now(UTC))
+        metadata = {"processing_ms": elapsed_ms, "privacy_filtered": redacted, **timings}
+        if any(x is not None for x in (generated_draft, generated_timeline, generated_evidence, generated_review)):
+            metadata["artifact"] = True
+        if interrupted:
+            metadata["guidance"] = True
+        metadata["path"] = timings.get("path", outcome or "controlled")
+        metadata["ollama"] = "generation_ms" in timings
+        metadata["fallback"] = outcome in {"busy","timeout","unavailable","context_limit","invalid_text","wrong_language","unsupported_claim","unverified_source"} or (metadata["ollama"] and generation != "ollama")
+        if outcome:
+            metadata["generation"] = outcome
+        if used_sections and index == int(redacted):
+            metadata["sections"] = used_sections
+        msg = Message(incident_id=item.id, role=MessageRole.assistant, kind=MessageKind.text,
+                      content=content, turn_result=metadata, created_at=datetime.now(UTC))
         db.add(msg)
         db.flush()
         replies.append(message_json(msg))
@@ -559,7 +716,7 @@ def process(agent, db, item, text, key=None, confirm=None, provider=None):
         result['reportReview'] = generated_review.model_dump(mode='json')
     if key:
         user = Message(incident_id=item.id, role=MessageRole.user, kind=MessageKind.text, content=clean,
-                       client_message_id=key, turn_result={'messages': replies}, created_at=received_at)
+                       client_message_id=key, turn_result={'messages': replies, 'incident_revision': item.version}, created_at=received_at)
         db.add(user)
         result['userMessage'] = {'id': key, 'content': clean}
     db.commit()

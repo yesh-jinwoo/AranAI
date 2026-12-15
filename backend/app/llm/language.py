@@ -8,15 +8,34 @@ LANGUAGE_ACK = {
 }
 
 
+# A one-turn language request is distinct from a persistent preference.
+def requested_language(text):
+    if re.search(r"\btamil in english(?: letters| script)?\b", text, re.I):
+        return "ta-Latn"
+    target = re.search(
+        r"\b(?:in|into|use|speak|prefer|switch to)\s+(english|tamil|th?anglish)\b"
+        r"|\b(english|tamil|th?anglish)[ -](?:la|le)\b|தமிழில்|ஆங்கிலத்தில்|தங்கிலிஷில்",
+        text, re.I,
+    )
+    if target:
+        name = (target[1] or target[2] or target[0]).casefold()
+        if name in {"english", "ஆங்கிலத்தில்"}:
+            return "en"
+        return "ta" if name in {"tamil", "தமிழில்"} else "ta-Latn"
+    return None
+
+
 def language(text, previous="en"):
+    if target := requested_language(text):
+        return target
     if re.search(r"in English|ஆங்கிலத்தில்", text, re.I):
         return "en"
-    if re.search(r"tanglish|thanglish|tamil in english", text, re.I):
+    if re.search(r"தங்கிலி|tanglish|thanglish|tamil in english", text, re.I):
         return "ta-Latn"
     if re.search(r"[\u0b80-\u0bff]|in tamil", text, re.I):
         return "ta"
     if re.search(
-        r"\b(epdi|eppadi|pugaar|pukar|enga|enna|panradhu|pannanum|aatharam|sollu|sollunga|vanakkam|vanakam)\b",
+        r"\b(izhakkalai?|evlo|evvalavu|evalo|evvalo|edhu|endha|sonna|sonnen|enoda|ennoda|izhappu|nashtam|thogai|thethi|neram|pannunga|nethu|netru|innaiku|indru|kaalai|maalai|roobai|izhandhen|izhanthen|marubadi|thirumba|adhu|adha|naan|maathunga|mathunga|panniten|pannala|epdi|eppadi|pugaar|pukar|enga|enna|panradhu|pannanum|aatharam|sollu|sollunga|vanakkam|vanakam)\b",
         text,
         re.I,
     ):
@@ -148,7 +167,10 @@ QUESTIONS_LOCAL = {
     ),
 }
 NOTICE_LOCAL = {
-    "Contact your bank": LOCAL["bank"],
+    "Contact your bank": (
+        LOCAL["bank"][0] + " OTP, PIN அல்லது கடவுச்சொல்லைப் பகிர வேண்டாம். அறிக்கைக்காகக் காத்திருக்க வேண்டாம்.",
+        LOCAL["bank"][1] + " OTP, PIN, password share pannaadheenga. Report-ku kaathirukkaadheenga.",
+    ),
     "If you face immediate danger": (
         "உடனடி ஆபத்து இருந்தால் உள்ளூர் அவசர உதவியை நாடுங்கள். மிரட்டல் செய்திகளைப் பாதுகாக்கவும்.",
         "Udanadi aabathu irundha local emergency udhaviya naadunga. Mirattal messages-ai paadhugaanga.",

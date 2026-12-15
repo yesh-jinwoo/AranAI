@@ -105,3 +105,21 @@ describe('Privacy and Sensitive Data Protection', () => {
     expect(descRow?.value).toContain('[card number removed]');
   });
 });
+
+describe('Phase 7.7 multilingual privacy', () => {
+  it.each([
+    ["My password is 'Amber Synthetic Canary'", 'Canary'],
+    ['ஓடிபி எண்: 6 0 4 2 9 1', '9 1'],
+    ['Ennoda PIN vanthu: 6 0 4 2', '4 2'],
+    ['ＯＴＰ：６０４２９１', '604291'],
+    ['என் கடவுச்சொல்: TestCanary77', 'TestCanary77'],
+  ])('blocks synthetic credential case %#', (sample, marker) => {
+    expect(detectSensitiveInput(sample)).not.toBeNull();
+    expect(redactSensitive(sample).normalize('NFKC')).not.toContain(marker);
+  });
+  it('preserves ordinary reported amounts', () => {
+    const statement = 'நேற்று ₹670 இழந்தேன்.';
+    expect(detectSensitiveInput(statement)).toBeNull();
+    expect(redactSensitive(statement)).toBe(statement);
+  });
+});

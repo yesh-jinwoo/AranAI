@@ -10,7 +10,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.agent.privacy import sanitize
-from app.llm.composition import INJECTION, LINK, Provider, URL
+from app.core.privacy import security_text
+from app.documents.fields import normalized
+from app.llm.composition import Provider, unsafe_prose
 from app.llm.provider import GenerationError
 from app.models.domain import Evidence, EvidenceScanStatus, Incident
 from app.schemas.consolidated import AttachmentFacts, ConsolidatedIncident, Money
@@ -176,6 +178,49 @@ def _deterministic_item_description(
     }[lang][:1200]
 
 
+def _model_fields(item: AttachmentFacts) -> list[dict[str, str]]:
+    """Only revalidated typed fields. Never send identifiers or raw OCR prose."""
+    fields = []
+    for rv in item.confirmed:
+        if rv.key not in {"date", "time", "method", "platform", "status", "amount"}:
+            continue
+        if isinstance(rv.value, Money) != (rv.key == "amount"):
+            continue
+        raw = rv.value.amount if isinstance(rv.value, Money) else rv.value
+        try:
+            value = normalized(rv.key, raw)
+        except (ArithmeticError, ValueError):
+            continue
+        fields.append({"key": rv.key, "value": f"INR {value}" if rv.key == "amount" else value})
+        if len(fields) == 6:
+            break
+    return fields
+
+
+def _grounded_description(desc, ref_code, fields):
+    if unsafe_prose(desc):
+        return False
+    clean = security_text(desc)
+    if re.search(
+        r"\b(?:authentic|genuine|certified|verified|forged|usd|eur|gbp|dollars?|euros?)\b|[$€£]",
+        clean, re.I,
+    ):
+        return False
+    # Check reference identity separately so its digits cannot authorize a sum.
+    rest = re.sub(rf"\b{re.escape(ref_code)}\b", "", clean)
+    if re.search(r"\bEVID\b", rest, re.I):
+        return False
+    # Match whole typed values, including dates and times, before checking
+    # for residual digits. An amount must retain its original INR unit.
+    for row in sorted(fields, key=lambda f: len(f["value"]), reverse=True):
+        value = row["value"]
+        pattern = re.escape(value)
+        if row["key"] == "amount":
+            pattern = r"(?:INR\s*|₹\s*)" + re.escape(value.removeprefix("INR "))
+        rest = re.sub(rf"(?<!\w){pattern}(?!\w|[.,]\d)", "", rest, flags=re.I)
+    return not re.search(r"\d|₹|\bINR\b", rest, re.I)
+
+
 def _enhance_description_with_ollama(
     provider: Provider,
     ref_code: str,
@@ -191,13 +236,9 @@ def _enhance_description_with_ollama(
     try:
         timeout = min(max(int(getattr(provider.settings, "llm_timeout", 30)), 1), 45)
         deadline = monotonic() + timeout
-        confirmed_summary = [
-            {
-                "key": rv.key,
-                "value": f"{rv.value.currency} {rv.value.amount}" if isinstance(rv.value, Money) else str(rv.value),
-            }
-            for rv in item.confirmed[:6]
-        ]
+        confirmed_summary = _model_fields(item)
+        if not confirmed_summary:
+            return fallback_desc, "deterministic"
         payload = {
             "referenceCode": ref_code,
             "category": category,
@@ -213,7 +254,7 @@ def _enhance_description_with_ollama(
         raw = provider.infer(system, payload, _DESC_SCHEMA, deadline, 128)
         out = _DescOut.model_validate(raw)
         desc = out.description.strip()
-        if sanitize(desc)[1] or INJECTION.search(desc) or LINK.search(desc) or URL.search(desc):
+        if not _grounded_description(desc, ref_code, confirmed_summary):
             return fallback_desc, "fallback_validation"
         if lang == "ta" and not TAMIL_CHAR.search(desc):
             return fallback_desc, "fallback_language"

@@ -3,7 +3,7 @@
 import re
 from datetime import date, timedelta
 from sqlalchemy import select, func, literal_column
-from app.agent.diagnostics import record
+from app.agent.diagnostics import measure, record
 from app.agent.intent import mistaken_payment, payment_under_deception, suspected_fraud
 from app.knowledge.models import Section, Source
 from app.knowledge.ingest import approved_url
@@ -58,8 +58,32 @@ def evidence_requested(text):
 UNKNOWN = "I do not have verified guidance for that question. Which reporting step or account provider do you need help with?"
 
 
+# Normalize names only for retrieval. Do not rewrite a stored user statement.
+_PROVIDER_ALIASES = {
+    "ஜிமெயில்": "gmail", "கூகுள்": "google", "இன்ஸ்டாகிராம்": "instagram",
+    "வாட்ஸ்அப்": "whatsapp", "வாட்ஸ் அப்": "whatsapp", "பேஸ்புக்": "facebook",
+    "அவுட்லுக்": "outlook", "மைக்ரோசாஃப்ட்": "microsoft",
+}
+PAYMENT_APP = re.compile(r"\b(?:gpay|google[ -]?pay|phonepe|paytm)\b|கூகுள்\s*பே|ஜி\s*பே|போன்\s*பே|பேடிஎம்", re.I)
+
+
+def provider_text(text):
+    value = PAYMENT_APP.sub("payment app", text.casefold())
+    for alias, canonical in _PROVIDER_ALIASES.items():
+        value = value.replace(alias, canonical)
+    return value
+
+
+def evidence_and_tracking(text):
+    return bool(
+        evidence_requested(text)
+        and re.search(r"\band\b|\balso\b|மற்றும்|அத்துடன்|aprom|kooda|\?.+\?", text, re.I)
+        and not re.search(r"\bonly\b|மட்டும்|mattum", text, re.I)
+    )
+
+
 def topics(text, category=None, platform=None):
-    value = text.lower()
+    value = provider_text(text)
     classified_text = NEGATED_PHISHING.sub(" ", value)
     denied = {
         next(name for name in m.groups() if name is not None)
@@ -67,6 +91,8 @@ def topics(text, category=None, platform=None):
     }
     classified_text = DENIED_PROVIDER.sub(" ", classified_text)
     matches = [k for k, pattern in INTENTS.items() if re.search(pattern, classified_text)]
+    if "track" in matches and evidence_and_tracking(value):
+        return ["evidence", "track"]
     if re.search(r"what (?:information|details).*enter", value) or evidence_requested(value):
         return ["evidence"]
     if re.search(r"threat|immediate danger|blackmail|stalk", value):
@@ -96,13 +122,15 @@ def topics(text, category=None, platform=None):
             "track",
         ]
     if re.search(
-        r"recover|hacked|compromis|takeover|locked out|lost access|posting stories",
+        r"recover|hacked|compromis|takeover|locked out|lost access|posting stories|மீட்ப|மீட்க|meetka",
         value,
     ):
         named = [k for k in ACCOUNT_TOPICS if k in matches]
-        return named or [
+        if named or PAYMENT_APP.search(text):
+            return named
+        return [
             k for k in ACCOUNT_TOPICS
-            if re.search(INTENTS[k], str(platform or ""), re.I)
+            if re.search(INTENTS[k], provider_text(str(platform or "")), re.I)
             and not any(re.search(INTENTS[k], name, re.I) for name in denied)
         ]
     if re.search(r"identity theft|impersonating|fake profile|harassment", value):
@@ -123,40 +151,42 @@ def topics(text, category=None, platform=None):
 
 
 def retrieve(db, query, category=None, platform=None, top_k=6, selected_topics=None):
-    hits = []
     record(retrieval=True)
-    for topic in (topics(query, category, platform) if selected_topics is None else selected_topics):
-        stmt = (
-            select(Section, Source)
-            .join(Source)
-            .where(
-                Section.topic == topic,
-                Source.active.is_(True),
-                Source.verified.between(
-                    date.today() - timedelta(days=180), date.today()
-                ),
-            )
+    requested = topics(query, category, platform) if selected_topics is None else selected_topics
+    ordered = list(dict.fromkeys(requested))
+    if not ordered:
+        return []
+    with measure("retrieval_ms"):
+        stmt = select(Section, Source).join(Source).where(
+            Section.topic.in_(ordered),
+            Source.active.is_(True),
+            Source.verified.between(date.today() - timedelta(days=180), date.today()),
         )
-        if topic == "bank" and payment_under_deception(query):
-            # A transfer made by the payer under deception is not necessarily
-            # an unauthorized debit; avoid the liability guidance for that case.
-            stmt = stmt.where(Source.id != "rbi")
+        if "bank" in ordered and payment_under_deception(query):
+            # Liability advice for an unauthorized debit need not apply to a
+            # transfer made by the user under deception.
+            stmt = stmt.where((Section.topic != "bank") | (Source.id != "rbi"))
         if db.get_bind().dialect.name == "postgresql":
             config = literal_column("'simple'")
             vector = func.to_tsvector(config, Section.terms)
-            # Canonical intent terms supplement (never replace) the actual query.
-            terms = re.findall(r"\w+", query.lower())[:32] + [topic]
-            tsquery = func.to_tsquery(config, " | ".join(terms))
+            terms = re.findall(r"\w+", query.casefold())[:32]
+            # Keep each row's canonical topic separate from other requested
+            # topics so an unrelated topic cannot boost its ranking.
+            expression = (" | ".join(terms) + " | " if terms else "") + Section.topic
+            tsquery = func.to_tsquery(config, expression)
             stmt = stmt.where(vector.op("@@")(tsquery)).order_by(
                 func.ts_rank(vector, tsquery).desc()
             )
         rows = db.execute(stmt.order_by(Section.id)).all()
+        # Stable priority: matching category, text rank, section ID.
         rows.sort(key=lambda pair: category not in pair[0].categories)
-        for chunk, source in rows[:1]:
+        best = {}
+        for chunk, source in rows:
             if approved_url(source.url):
-                hits.append((chunk, source))
-    record(sources=[s.id for _, s in hits[:top_k]])
-    return hits[: max(1, min(top_k, 8))]
+                best.setdefault(chunk.topic, (chunk, source))
+        hits = [best[k] for k in ordered if k in best][:max(1, min(top_k, 8))]
+    record(sources=[s.id for _, s in hits])
+    return hits
 
 
 REQUEST = re.compile(

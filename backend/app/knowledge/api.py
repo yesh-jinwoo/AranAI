@@ -10,6 +10,7 @@ from app.agent.privacy import sanitize
 from app.api.v1.conversations import access
 from app.db.session import get_session
 from app.knowledge.retrieval import retrieve, UNKNOWN
+from app.llm.composition import reviewed
 from app.schemas.common import APIModel
 
 router = APIRouter(prefix="/incidents/{incident_id}/guidance", tags=["guidance"])
@@ -60,6 +61,7 @@ def lookup(
         platform.value if platform else None,
         body.topK,
     )
+    hits = reviewed(hits)
     steps = [
         Step(
             text=c.body,

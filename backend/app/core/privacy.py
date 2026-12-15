@@ -1,9 +1,14 @@
 import re
+import unicodedata
 from pydantic import ValidationInfo
 
-_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u2060\ufeff]")
+_ZERO_WIDTH_RE = re.compile(r"[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]")
 
 _PATTERNS = (
+    # Consume quoted phrases before single-token matches, including unfinished quotes.
+    re.compile(r"""(?:\b(?:password|passcode|recovery code|api key|access token)\b|கடவுச்சொல்|பாஸ்வேர்ட்)\s*(?:is|was|vanthu)?\s*[:=-]?\s*(?:"[^"]*"?|'[^']*'?|“[^”]*”?|‘[^’]*’?)""", re.I),
+    # Match complete groups before shorter contiguous-code patterns.
+    re.compile(r"(?:ஓடிபி|ஓ\.டி\.பி|யுபிஐ\s*பின்|ஏடிஎம்\s*பின்|பின்\s*எண்|\b(?:otp|upi pin|atm pin|pin|cvv)\b)\s*(?:எண்|vanthu|is|was)?\s*[:=-]?\s*\d(?:[ \-]?\d){2,7}(?!\d)", re.I),
     re.compile(r"\b(?:(?:one[-\s]?time|verification|authentication|security|login|2fa|mfa)\s+"
                r"(?:verification\s+)?code|otp)\b\s*(?:(?:is|was)\s*)?[:=\-]?\s*"
                r"(?<!\d)\d(?:[ \-]?\d){3,7}(?!\d)", re.I),
@@ -24,8 +29,13 @@ def strip_zero_width(value: str) -> str:
     return _ZERO_WIDTH_RE.sub("", value)
 
 
+def security_text(value: str) -> str:
+    """Comparison form only. Keep the original text for benign user facts."""
+    return unicodedata.normalize("NFKC", strip_zero_width(value)).replace("。", ".")
+
+
 def reject_sensitive_text(value: str, _: ValidationInfo) -> str:
-    normalized = strip_zero_width(value)
+    normalized = security_text(value)
     if any(pattern.search(normalized) for pattern in _PATTERNS):
         raise ValueError("Remove passwords, OTPs, PINs, CVVs, or full financial-account details before sending.")
     return value

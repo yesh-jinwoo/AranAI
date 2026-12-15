@@ -13,7 +13,7 @@ from app.agent.detector import CATEGORIES
 from app.agent.privacy import sanitize
 from app.knowledge.ingest import approved_url
 from app.knowledge.models import Section, Source
-from app.llm.composition import INJECTION, LINK, Provider, SUSPECT, URL, reviewed, section_text
+from app.llm.composition import LINK, Provider, URL, contains_directive, reviewed, section_text, unsafe_prose
 from app.llm.language import LOCAL
 from app.llm.provider import GenerationError
 from app.schemas.consolidated import ConsolidatedIncident, Money
@@ -117,7 +117,7 @@ def _sanitize_text(value: str | None) -> str | None:
 def _strip_injection_for_prompt(value: str | None) -> str | None:
     if not value:
         return None
-    return INJECTION.sub("[filtered]", value).strip() or None
+    return None if contains_directive(value) else sanitize(value)[0].strip() or None
 
 
 def _normalize_number(token: str) -> str:
@@ -669,11 +669,11 @@ def _validate_prose(
 
     if sanitize(combined)[1]:
         raise _FactValidationError("privacy_violation")
-    if INJECTION.search(combined):
+    if contains_directive(combined):
         raise _FactValidationError("injection_detected")
     if LINK.search(combined) or URL.search(combined):
         raise _FactValidationError("invented_url")
-    if SUSPECT.search(combined) or LEGAL_OR_GUARANTEE.search(combined):
+    if any(unsafe_prose(line) for part in all_parts for line in part.split("\n")) or LEGAL_OR_GUARANTEE.search(combined):
         raise _FactValidationError("invented_legal_finding")
     if details.complaintSubmitted is not True and CLAIMED_FILING.search(combined):
         raise _FactValidationError("invented_action")

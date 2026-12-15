@@ -16,7 +16,7 @@ from app.agent.diagnostics import record, trace_turn
 from app.knowledge.retrieval import guidance
 
 MIXED = re.compile(
-    r"^(.+?[.!;])\s+((?:where|how|what|which|can I|should I)\b.+)$", re.I | re.S
+    r"^(.+?[.!;])\s+((?:(?:where|how|what|which|can I|should I|enga|epdi|complaint|report)\b|எங்க|எப்பட|புகார்|என்ன).+)$", re.I | re.S
 )
 AFFIRM = re.compile(
     r"(?:yes[, ]+)?(?:the |that |this )?(?:suggested )?category is (?:correct|right)[.!]?",
@@ -24,7 +24,7 @@ AFFIRM = re.compile(
 )
 
 
-def route(agent, db, ctx, text, message_id, confirm=None, collected=None):
+def route(agent, db, ctx, text, message_id, confirm=None, collected=None, objective=None):
     with trace_turn(agent.detector):
         if confirm or (
             ctx.category
@@ -77,12 +77,18 @@ def route(agent, db, ctx, text, message_id, confirm=None, collected=None):
             flags=re.I,
         )
         answered, replies = guidance(db, query, ctx, collected) if query else (False, [])
+        if objective and objective.primary in {"guidance","followup","reporting","evidence","track","recovery"}:
+            # Never offer a question to the field extractor even if punctuation
+            # or a localized request marker was missed by knowledge retrieval.
+            from app.knowledge.retrieval import UNKNOWN
+            answered = True
+            replies = replies or [UNKNOWN]
         if answered:
             mixed = MIXED.match(text)
             if (
-                mixed
+                mixed and (objective is None or "new" in objective.secondary)
                 and not ctx.facts.get("description")
-                and re.search(r"\b(?:my|me|mine|I)\b", mixed[1], re.I)
+                and re.search(r"\b(?:my|me|mine|I|naan|en|cash|panam)\b|பணம்|மோசடி|இழந்", mixed[1], re.I)
             ):
                 agent.turn(ctx, mixed[1], message_id)
             return replies, True

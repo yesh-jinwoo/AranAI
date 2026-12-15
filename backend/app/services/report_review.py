@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from app.agent.contracts import AnswerStatus, Fact
 from app.agent.engine import restore
 from app.agent.privacy import sanitize
-from app.llm.composition import INJECTION
+from app.llm.composition import contains_directive
 from app.models.domain import Incident, ReportGeneration
 from app.schemas.report_draft import ReportDraft
 from app.schemas.report_review import (
@@ -124,7 +124,7 @@ def validate_review(
     combined = "\n".join(prose_texts)
     if XSS_OR_UNSAFE.search(combined):
         errors.append("Unsafe HTML or script markup detected in report prose.")
-    if INJECTION.search(combined):
+    if contains_directive(combined):
         errors.append("Prompt-injection pattern detected in report prose.")
     if sanitize(combined)[1]:
         errors.append("Sensitive credentials or private tokens detected in report prose.")

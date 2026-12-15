@@ -11,6 +11,14 @@ export interface SensitiveMatch {
   label: string;
 }
 
+function securityText(text: string): string {
+  return text.normalize('NFKC').replace(/[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/gu, '');
+}
+
+const GROUPED_CODE = /(?:ஓடிபி|ஓ\.டி\.பி|யுபிஐ\s*பின்|ஏடிஎம்\s*பின்|பின்\s*எண்|\b(?:otp|pin|cvv)\b)\s*(?:எண்|vanthu|is|was)?\s*[:=-]?\s*\p{Nd}(?:[ -]?\p{Nd}){2,7}(?!\p{Nd})/giu;
+const QUOTED_SECRET = /(?:\b(?:password|passcode|recovery code|api key|access token)\b|கடவுச்சொல்|பாஸ்வேர்ட்)\s*(?:is|was|vanthu)?\s*[:=-]?\s*(?:"[^"]*"?|'[^']*'?|“[^”]*”?|‘[^’]*’?)/giu;
+const LOCAL_PASSWORD = /(?:கடவுச்சொல்|பாஸ்வேர்ட்|\b(?:password|passcode)\b)\s*(?:is|was|vanthu|[:=-])\s*[:=-]?\s*\S{3,}/giu;
+
 const CARD_NUMBER = /(?<!\d)(?:\d[ -]?){13,19}(?!\d)/;
 
 const VERIFICATION_CODE = /\b(?:(?:one[-\s]?time|verification|authentication|security|login|2fa|mfa)\s+(?:verification\s+)?code|otp)\b\s*(?:(?:is|was)\s*)?[:=\-]?\s*\d(?:[ \-]?\d){3,7}(?!\d)/gi;
@@ -25,7 +33,8 @@ const ACCOUNT_WITH_VALUE =
   /\b(aadhaar|aadhar|account number|bank account|card number)\b\s*(?:is|was|:|=|-)?\s*\d{8,18}\b/i;
 
 export function detectSensitiveInput(text: string): SensitiveMatch | null {
-  if (text.match(VERIFICATION_CODE) || SECRET_WITH_VALUE.test(text)) {
+  text = securityText(text);
+  if (text.match(GROUPED_CODE) || text.match(VERIFICATION_CODE) || SECRET_WITH_VALUE.test(text)) {
     return {
       kind: 'otp',
       label:
@@ -33,7 +42,7 @@ export function detectSensitiveInput(text: string): SensitiveMatch | null {
     };
   }
 
-  if (PASSWORD_WITH_VALUE.test(text)) {
+  if (text.match(QUOTED_SECRET) || text.match(LOCAL_PASSWORD) || PASSWORD_WITH_VALUE.test(text)) {
     return {
       kind: 'password',
       label: 'This looks like a password. Remove it before sending — the assistant never needs it.',
@@ -65,7 +74,11 @@ export function detectSensitiveInput(text: string): SensitiveMatch | null {
  * one. It is not a substitute for server-side redaction.
  */
 export function redactSensitive(text: string): string {
-  return text
+  const cleaned = securityText(text);
+  const redacted = cleaned
+    .replace(QUOTED_SECRET, '[removed]')
+    .replace(LOCAL_PASSWORD, '[removed]')
+    .replace(GROUPED_CODE, '[removed]')
     .replace(VERIFICATION_CODE, '[removed]')
     .replace(/(?<!\d)(?:\d[ -]?){13,19}(?!\d)/g, '[card number removed]')
     .replace(
@@ -80,4 +93,5 @@ export function redactSensitive(text: string): string {
       /\b(aadhaar|aadhar|account number|bank account|card number)\b(\s*(?:is|was|:|=|-)?\s*)\d{8,18}\b/gi,
       '$1$2[removed]',
     );
+  return redacted === cleaned ? text : redacted;
 }

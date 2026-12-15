@@ -48,8 +48,9 @@ class Engine:
             context.facts['description'] = Fact(text, AnswerStatus.PROVIDED, message_id)
         detected = CategorySuggestion(())
         if identify and text.strip() and not is_confirmation and not confirm and not scope:
+            from app.agent.diagnostics import record
+            record(classification=True)
             if isinstance(self.detector, RuleDetector):
-                from app.agent.diagnostics import record
                 record(prediction="rules", fallback="no_trained_detector")
             detected = self.detector.detect(text)
         if confirm:
@@ -85,6 +86,8 @@ class Engine:
         ):
             context.facts['category'] = Fact({'code': context.category, 'label': CATEGORIES[context.category]}, AnswerStatus.PROVIDED, message_id)
         risk = 'financial' if any(x in text.lower() for x in ['money', 'upi', 'transferred', 'rupees', '₹']) else None
+        if 'financialLoss' in extracted and extracted['financialLoss'].value and extracted['financialLoss'].value.get('amount'):
+            risk = 'financial'
         if context.category in {'upi_fraud', 'financial_fraud', 'fake_website'}: risk = 'financial'
         if risk and not scope and risk not in context.guidance_given:
             notices.append('Contact your bank or payment provider immediately using its official channel. Do not share OTPs, PINs or passwords. Do not wait for a report to protect your account.')

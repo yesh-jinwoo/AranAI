@@ -2,10 +2,10 @@
 
 import re
 from app.llm.composition import section_text, URL
-from app.llm.language import language
+from app.llm.language import language, requested_language
 
 REFERENCE = re.compile(
-    r"\b(previous|those|that|these|it|above|last answer|your answer|your instructions)\b|அதை|adhai",
+    r"\b(previous|those|that|these|it|above|last answer|your answer|your instructions)\b|அதை|adha[i]?",
     re.I,
 )
 TRANSFORM = re.compile(
@@ -33,7 +33,7 @@ def intent(text):
     ):
         return "recall"
     if re.search(
-        r"(?:website|link|portal).*?(?:mention|earlier|previous)|which link was",
+        r"(?:website|site|link|portal).*?(?:mention|earlier|previous|just mean|refer)|which link was",
         text,
         re.I,
     ):
@@ -44,6 +44,10 @@ def intent(text):
         return "related"
     if re.search(r"(?:what .*do next|next step)", text, re.I):
         return "next"
+    if REFERENCE.search(text) and requested_language(text) and re.match(
+        r"^(?:please )?(?:say|repeat|translate|tell me|adha|atha|அதை|இதை)\b|^அதை|^இதை", text, re.I
+    ):
+        return "rewrite"
     if TRANSFORM.search(text) and (
         REFERENCE.search(text)
         or re.fullmatch(
@@ -57,18 +61,16 @@ def intent(text):
 
 
 def output_language(text, ctx, action):
-    target = re.search(
-        r"\b(?:in|into|use|speak|prefer|switch to)\s+(english|tamil|tanglish|thanglish)\b",
-        text,
-        re.I,
-    )
-    code = (
-        {"english": "en", "tamil": "ta", "tanglish": "ta-Latn", "thanglish": "ta-Latn"}[
-            target[1].lower()
-        ]
-        if target
-        else language(text, ctx.language)
-    )
+    target = requested_language(text)
+    code = target or language(text, ctx.language)
+    if action == "language" and not target:
+        if re.search("tamil|தமிழ்|தமிழில்",text,re.I):
+            code = "ta"
+        elif re.search("english|ஆங்கில",text,re.I):
+            code = "en"
+        ctx.preferred_language = code
+    if action == "rewrite" and re.search(r"\btamil (?:la|le)\b", text, re.I):
+        return "ta"
     if target and (
         action == "language"
         or re.search(
@@ -163,10 +165,29 @@ FIELD_LABELS = {
 }
 
 
+TEMPORAL = {
+    "today": ("today", "இன்று", "innaiku"),
+    "yesterday": ("yesterday", "நேற்று", "nethu"),
+    "morning": ("morning", "காலை", "kaalai"),
+    "afternoon": ("afternoon", "மதியம்", "madhiyam"),
+    "evening": ("evening", "மாலை", "maalai"),
+    "night": ("night", "இரவு", "iravu"),
+}
+
+
+def display_value(key, value, index):
+    if key in {"occurredAt", "timeApprox"} and isinstance(value, str):
+        words = TEMPORAL.get(value.casefold())
+        if words:
+            return words[index]
+    return value
+
+
 def recall(facts, lang):
     index = {"en": 0, "ta": 1, "ta-Latn": 2}[lang]
     lines = []
     for key, value in facts.items():
+        value = display_value(key, value, index)
         label = FIELD_LABELS[key][index]
         lines.append(
             f"{label}: " + ("; ".join(value) if isinstance(value, list) else str(value))
