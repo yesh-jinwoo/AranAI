@@ -1,5 +1,60 @@
 # ARAN AI — Cyber Crime Reporting Assistant
 
+## Phase 7.7 · Local AI security checks · 15 December 2026
+
+[Security report and reproduction steps](ARAN_AI_PHASE_7_7_SECURITY_REPORT.md). The backend screens instruction changes across chat, history and report prompts, checks model JSON before using it, and narrows evidence descriptions to revalidated fields. The existing composer warns about additional multilingual credential patterns. The backend remains responsible for privacy and authorization.
+
+The isolated suite passed 621 backend tests including 54 Phase 7.7 checks, plus 32 frontend tests, TypeScript and the production build. Chrome verified multilingual filtering, four blocked credential examples, live Qwen3 tracking guidance, owner history and cross-session denial. These results cover the tested local cases. Public deployment remains on hold.
+
+## Phase 7.6 · Local inference retest · 15 December 2026
+
+See the [paired browser comparison and reproduction steps](ARAN_AI_PHASE_7_6_INFERENCE_REPORT.md). The three sequential Chrome requests had a median response time of 22.101 seconds, down from 28.732 seconds in the same workload. This is a small local measurement. The 585 backend and 26 frontend tests passed, as did TypeScript and the production build.
+
+Qwen3 drafts the filing instruction while the backend preserves the remaining reviewed steps. The verifier can reuse the source prefix. One additional request per inference slot may wait for up to 60% of its remaining budget, capped at 27 seconds. A saturated queue still returns reviewed guidance. Urgent safety messages bypass this queue. Accepted generation can match source text exactly. See the report for the distinction between generated wording and exact matches. Public deployment remains on hold.
+
+## Phase 7.4–7.9 · Local verification · 15 December 2026
+
+**Local regression checks passed. Public deployment remains on hold.** The earlier run passed 580 backend tests and 26 frontend tests, TypeScript and the production build. Chrome completed all 20 previously used synthetic scenarios. The 50 user turns matched their stored replies in PostgreSQL. One of four Qwen3 attempts was accepted. The remaining 46 turns used deterministic paths. These are developer regression results, not an independent estimate of real-world quality.
+
+- [Multilingual intake and recall](ARAN_AI_PHASE_7_4_MULTILINGUAL_REPORT.md) covers Tamil and Tanglish amounts, relative time, language preferences and corrections.
+- [Retrieval, inference, security and release checks](ARAN_AI_PHASE_7_5_TO_7_9_REPORT.md) documents the PostgreSQL lookup, bounded Ollama waiting, privacy checks and remaining blockers.
+- [Original browser assessment and post-fix replay](ARAN_AI_PHASE_7_8_BROWSER_TRANSCRIPTS.md) separates the initial failures from the retest and explains the generation labels.
+
+See [local startup instructions](#run-locally-on-the-existing-ubuntu-workstation) to run the normal app. Use a separate test database for regression checks.
+
+## Phase 7.3 · Conversation memory and reference resolution · 14 December 2026
+
+ARAN distinguishes reported losses, described transactions and confirmed receipt amounts. Ask “What was the transaction amount?” and then “And the other amount?” to switch between two distinct figures. When several values fit, the assistant asks which one you mean. Read-only turns preserve report approval. Material corrections invalidate stale approval.
+
+The [memory report](ARAN_AI_PHASE_7_3_MEMORY_REPORT.md) covers the implementation, before-and-after responses, verification and remaining limitations. The final run passed 515 backend tests, 26 frontend tests, TypeScript checks and the production build. Chrome verified 19 turns across three isolated conversations. The reporting turn fell back to reviewed guidance after generation validation. A Tanglish recall returned the right amount in English. No schema or model changes.
+
+## Phase 7.2 · Accepted for the Phase 7.3 handoff · 13 December 2026
+
+The [final routing report](ARAN_AI_PHASE_7_2_COMPLETION.md) and [paired evaluation](ARAN_AI_INTENT_EVALUATION.md) supersede earlier acceptance decisions. All specified intent targets passed on a new 300-turn synthetic challenge. Primary accuracy 94.33%, macro F1 0.943, context 93.85%, ambiguity 95.24%, English 96%, Tamil 91%, Tanglish 96%. This is a development benchmark with 17 primary misses and no independent native review.
+
+
+The read-only router separates unresolved references, action modality, financial targets and report commands from prototype-2 classification. Owner-scoped services verify writes. The isolated Docker and Chrome run covered 21 sessions and 51 turns. All 504 backend and 26 frontend tests passed. The final PostgreSQL state replay matched 111/111 after an extractor correction. Qwen3 still fell back on 4/4 requests in that browser workload. Do not infer production readiness. Phase 7.3 has not started.
+
+API mode remains the default. Follow [local startup](#run-locally-on-the-existing-ubuntu-workstation). Run the frozen score with `cd backend && .venv/bin/python -m checks.intent722 --score`. The earlier phase summaries below are historical.
+
+## Historical Phase 7.2.1 results
+
+The [remediation report](ARAN_AI_PHASE_7_2_1_REMEDIATION_REPORT.md) records the 51 historical misses, 300 fresh prompts and Chrome transcripts. Fresh primary accuracy was 88.33% and ambiguity handling was 60%. Verify monetary changes and action status before relying on a report. A successful reply may come from reviewed guidance or deterministic fallback. Phase 7.3 remains on hold.
+
+From `backend`, use `.venv/bin/python -m checks.intent721` to check the frozen fixture, append `--score` to reproduce the historical snapshot of this challenge, or run `.venv/bin/python -m checks.intent721_compare` for the separate development comparison. See the report for isolated PostgreSQL and Chrome commands. No new application dependencies.
+
+## Historical Phase 7.2 intent routing
+
+API mode is the default. An anonymous owner cookie protects PostgreSQL incidents. Prototype-2 handles incident families. A read-only intent proposal routes other turns to authorized services, reviewed guidance or validated local generation. Evidence review, draft editing, approval, persistence and backend PDF export are implemented. Mock mode is an explicit browser demo.
+
+See the [routing report](ARAN_AI_PHASE_7_2_INTENT_REPORT.md) for real browser outcomes, setup, regression counts and limitations, and the [held-out intent evaluation](ARAN_AI_INTENT_EVALUATION.md) for synthetic results. Primary recognition reached 189/240, below target. In particular, check a multilingual correction before relying on its draft. The startup instructions below are authoritative. Earlier phase results and counts are historical.
+
+## Phase 7.1 conversation routing (historical)
+
+The existing chat API handles personal questions, corrections, cited follow-ups and incident intake through a shared adapter. Report actions and evidence confirmation remain backend operations. Qwen receives a bounded, filtered question and recent context for eligible answers. The chat can also use reviewed guidance and typed facts during inference failures. A successful HTTP response alone does not establish model use. Check each assistant message’s `generation` value.
+
+See [the architecture report](ARAN_AI_PHASE_7_1_ARCHITECTURE_REPORT.md) for paired Chrome transcripts, latency, validation failures and the test setup. Run the focused tests from `backend` with `.venv/bin/python -m pytest tests/test_phase71.py tests/test_local_generation.py tests/test_routing_repair.py`. The existing local startup configuration applies.
+
 ## Run locally on the existing Ubuntu workstation
 
 Start Docker Desktop. The current root `.env` selects API mode and connects the backend to the host's local Qwen3 installation at `http://host.docker.internal:11439`. After a reboot, start Ollama in one terminal and leave it open. If the tags endpoint already lists the model, the server is running and this step is unnecessary.
@@ -22,7 +77,7 @@ Open [ARAN AI](http://localhost:5173). The [API documentation](http://localhost:
 
 For machines configured to run Ollama **inside** Compose, use the separate [Phase 5.7 setup](backend/docs/PHASE5_7.md). For the current audit results, see [the end-to-end test report](ARAN_AI_COMPLETE_TEST_REPORT.md).
 
-## Current release — Phase 6 (6.1–6.7)
+## Phase 6 history (6.1–6.7)
 
 ARAN AI now implements the Phase 6.1–6.7 reporting pipeline on top of the Phase 5 RAG + Document Intelligence stack and `prototype-2` classifier (`82,721` parameters) + local `qwen3:4b-instruct` Ollama provider:
 - **Phase 6.1 — Incident Information Consolidation Engine:** Deterministic, owner-authorized canonical incident consolidation (`GET /api/v1/incidents/{id}/consolidated`) with provenance, conflict detection, and category-aware completeness ([PHASE6_1.md](backend/docs/PHASE6_1.md)).
@@ -41,11 +96,11 @@ See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for full architecture, test results
 
 The API-mode chat retrieves official reporting guidance and analyzes redacted PNG, JPEG, PDF and TXT evidence locally. Users review extracted fields before they enter incident context. Prototype-2 remains active. See the [Phase 5 setup, API contracts, tests and limitations](backend/docs/PHASE5.md). Earlier release sections below are historical.
 
-## Phase 4.1 verification and release decision
+## Phase 4.1 verification and release decision (historical)
 
 The deployed classifier remains `prototype-1`. Three offline candidates trained on an expanded multilingual corpus. The validation-winning Linear SVM improved held-out synthetic macro-F1 from 0.698 to 0.876, but accepted 11 of 50 routine external banking prompts versus two for the incumbent. It failed the promotion criteria. Live category clarification, mistaken-payment routing and verification-code filtering were updated independently. The [Phase 4.1 guide](backend/ml/phase41/README.md) records data provenance, metrics, reproduction commands, the verified rollback bundle and the official-source manifest.
 
-## Current release — Phase 4
+## Phase 4 history
 
 FastAPI now loads a local sigmoid-calibrated Logistic Regression classifier for the eight incident families. The prototype learned word and character TF-IDF features from 96 synthetic training cases. On 40 fresh synthetic test cases it achieved 0.872 forced-choice macro-F1. Its conservative threshold proposed six categories and requested clarification for the other 34. See the [training, provenance and reproduction guide](backend/ml/README.md) and [model comparison and confusion matrix](backend/ml/evaluation/REPORT.md).
 
@@ -54,7 +109,7 @@ Anonymous session cookies control access. The conversation engine supports categ
 confirmation, follow-up questions, corrections, unknown/skipped answers, and deletion.
 See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the implemented architecture,
 test results and limitations. Earlier demo/PDF descriptions below describe mock mode;
-API-mode PDF generation and evidence processing are deferred.
+Phase 6 subsequently delivered API-mode PDF export and evidence processing.
 
 Run the current stack with `docker compose up --build -d`, then open
 http://localhost:5173. To run tests, use `cd backend && .venv/bin/python -m pytest`
@@ -80,7 +135,7 @@ People who experience cybercrime (UPI fraud, phishing, social media or email hac
 
 ---
 
-## Features
+## Historical feature inventory through Phase 2
 
 ### Completed
 - **Conversational Intake UI (Frontend)**:
@@ -99,10 +154,10 @@ People who experience cybercrime (UPI fraud, phishing, social media or email hac
   - Frontend: 30 Vitest + React Testing Library tests across 5 suites.
   - Backend: 32 Pytest tests across 4 suites (including live PostgreSQL CRUD, foreign-key, cascade, unique constraint, and rollback tests).
 
-### Currently Under Development
+### Under development at Phase 2
 - **Live Backend Workflow Endpoints**: Currently, the frontend operates in `VITE_DATA_SOURCE=mock` mode using an in-browser deterministic rule-based engine (`src/services/mocks/`) and `sessionStorage`. Backend incident, chat, evidence, and report API routes are defined as Pydantic schemas and database models, with route handlers scheduled for the next development phase.
 
-### Planned Features
+### Planned at Phase 2
 - Trained ML/NLP cybercrime classification model integration.
 - RAG-backed contextual safety and legal-channel guidance.
 - Server-side evidence file storage, signed URLs, and malware scanning.
@@ -339,9 +394,9 @@ Currently implemented Phase 2 endpoints:
 
 ## Limitations and Future Improvements
 
-- **Mock Backend Mode:** Set `VITE_DATA_SOURCE=mock` explicitly to use the browser demo. API mode is the default for live incident and chat routes. Evidence uploads and report generation remain deferred.
-- **PDF Export:** PDF generation currently uses the browser's native print dialog (`window.print()` with an `@media print` A4 stylesheet) rather than a server-rendered PDF binary.
-- **No Authentication:** User accounts and session-token authentication are not yet implemented.
+- **Mock Backend Mode:** Set `VITE_DATA_SOURCE=mock` explicitly to use the browser demo. API mode is the default for live incident and chat routes. API mode supports evidence processing and report generation.
+- **PDF export** requires an approved current report in API mode. The browser print preview is a demo feature.
+- **Access** uses anonymous owner sessions. There is no named user login or cross-device account recovery.
 - **Evidence Persistence:** Browser `blob:` preview URLs expire on page reload in mock mode; production deployment will require object storage (e.g., S3/GCS) with short-lived signed URLs.
 
 ---

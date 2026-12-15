@@ -1,5 +1,74 @@
 # ARAN AI — Project Context
 
+## Phase 7.7 · Local AI security checks · 15 December 2026
+
+[Security report and reproduction steps](ARAN_AI_PHASE_7_7_SECURITY_REPORT.md). The backend screens instruction changes across chat, history and report prompts, checks model JSON before using it, and narrows evidence descriptions to revalidated fields. The existing composer warns about additional multilingual credential patterns. The backend remains responsible for privacy and authorization.
+
+The isolated suite passed 621 backend tests including 54 Phase 7.7 checks, plus 32 frontend tests, TypeScript and the production build. Chrome verified multilingual filtering, four blocked credential examples, live Qwen3 tracking guidance, owner history and cross-session denial. These results cover the tested local cases. Public deployment remains on hold.
+
+## Phase 7.6 · Local inference retest · 15 December 2026
+
+See the [paired browser comparison and reproduction steps](ARAN_AI_PHASE_7_6_INFERENCE_REPORT.md). The three sequential Chrome requests had a median response time of 22.101 seconds, down from 28.732 seconds in the same workload. This is a small local measurement. The 585 backend and 26 frontend tests passed, as did TypeScript and the production build.
+
+Qwen3 drafts the filing instruction while the backend preserves the remaining reviewed steps. The verifier can reuse the source prefix. One additional request per inference slot may wait for up to 60% of its remaining budget, capped at 27 seconds. A saturated queue still returns reviewed guidance. Urgent safety messages bypass this queue. Accepted generation can match source text exactly. See the report for the distinction between generated wording and exact matches. Public deployment remains on hold.
+
+## Phase 7.4–7.9 · Local verification · 15 December 2026
+
+**Local regression checks passed. Public deployment remains on hold.** The earlier run passed 580 backend tests and 26 frontend tests, TypeScript and the production build. Chrome completed all 20 previously used synthetic scenarios. The 50 user turns matched their stored replies in PostgreSQL. One of four Qwen3 attempts was accepted. The remaining 46 turns used deterministic paths. These are developer regression results, not an independent estimate of real-world quality.
+
+- [Multilingual intake and recall](ARAN_AI_PHASE_7_4_MULTILINGUAL_REPORT.md) covers Tamil and Tanglish amounts, relative time, language preferences and corrections.
+- [Retrieval, inference, security and release checks](ARAN_AI_PHASE_7_5_TO_7_9_REPORT.md) documents the PostgreSQL lookup, bounded Ollama waiting, privacy checks and remaining blockers.
+- [Original browser assessment and post-fix replay](ARAN_AI_PHASE_7_8_BROWSER_TRANSCRIPTS.md) separates the initial failures from the retest and explains the generation labels.
+
+The current message path keeps authorization, privacy, evidence confirmation, incident changes, approval and exports in backend code. Reference resolution can use a value-free denial marker for the current revision. An explicit denial does not set zero loss. Prior citations are resolved only against reviewed records. Generation and verification share one deadline. The provider records queue time and the retrieval service records lookup time. The prototype-2 checksum, public endpoints and database schema remain unchanged. No migration beyond 20261212_0005 is needed.
+
+The backend Dockerfile now replaces its startup shell with Uvicorn after migrations and knowledge synchronization. The previous stop timed out at 30 seconds. Two rebuilt-image start, health and shutdown cycles exited cleanly in under one second per stop.
+
+The duplicate reporting and safety wording, long inference tail and rejection rate remain open. The first browser timeout on a Tamil denial did not recur after adding a deterministic response. Its transport cause is still unknown. A fresh independent multilingual evaluation and production operations validation are outstanding. Earlier sections below are dated milestones.
+
+## Phase 7.3 · Conversation memory and reference resolution · 14 December 2026
+
+ARAN distinguishes reported losses, described transactions and confirmed receipt amounts. Ask “What was the transaction amount?” and then “And the other amount?” to switch between two distinct figures. When several values fit, the assistant asks which one you mean. Read-only turns preserve report approval. Material corrections invalidate stale approval.
+
+The [memory report](ARAN_AI_PHASE_7_3_MEMORY_REPORT.md) covers the implementation, before-and-after responses, verification and remaining limitations. The final run passed 515 backend tests, 26 frontend tests, TypeScript checks and the production build. Chrome verified 19 turns across three isolated conversations. The reporting turn fell back to reviewed guidance after generation validation. A Tanglish recall returned the right amount in English. No schema or model changes.
+
+The message endpoint resolves references against current incident facts and live confirmed evidence after authorization. Assistant metadata records revision and controlled focus identifiers. Explicit callbacks can look beyond the prompt window for a monetary focus or a verified website. Old focus metadata cannot authorize edits. New regression checks live in `backend/tests/test_phase73.py` and `backend/checks/intent73_browser.py`. The Phase 7.2 handoff below is historical.
+
+## Phase 7.2 · Accepted for the Phase 7.3 handoff · 13 December 2026
+
+The [final routing report](ARAN_AI_PHASE_7_2_COMPLETION.md) and [paired evaluation](ARAN_AI_INTENT_EVALUATION.md) supersede earlier acceptance decisions. All specified intent targets passed on a new 300-turn synthetic challenge. Primary accuracy 94.33%, macro F1 0.943, context 93.85%, ambiguity 95.24%, English 96%, Tamil 91%, Tanglish 96%. This is a development benchmark with 17 primary misses and no independent native review.
+
+
+The read-only router separates unresolved references, action modality, financial targets and report commands from prototype-2 classification. Owner-scoped services verify writes. The isolated Docker and Chrome run covered 21 sessions and 51 turns. All 504 backend and 26 frontend tests passed. The final PostgreSQL state replay matched 111/111 after an extractor correction. Qwen3 still fell back on 4/4 requests in that browser workload. Do not infer production readiness. Phase 7.3 has not started.
+
+## Historical record before the final remediation
+
+## Phase 7.2.1 · 13 December 2026 · Hold Phase 7.3
+
+See the [remediation report](ARAN_AI_PHASE_7_2_1_REMEDIATION_REPORT.md). Read-only intent recognition now considers Tamil and Tanglish action status, references to previously cited guidance, competing monetary targets and mixed requests. Existing server-side validation controls writes. A separate extractor check prevents ongoing Tamil actions from becoming completed steps and conflicting draft commands require clarification. No schema, prototype-2, threshold or Qwen3 change.
+
+Original baseline reproduced at 189/240. All 240 inspected historical cases now match on primary intent. The frozen 300-case synthetic challenge scored 265/300, macro F1 0.853, contextual 185/201, ambiguity 18/30, multi-intent F1 0.949, English 91%, Tamil 85%, Tanglish 89%. Primary and ambiguity targets remain unmet. Use new independently reviewed data for future acceptance. The persisted-state challenge passed 112/114 checks. A reported police call and a corrected loss were missed. Report review and ambiguous requests need further remediation.
+
+Docker Desktop verification succeeded with an isolated Compose project, PostgreSQL 16, real Chrome and local Ollama. Both the 47-turn run and final 51-turn run accepted 0/4 provider attempts each. Final Chrome replies matched stored messages in 21 sessions. The automated suite passed 467 pytest and 26 Vitest checks plus TypeScript and the production build. This evidence does not establish conversational or generative reliability. Earlier entries are historical.
+
+## Phase 7.2 · 13 December 2026 · Partial, hold acceptance
+
+The [intent report](ARAN_AI_PHASE_7_2_INTENT_REPORT.md) documents the current owner-checked orchestration, diagnostics, synthetic Chrome transcripts and limitations. Use the top-level [README startup instructions](README.md) for API mode. The sections below this entry are historical snapshots. Prototype-2 still handles incident families. Anonymous sessions, reviewed knowledge, evidence, report approval and server-side PDF export remain active. Mock mode is opt-in.
+
+An immutable objective now separates question routing from classification and carries secondary goals. Approved services handle state changes. A validated loss correction and provisional draft share the same revision. Ambiguous money targets and unexplained numbers in draft requests require clarification. Anonymous access expires after seven days and cleanup remains a separate operation. UTC serialization makes identical retries stable across PostgreSQL timezone settings.
+
+This run used native Chrome, PostgreSQL 18.7 in an isolated cluster, FastAPI, Vite and local Qwen3. Docker Desktop was unavailable. There were 431 pytest and 25 Vitest passes, no failures or skips, plus successful TypeScript and production build checks. Four repeated category prompts fell to zero on 16 follow-ups. The targeted sequential browser outcomes improved from 3/14 to 14/14, but all four revised provider attempts fell back. Median latency was 245 ms and p95 remained 45.263 s.
+
+The [intent evaluation](ARAN_AI_INTENT_EVALUATION.md) scored 189/240 primary matches and macro F1 0.740. Tamil corrections, ambiguous requests, action polarity and contextual references remain unreliable. Phase 7.3 readiness is unconfirmed pending fresh independent evaluation. No new model, threshold, migration or runtime dependency was introduced.
+
+## Phase 7.1 — Conversational architecture, 12 December 2026
+
+The chat API now shares an authorized conversational adapter across enabled and disabled generation. It handles personal record questions before incident intake, keeps a filtered multilingual question and recent context, and separates direct grounded answers from backend-controlled edits and urgent instructions. The active prototype-2 checksum and thresholds are unchanged.
+
+Final results were 413 pytest and 25 Vitest passes with zero failures or skips. TypeScript and the production build passed. The eight targeted last-turn checks improved from two to eight passes in paired Chrome runs. The sequential median changed from 34.67 to 0.21 seconds, mainly through fast paths. The revised paired run still had a 45.29-second p95 and one accepted answer in three sequential generation attempts. That accepted answer misstated the role of the FAQ. A subsequent guard rejected the unsupported advice on live retest and supplied reviewed guidance. No general model reliability improvement is established.
+
+[Architecture report, transcripts and limitations](ARAN_AI_PHASE_7_1_ARCHITECTURE_REPORT.md)
+
 ## Phase 6.9 Complete End-to-End Testing and Final Acceptance Validation — 12 December 2026
 
 Completed independent Phase 6.9 acceptance validation across the full ARAN AI stack (`ARAN_AI_PHASE_6_9_ACCEPTANCE_REPORT.md`, `ARAN_AI_FINAL_TEST_MATRIX.md`, `ARAN_AI_MODEL_EVALUATION.md`, `ARAN_AI_PERFORMANCE_BENCHMARK.md`, `backend/checks/phase6_9_eval.py`, `backend/checks/phase6_9_llm_eval.py`, `backend/tests/test_phase6_9_reliability.py`). Verified `prototype-2` (`82,721` params, SHA-256 verified) on `240` fresh synthetic cases (`80.21%` raw acc, `92.52%` accepted acc at `55.73%` coverage, `2.08%` OOS false accept, `1.868 ms` median), PostgreSQL RAG on `40` queries (`P@1=0.5500`, `P@3=0.6500`, `MRR=0.5958`, `100%` valid URLs, `1.740 ms` median), live `qwen3:4b-instruct` 10-turn inference (`15.66–45.40 s`) + `30/30` multi-turn scenarios (`150` turns), Docker Tesseract OCR (`868.7 ms` median across PNG/JPG/scanned PDF/TXT/Tamil PNG), `5`-user concurrency + Ollama-down fallback (`3/3` in `test_phase6_9_reliability.py`), and Desktop (`1280x800`) + Mobile (`390x844`) browser E2E (`0` console/HTTP errors).
@@ -65,7 +134,7 @@ The authorized message route supports optional local Ollama generation over acti
 
 Verification included 215 passing backend tests, 23 passing frontend tests, the production frontend build and nine synthetic Chrome scenarios on each of two local models. Browser testing exposed incomplete tracking steps, lost intake questions and a change in the meaning of an identity-document instruction. The response validator rejects those cases. Model latency and multilingual quality still cause frequent fallbacks. Installation, configuration, measured inference speeds, browser outcomes and changed files are in [Phase 5.7 verification](backend/docs/PHASE5_7.md).
 
-## Current Compose runtime — Phase 5 routing repair, 8 December 2026
+## Historical Compose runtime — Phase 5 routing repair, 8 December 2026
 
 Chrome reproduced the three-turn UPI confirmation loop on the normal localhost:5173 frontend. All three message POSTs reached FastAPI. The serving image lacked both app.ml and app.knowledge; its PostgreSQL schema was at 0002. Earlier Phase 5 browser checks exercised a separate verification image. Rebuilding and recreating only the Compose backend/frontend applied the existing additive migration to 0003 and seeded 15 active, in-date sources (17 chunks) on the existing database volume.
 
@@ -73,7 +142,7 @@ The message route now separates category decisions, field answers, guidance inte
 
 Verification: 188 backend tests passed (isolated PostgreSQL, zero failed/skipped); 23 frontend tests passed (zero failed/skipped); TypeScript and Vite production build passed. The same-session Chrome reproduction, additional API-mode browser scenarios and the eight prior Phase 5 browser scenarios passed on the normal Compose UI. An isolated browser run verified missing-model fallback and disabled-checklist handling. The deployed model checksum and thresholds are unchanged. Historical results below refer to the earlier verification build.
 
-## Current implementation — Phase 5
+## Historical implementation — Phase 5
 
 Prototype-2 remains active (SHA-256 786bd3e26efe92fb3cb7e773fc36b637b9147aea145c7c40127bb591248231a9). Phase 5 prototype verified against isolated PostgreSQL 16. Final results: 175 backend tests, 23 frontend tests and eight live Chrome scenarios passed. The rebuilt non-root backend image ingested 15 official-source summaries and 17 sections. See [Phase 5 implementation and verification](backend/docs/PHASE5.md) for the current checklist. Earlier sections are historical.
 
@@ -252,7 +321,7 @@ Category ambiguity requests clarification. Classification confidence is null;
 Phase 4 can replace CategoryDetector without changing ownership or persistence.
 No trained ML, external LLM, RAG, PDF generation, or deployment is included.
 
-## Current implementation status
+## Historical implementation status
 
 The React 19 + Vite frontend defaults to API mode. FastAPI serves the incident
 and conversation routes, SQLAlchemy persists their state in PostgreSQL, and
