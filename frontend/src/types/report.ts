@@ -15,7 +15,18 @@ export interface ReportSection {
   rows: ReportRow[];
 }
 
+export type ReportChoices = Record<string, 'keep' | 'latest'>;
+interface ComparisonValue {
+  value: string | null;
+  suggested: boolean;
+}
+
 export interface IncidentReport {
+  refresh?: {
+    sourceVersion: number;
+    attachmentsChanged: boolean;
+    differences: Array<{ field: string; label: string; saved: ComparisonValue; latest: ComparisonValue }>;
+  };
   sourceChanged?: boolean;
   confirmed: boolean;
   revision: string;

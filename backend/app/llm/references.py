@@ -15,7 +15,7 @@ from app.agent.objective import G
 from app.agent.semantics import CONDITIONAL
 from app.documents.fields import normalized
 from app.llm.composition import contains_directive
-from app.llm.followup import FIELD_LABELS, display_value
+from app.llm.followup import FIELD_LABELS, ONE_TURN_LANGUAGE, display_value
 from app.llm.language import requested_language
 from app.llm.memory import confirmed, projection
 
@@ -191,11 +191,7 @@ def resolve(text, goal, ctx, item, previous):
         goal.primary == G.TRANSLATE
         and previous.get("focus")
         and requested_language(text)
-        and re.fullmatch(
-            r"(?:please )?(?:(?:say|repeat|translate|tell me) (?:that|it) (?:in|into) (?:english|tamil|th?anglish)"
-            r"|(?:adha|atha) (?:tamil|english|th?anglish)[ -]la sollunga|அதை (?:தமிழில்|ஆங்கிலத்தில்) சொல்லுங்கள்)[.?! ]*",
-            text.strip(), re.IGNORECASE,
-        )
+        and ONE_TURN_LANGUAGE.fullmatch(text.strip())
     )
     if (
         (goal.primary == G.TRANSLATE and not translate_focus)
@@ -262,6 +258,11 @@ def resolve(text, goal, ctx, item, previous):
         s,
     )
     targets = {k for k, pattern in KINDS.items() if re.search(pattern, s)}
+    category_query = goal.primary == G.RECALL and goal.field == "category"
+    if category_query and not ctx.category:
+        return None
+    if category_query:
+        targets = {Entity.CATEGORY}
     money = bool(MONEY_WORD.search(s) or selecting or (repeat and "number" in s))
     if Entity.RECEIPT in targets and "transaction receipt" in s:
         targets.discard(Entity.PAYMENT)
@@ -284,9 +285,10 @@ def resolve(text, goal, ctx, item, previous):
         and not repeat
         and not changed
         and not other
+        and not category_query
         and Entity.ACTIONS not in targets
         and not re.search(
-            r"mention|said|gave|tell|report|shared|record|remind|told|my |suggest|propos|confirm|நான்|சொன்ன|sonna|sonnen|enoda|ennoda",
+            r"mention|talking about|referring to|said|gave|tell|report|shared|record|remind|told|my |suggest|propos|confirm|நான்|சொன்ன|sonna|sonnen|enoda|ennoda",
             s,
         )
     ):

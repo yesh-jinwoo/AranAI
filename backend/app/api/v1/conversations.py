@@ -224,14 +224,17 @@ def format_timeline_summary(tl: IncidentTimeline, req: TimelineRequest, lang: st
             # Report relative order only. Weekdays do not establish calendar dates.
             narrative = " ".join(event.description for event in tl.undatedEvents)
             mentions = re.findall(
-                r"\b(Gmail|Instagram|Facebook|Outlook|WhatsApp|PhonePe|Paytm|GPay)\s+on\s+"
+                r"\b(Gmail|Instagram|Facebook|Outlook|WhatsApp|PhonePe|Paytm|GPay)(?:\s+(?:account|mailbox|profile|inbox|wallet))?(?:\s+(?:was |got )?(?:accessed|opened|hacked|compromised|locked))?\s+on\s+"
                 r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b",
                 narrative, re.I,
             )
             if len(mentions) == 2 and mentions[0][1].lower() != mentions[1][1].lower():
-                (first, day), (second, later) = mentions
-                return (f"You mentioned {first} on {day} first, then {second} on {later}. "
-                        "That is the order you described. Exact dates are unconfirmed.")
+                weekdays = "monday tuesday wednesday thursday friday saturday sunday".split()
+                (first, day), (second, later) = sorted(
+                    mentions, key=lambda pair: weekdays.index(pair[1].lower())
+                )
+                return (f"If both events happened in the same week, {first} on {day} came first, "
+                        f"before {second} on {later}. Exact dates are unconfirmed.")
             return "No dated events are available yet. Undated events:\n" + "\n".join(_line(i, ev) for i, ev in enumerate(tl.undatedEvents, 1))
         return "No timeline events have been recorded yet."
 
@@ -646,17 +649,14 @@ def _process(agent, db, item, text, key, confirm, provider, timings):
             notices = [format_review_summary(generated_review, review_req, regenerate_conflict=regen_conflict)]
             interrupted, generation = True, generated_review.content.metadata.generationMethod
     elif fact_correction_applied:
+        # Acknowledge the validated value directly. Do not hold the incident
+        # lock through generation or risk changing a financial fact in prose.
         notices = [f"I’ve updated your reported loss to INR {validated_loss.amount:.2f}."]
         interrupted, generation = True, "incident_record"
         if goal.lang=="ta":
             notices = [f"நீங்கள் தெரிவித்த இழப்பை INR {validated_loss.amount:.2f} எனத் திருத்தினேன்."]
         elif goal.lang=="ta-Latn":
             notices = [f"Neenga sonna loss amount INR {validated_loss.amount:.2f} nu maathitten."]
-        if provider and goal.lang=="en" and re.search(r"\bINR\b|₹|rupees",clean,re.I):
-            from app.llm.memory import load
-            from app.llm.composition import compose
-            memory = load(db,item,ctx,provider.settings)
-            notices, generation = compose(provider,ctx,clean,notices,[],"conversation",ctx.language,memory)
     elif confirm:
         notices, interrupted = route(agent, db, ctx, clean, key or str(uuid4()), confirm)
         notices = [local_notice(n, ctx) for n in notices]

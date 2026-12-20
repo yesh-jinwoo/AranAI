@@ -36,3 +36,9 @@ class ReviewReportRequest(APIModel):
 class ConfirmReportRequest(APIModel):
     revision: UUID
     confirmed: Literal[True]
+
+
+class RefreshReportRequest(APIModel):
+    revision: UUID
+    sourceVersion: int = Field(strict=True, ge=1)
+    choices: dict[EditableField, Literal["keep", "latest"]] = Field(max_length=9)

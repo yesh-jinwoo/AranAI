@@ -1,9 +1,11 @@
 """Render personal-record questions from the same read model as the API."""
 import re
 from app.agent.detector import CATEGORIES
+from app.agent.intent import storage_question
 from app.llm.composition import contains_directive
 from app.llm.followup import FIELD_LABELS, intent, recall
 from app.llm.language import local_notice
+from app.llm.memory import mentioned_provider
 from app.schemas.consolidated import Money
 from app.services.consolidation import consolidate
 
@@ -23,6 +25,34 @@ def record_answer(db, incident, ctx, text, goal=None):
     action = intent(text)
     if goal and goal.primary == G.RECALL:
         action = goal.field or action
+        if action == "bank":
+            name = mentioned_provider(db, incident, bank=True)
+            if name:
+                return f"You mentioned {name}. I haven’t verified which bank was involved."
+            return "I have no bank name I can identify in the recent messages. Please leave out account numbers."
+        if action == "category":
+            if ctx.facts.get("description"):
+                return ("I don’t have a reliable category yet. What was misused or affected "
+                        "in the incident? Please leave out personal identifiers.")
+            return "I have no category to recall yet. What happened?"
+        if action == "disclosure":
+            # Only refer to a reported denial. Never infer disclosure from a click
+            # or repeat the raw description, including any credential values.
+            description = ctx.facts.get("description")
+            narrative = str(description.value) if description else ""
+            denial = re.compile(
+                r"\b(?:(?:entered|typed|submitted|shared|provided) nothing\b|(?:(?:did not|didn['’]t) (?:enter|type|submit|give|share|provide)"
+                r"|never (?:entered|typed|submitted|gave|shared|provided|enter|type|submit|give|share|provide)) "
+                r"(?:any (?:information|details|data)|anything)\b)", re.I
+            )
+            negative = denial.search(narrative)
+            uncertain = re.search(
+                r"\b(?:if|maybe|might|unsure|gave|shared|entered|submitted|provided|typed|sent|disclosed)\b|\?",
+                denial.sub("", narrative), re.I
+            )
+            if negative and not uncertain:
+                return "You said you entered no information. You did not report sharing credentials in that description."
+            return "I cannot tell from the recorded description whether you shared credentials. Please don’t type them here."
         if action in {"financialLoss","platform"}:
             fact = ctx.facts.get(action)
             if fact and fact.value:
@@ -30,6 +60,15 @@ def record_answer(db, incident, ctx, text, goal=None):
                 if goal.lang != "en":
                     return recall({action:value}, goal.lang)
                 return f"You mentioned {value}." if action=="platform" else f"You reported a loss of {value}. Please review it before filing."
+            if action == "platform":
+                name = mentioned_provider(db, incident)
+                if name:
+                    return {
+                        "ta": f"நீங்கள் குறிப்பிட்ட செயலி {name}.",
+                        "ta-Latn": f"Neenga sonna app {name}.",
+                    }.get(goal.lang, f"You mentioned {name} in this chat.")
+                if goal.lang == "ta":
+                    return "எந்தச் செயலி என்று உறுதியாகத் தெரியவில்லை."
             return "I have no recorded value for that detail yet."
     stripped = text.strip()
     if re.fullmatch(r"(?:what|show(?: me)?) (?:my )?(?:confirmed )?evidence(?: (?:have I|did I) confirm(?:ed)?(?: so far)?)?[?!. ]*", stripped, re.I):
@@ -40,7 +79,7 @@ def record_answer(db, incident, ctx, text, goal=None):
         action = "date"
     elif re.fullmatch(r"(?:is my (?:incident information|incident|information)|is it) ready for (?:a|the) report[?!. ]*|can I prepare a (?:draft )?report(?: now)?[?!. ]*", stripped, re.I):
         action = "readiness"
-    if (goal and goal.primary == G.PRIVACY) or re.search(r"\b(?:personal (?:information|data|details)|data about me)\b", text, re.I) and re.search(r"sav|stor|retain|keep|record", text, re.I):
+    if (goal and goal.primary == G.PRIVACY) or (goal is None and storage_question(text)):
         fields = [key for key, fact in ctx.facts.items() if fact.value is not None and not key.startswith("evidence_")]
         return (
             "This session stores chat messages after sensitive-value filtering, including this question. "

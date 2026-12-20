@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, ArrowUp, Loader2, Plus } from 'lucide-react';
+import { AlertTriangle, ArrowUp, Loader2, Mic, Plus, Square, Undo2 } from 'lucide-react';
 import { detectSensitiveInput } from '@/lib/sensitiveInput';
+import { useDictation, type Language } from '../useDictation';
 import { cn } from '@/lib/cn';
 
 const MAX_LENGTH = 2000;
@@ -34,9 +35,16 @@ export function ChatComposer({
   };
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [undo, setUndo] = useState<string | null>(null);
+  const voice = useDictation(Boolean(disabled || attaching), text => {
+    setUndo(value);
+    setValue([value.trimEnd(), text].filter(Boolean).join(' '));
+    textareaRef.current?.focus();
+  });
+  const listening = voice.stage === 'listening';
   const warning = detectSensitiveInput(value);
   const tooLong = value.length > MAX_LENGTH;
-  const canSend = Boolean(value.trim()) && !disabled && !tooLong && !warning;
+  const canSend = Boolean(value.trim()) && !disabled && !voice.busy && !tooLong && !warning;
 
   useEffect(() => {
     const node = textareaRef.current;
@@ -48,6 +56,8 @@ export function ChatComposer({
   async function submit() {
     const text = value.trim();
     if (!text || !canSend) return;
+    setUndo(null);
+    voice.clearNotice();
     setValue('');
     await onSend(text);
     textareaRef.current?.focus();
@@ -62,8 +72,10 @@ export function ChatComposer({
               <button
                 key={suggestion}
                 type="button"
-                disabled={disabled}
+                disabled={disabled || voice.busy}
                 onClick={() => {
+                  voice.clearNotice();
+                  setUndo(null);
                   setValue(suggestion);
                   textareaRef.current?.focus();
                 }}
@@ -90,8 +102,11 @@ export function ChatComposer({
             ref={textareaRef}
             id="chat-input"
             value={value}
-            onChange={(event) => setValue(event.target.value)}
+            readOnly={voice.busy}
+            onChange={(event) => { voice.clearNotice(); setUndo(null); setValue(event.target.value); }}
             onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return;
+              if (event.key === 'Escape') voice.cancel();
               if (event.key === 'Enter' && !event.shiftKey) {
                 event.preventDefault();
                 void submit();
@@ -110,7 +125,7 @@ export function ChatComposer({
                 <button
                   type="button"
                   onClick={onAttach}
-                  disabled={disabled || attaching}
+                  disabled={disabled || attaching || voice.busy}
                   aria-label="Attach non-sensitive evidence"
                   title="Attach screenshots or PDFs. Mask OTPs, PINs and full card numbers first."
                   className="grid size-8 place-items-center rounded-full text-ink-2 transition-colors hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:opacity-50"
@@ -123,18 +138,46 @@ export function ChatComposer({
                 </button>
               ) : null}
               {typeof attachedCount === 'number' && attachedCount > 0 ? (
-                <span className="rounded-full border border-line bg-base-2 px-2 py-0.5 text-[10.5px] text-ink-3">
+                <span className="hidden rounded-full border border-line bg-base-2 px-2 py-0.5 text-[10.5px] text-ink-3 sm:inline">
                   {attachedCount} file{attachedCount === 1 ? '' : 's'}
                 </span>
               ) : null}
-              <p className="hidden truncate text-[10.5px] text-ink-3 sm:block">
+              <button
+                type="button"
+                onClick={listening ? voice.stop : voice.start}
+                disabled={disabled || attaching || (voice.busy && !listening)}
+                aria-label={voice.tamil ? (listening ? 'குரல் பதிவை நிறுத்து' : 'குரல் பதிவைத் தொடங்கு') : (listening ? 'Stop voice typing' : 'Start voice typing')}
+                title="Speak for up to 25 seconds. Audio stays on this device."
+                className={cn('flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium focus-visible:ring-2 focus-visible:ring-ink disabled:opacity-60',
+                  listening ? 'bg-red-50 text-red-800' : 'bg-base-2 text-ink hover:bg-elevated')}
+              >
+                {listening ? <Square className="size-4 fill-current" /> : voice.busy
+                  ? <Loader2 className="size-4 animate-spin" /> : <Mic className="size-4" />}
+                {voice.tamil ? (listening ? 'நிறுத்து' : 'பேசு') : (listening ? 'Stop' : 'Speak')}
+              </button>
+              {voice.busy ? (
+                <button type="button" onClick={voice.cancel} className="min-h-10 px-2 text-xs text-ink-2 underline">{voice.tamil ? 'ரத்து' : 'Cancel'}</button>
+              ) : (
+                <select
+                  aria-label="Spoken language"
+                  className="min-h-10 max-w-24 rounded-lg bg-white text-xs text-ink-2"
+                  value={voice.language}
+                  disabled={disabled}
+                  onChange={event => voice.setLanguage(event.target.value as Language)}
+                >
+                  <option value="english">English</option>
+                  <option value="tamil">தமிழ்</option>
+                  <option value="auto">Auto</option>
+                </select>
+              )}
+              <p className="hidden truncate text-[10.5px] text-ink-3 md:block">
                 Enter to send · Shift + Enter for a new line
               </p>
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
               {value.length > 1600 ? (
-                <span className={cn('text-[10px]', tooLong ? 'text-danger' : 'text-ink-3')}>
+                <span className={cn('hidden text-[10px] sm:inline', tooLong ? 'text-danger' : 'text-ink-3')}>
                   {value.length}/{MAX_LENGTH}
                 </span>
               ) : null}
@@ -151,6 +194,22 @@ export function ChatComposer({
           </div>
         </div>
 
+        <div role="status" aria-live="polite" className="text-center text-xs text-ink-2">
+          {(voice.status || undo !== null) && (
+            <div className="mt-2">
+              {voice.status || (undo !== null && (voice.tamil
+                ? 'செய்தியையும் தொகைகளையும் சரிபார்த்த பிறகு அனுப்புங்கள்.'
+                : 'Check the words and amounts before sending.'))}
+              {undo !== null && !voice.busy && (
+                <button type="button" onClick={() => { voice.clearNotice(); setValue(undo); setUndo(null); }}
+                  className="ml-2 inline-flex items-center gap-1 rounded-lg py-1 font-medium underline">
+                  <Undo2 className="size-3" /> {voice.tamil ? 'மீட்டமை' : 'Undo dictation'}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+        {tooLong && <p role="alert" className="text-center text-xs text-danger">Shorten your message to {MAX_LENGTH} characters before sending.</p>}
         {warning ? (
           <p
             id="chat-sensitive-warning"
@@ -163,7 +222,8 @@ export function ChatComposer({
         ) : null}
 
         <p className="mt-2 text-center text-[10.5px] leading-relaxed text-ink-3">
-          Never share passwords, OTPs, UPI PINs or complete card details.
+          {voice.tamil ? 'தமிழ் குரல் உள்ளீடு சோதனை நிலையில் உள்ளது. உரையைச் சரிபார்க்கவும். OTP, PIN, கடவுச்சொல் சொல்ல வேண்டாம்.'
+            : 'Audio stays on this device. Never share passwords, OTPs, UPI PINs or complete card details.'}
         </p>
       </div>
     </div>

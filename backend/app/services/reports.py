@@ -63,10 +63,12 @@ def draft(incident):
             fact = ctx.facts.get(key)
             if fact and fact.status == AnswerStatus.PROVIDED and key != "category":
                 value = filing_value(key, fact.value)
+                if fact.direct_answer and key == "actionsTaken" and fact.value == []:
+                    value = "Nothing yet"
                 if value:
                     # Intake also stores parsed amounts, times and platforms as PROVIDED.
                     # Only direct testimony and explicitly reviewed fields enter the account.
-                    if key in {"description", "evidenceReferences"} or fact.source_message_id == "user-edit":
+                    if key in {"description", "evidenceReferences"} or fact.direct_answer or fact.source_message_id == "user-edit":
                         fields[key] = value
                     else:
                         suggestions[key] = value
@@ -81,6 +83,23 @@ def draft(incident):
     }
 
 
+def differences(saved, latest):
+    """Compare both the value and whether it is only a suggestion."""
+    def entry(snapshot, key):
+        if key in snapshot["fields"]:
+            return {"value": snapshot["fields"][key], "suggested": False}
+        value = snapshot["assessment"] if key == "category" else snapshot["suggestions"].get(key)
+        return {"value": value, "suggested": bool(value)}
+
+    changes = []
+    for _, _, rows in LAYOUT:
+        for key, label in rows:
+            old, new = entry(saved, key), entry(latest, key)
+            if old != new:
+                changes.append({"field": key, "label": label, "saved": old, "latest": new})
+    return changes
+
+
 def document(incident, record):
     snap = record.report_snapshot
     fields = snap["fields"]
@@ -90,7 +109,7 @@ def document(incident, record):
         label="Provisional classification", value=assessment or "Unavailable",
         provenance="ai_suggested" if assessment else "system",
         suggestedField="category" if assessment and not fields.get("category") else None,
-    )]
+    )] if assessment and not fields.get("category") else []
     for section_id, title, layout in LAYOUT:
         rows = []
         for key, label in layout:
@@ -104,19 +123,30 @@ def document(incident, record):
             rows.extend(ReportRow(label="Attachment reference", value=ref, provenance="system")
                         for ref in snap["attachments"])
         sections.append(ReportSection(id=section_id, title=title, rows=rows))
-    sections.append(ReportSection(id="assessment", title="Assistant assessment", rows=suggestions))
+    if suggestions:
+        sections.append(ReportSection(id="assessment", title="Assistant assessment", rows=suggestions))
     sections.append(ReportSection(id="official", title="Official reporting guidance for India", rows=[
         ReportRow(label="Filing options", provenance="system",
                   value="File at https://cybercrime.gov.in/. For suspected financial fraud, call 1930 promptly "
                         "and notify your bank. For immediate danger, call 112.")
     ]))
+    stale = snap["sourceVersion"] != incident.version
+    refresh = {}
+    if stale:
+        latest = draft(incident)
+        refresh["refresh"] = {
+            "sourceVersion": latest["sourceVersion"],
+            "differences": differences(snap, latest),
+            "attachmentsChanged": latest["attachments"] != snap["attachments"],
+        }
     return {
-        "sourceChanged": snap["sourceVersion"] != incident.version,
+        **refresh,
+        "sourceChanged": stale,
         "incidentId": str(incident.id),
         "reference": incident.reference,
         "generatedAt": utc_iso(record.generated_at),
-        "statusLabel": "Confirmed" if snap["confirmed"] else "Draft",
-        "confirmed": snap["confirmed"],
+        "statusLabel": "Review required" if stale else ("Confirmed" if snap["confirmed"] else "Draft"),
+        "confirmed": snap["confirmed"] and not stale,
         "revision": snap["revision"],
         "categoryLabel": fields.get("category") or "Incident report",
         "sections": [s.model_dump(exclude_none=True) for s in sections],

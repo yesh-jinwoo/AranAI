@@ -4,8 +4,9 @@ import { flushSync } from 'react-dom';
 import { Button } from '@/components/ui/Button';
 import { ReportDocument } from './ReportDocument';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { isApiError } from '@/lib/errors';
 import { reportService } from '@/services/reportService';
-import type { IncidentReport } from '@/types/report';
+import type { IncidentReport, ReportChoices } from '@/types/report';
 
 export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted }: {
   report: IncidentReport | null;
@@ -14,6 +15,7 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
   onChange: (report: IncidentReport) => void;
   onDeleted: () => void;
 }) {
+  const [choices, setChoices] = useState<ReportChoices>({});
   const [changes, setChanges] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -21,6 +23,7 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
   const [printing, setPrinting] = useState(false);
   const close = () => {
     if (busy || (Object.keys(changes).length && !window.confirm('Discard unsaved edits?'))) return;
+    setChoices({});
     setChanges({});
     setEditing(false);
     setPrinting(false);
@@ -46,18 +49,42 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
     setBusy(true);
     setNotice('');
     try { await action(); }
-    catch { setNotice('Could not finish. Reopen the report to load its latest saved revision.'); }
+    catch (error) {
+      if (isApiError(error) && error.status === 409) {
+        if (editing) {
+          setNotice('The report changed while you were editing. Your unsaved text is still here. Keep a copy before reopening the report.');
+          return;
+        }
+        // The incident can change without changing the worksheet revision.
+        // Do not carry prior choices forward or automatically retry a write.
+        setChoices({});
+        try {
+          const latest = await reportService.get(current.incidentId);
+          onChange(latest);
+          setNotice('The details changed again. Review the latest version before continuing.');
+          return;
+        } catch {
+          // A deleted worksheet or expired session cannot be reloaded.
+        }
+      }
+      setNotice('Could not finish. Reopen the report to load its latest saved revision.');
+    }
     finally { setBusy(false); }
   }
 
   async function verified() {
     const latest = await reportService.get(current.incidentId);
-    if (!latest.confirmed || latest.revision !== current.revision) throw new Error('Review required');
+    if (latest.sourceChanged || !latest.confirmed || latest.revision !== current.revision) {
+      onChange(latest);
+      setChoices({});
+      setNotice('The report changed. Review the latest details before exporting.');
+      return null;
+    }
     return latest;
   }
 
   async function print() {
-    await verified();
+    if (!await verified()) return;
     flushSync(() => setPrinting(true));
     document.body.classList.add('printing-report');
     try {
@@ -72,6 +99,7 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
 
   async function copy() {
     const latest = await verified();
+    if (!latest) return;
     const fields = latest.sections.filter(s => !['assessment', 'official'].includes(s.id))
       .flatMap(s => s.rows.map(r => r.label + ': ' + r.value));
     await navigator.clipboard.writeText([latest.reference, ...fields].join('\n'));
@@ -83,7 +111,12 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
       className="report-review no-print fixed inset-0 z-[75] flex flex-col bg-base-2">
       <header className="flex flex-wrap items-center gap-2 border-b border-line bg-white p-3">
         <strong className="mr-auto">{report.statusLabel} · {report.reference}</strong>
-        {editing ? <>
+        {report.sourceChanged ? <>
+          <Button disabled={busy || !report.refresh || report.refresh.differences.some(d => !choices[d.field])}
+            onClick={() => void run(async () => onChange(await reportService.refresh(current, choices)))}>
+            Update draft
+          </Button>
+        </> : editing ? <>
           <Button disabled={busy} onClick={() => void run(async () => onChange(await reportService.save(current, changes)))}>Save draft</Button>
           <Button disabled={busy} variant="secondary" onClick={() => { setChanges({}); setEditing(false); }}>Cancel edits</Button>
         </> : <>
@@ -103,7 +136,28 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
       <main className="min-h-0 flex-1 overflow-auto px-3 py-5">
         <div className="mx-auto mb-4 max-w-[820px] space-y-2">
           <p>Review the details in English or Tamil. Leave missing details blank. Confirmation enables local PDF export and copying.</p>
-          {report.sourceChanged && <p>The incident details have changed since this report was created. Review this snapshot or delete it and reopen the report to start from the latest details.</p>}
+          {report.sourceChanged && <section aria-label="Review incident changes" className="space-y-3 rounded border bg-white p-4">
+            <h2 className="font-semibold">Your incident has changed</h2>
+            <p>Choose which details to keep. Update the draft, then review it again before confirming. Suggestions stay unconfirmed.</p>
+            {report.refresh?.attachmentsChanged && <p>Updating will replace attachment references with the current incident’s references.</p>}
+            {report.refresh?.differences.map(({field, label, saved, latest}) => (
+              <fieldset key={field} disabled={busy}>
+                <legend className="font-medium">{label}</legend>
+                {(['keep', 'latest'] as const).map(choice => {
+                  const entry = choice === 'keep' ? saved : latest;
+                  return <label key={choice} className="flex gap-2 py-1">
+                    <input type="radio" name={field} checked={choices[field] === choice}
+                      onChange={() => setChoices(prev => ({...prev, [field]: choice}))} />
+                    <span className="min-w-0 whitespace-pre-wrap break-words">
+                      {choice === 'keep' ? 'Keep draft' : 'Use latest'} · {entry.value ?? 'Unknown'}
+                      {entry.suggested && ' (suggestion only)'}
+                    </span>
+                  </label>;
+                })}
+              </fieldset>
+            ))}
+            {report.refresh?.differences.length === 0 && <p>The written details match. Update to review the latest incident version.</p>}
+          </section>}
           <p role="status">{notice}</p>
           {editing && report.sections.flatMap(s => s.rows).map(row => {
             const key = row.field;

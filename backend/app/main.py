@@ -17,7 +17,8 @@ from sqlalchemy.exc import SQLAlchemyError
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings(); configure_database(settings.database_url)
-    app = FastAPI(title="ARAN AI API", version="0.1.0", docs_url="/docs" if settings.debug else None, redoc_url=None)
+    app = FastAPI(title="ARAN AI API", version="0.1.0", docs_url="/docs" if settings.debug else None, redoc_url=None,
+                  openapi_url=None if settings.app_env == "production" else "/openapi.json")
     app.state.agent = Engine(detector=load_detector())
     from app.llm.provider import Ollama
     app.state.generator = Ollama(settings) if settings.llm_enabled else None
@@ -46,15 +47,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     return error_response(413, 'payload_too_large', 'The request body is too large.')
                 chunks.append(chunk)
             request._body = b''.join(chunks)
-            resp = await call_next(request)
-            resp.headers.setdefault("X-Content-Type-Options", "nosniff")
-            resp.headers.setdefault("X-Frame-Options", "DENY")
-            resp.headers.setdefault("Referrer-Policy", "no-referrer")
-            resp.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-            return resp
+            return await call_next(request)
         finally:
             if upload:
                 upload_connections.release()
+    @app.middleware("http")
+    async def response_headers(request: Request, call_next):
+        resp = await call_next(request)
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "DENY")
+        resp.headers.setdefault("Referrer-Policy", "no-referrer")
+        resp.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        resp.headers.setdefault("Cache-Control", "no-store")
+        return resp
+
     async def database_error(request, exc):
         return error_response(503, 'database_unavailable', 'The service database is currently unavailable.')
     app.add_exception_handler(SQLAlchemyError, database_error)

@@ -5,11 +5,19 @@ import {
   makeField,
   mergeIncident,
   deriveStatus,
+  describeFieldValue,
 } from '@/lib/incident';
 import { detectSensitiveInput, redactSensitive } from '@/lib/sensitiveInput';
 import { buildReport } from '@/lib/report';
 
 describe('Incident domain logic', () => {
+  it('distinguishes an empty action list from an unanswered question', () => {
+    const incident = emptyIncident('review', 'CR-0001');
+    expect(describeFieldValue(incident, 'actionsTaken')).toBe('Not provided');
+    incident.actionsTaken = makeField<string[]>([]);
+    expect(describeFieldValue(incident, 'actionsTaken')).toBe('No actions reported');
+  });
+
   it('initializes empty incident with correct default values and zero completeness', () => {
     const inc = emptyIncident('test_1', 'CR-0001');
     expect(inc.id).toBe('test_1');

@@ -31,8 +31,13 @@ NEGATED_SCAM = re.compile(
 )
 SUBMISSION_STATUS = re.compile(
     r"\b(?:did|have|has)\s+(?:you|the app|aran(?:[ .]?ai)?)\s+"
-    r"(?:already\s+)?(?:submit(?:ted)?|filed?|sent)\b.{0,70}\b(?:report|complaint|case)\b"
+    r"(?:already\s+)?(?:submit(?:ted)?|filed?|sent|register(?:ed)?|lodged?)\b.{0,70}\b(?:report|complaint|case)\b"
     r"|(?:நீங்கள்|நீ|ARAN).{0,45}புகாரை.{0,35}(?:சமர்ப்பித்த|அனுப்பின)", re.I
+)
+EXTERNAL_STATUS = re.compile(
+    r"^(?:has|was|is)\s+(?:(?:my|the|a)\s+)?(?:complaint|case|report|anything)\s+"
+    r"(?:already\s+)?(?:been\s+)?(?:submitted|filed|registered|lodged)(?: yet| already| for me)?[?!. ]*$",
+    re.IGNORECASE,
 )
 SUBMISSION_REPLIES = {
     "en": "No. ARAN AI does not submit complaints to the police or the official portal. It can help you prepare a draft. After you submit a trackable complaint on the official portal, use the acknowledgement number it issues to check the status.",
@@ -56,6 +61,11 @@ def payment_under_deception(text):
 
 
 def submission_status(text, lang):
+    if EXTERNAL_STATUS.fullmatch(text.strip()):
+        return (
+            "ARAN AI does not submit complaints. I cannot check whether a complaint "
+            "was filed elsewhere. If you filed one, check the confirmation you received."
+        )
     return SUBMISSION_REPLIES.get(lang, SUBMISSION_REPLIES["en"]) if SUBMISSION_STATUS.search(text) else None
 
 
@@ -408,3 +418,12 @@ def parse_pdf_download_request(text: str) -> PdfDownloadRequest | None:
     if _PDF_EN.search(clean) or _PDF_TA.search(clean) or _PDF_TANGLISH.search(clean):
         return PdfDownloadRequest(explicit_pdf=("pdf" in clean.lower()))
     return None
+
+
+def storage_question(text: str) -> bool:
+    """Distinguish questions about retention from descriptions of ongoing abuse."""
+    return bool(
+        re.search(r"\b(?:what|which|how|you|aran|this app|this session|^do|^does|^is|^are|^have|^has)\b", text, re.I)
+        and re.search(r"\b(?:personal|information|data|details|about me)\b", text, re.I)
+        and re.search(r"\b(?:sav(?:e[ds]?|ing)|stor(?:e[ds]?|ing|age)|retain(?:ed|s|ing)?|keep|kept|record(?:ed|s|ing)?)\b", text, re.I)
+    )

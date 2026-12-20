@@ -1,0 +1,28 @@
+# Loopback-only TLS rehearsal. Use a fresh project name and synthetic data.
+services:
+  postgres:
+    container_name: !reset null
+    ports: !reset []
+    restart: "no"
+  backend:
+    container_name: !reset null
+    ports: !reset []
+    restart: "no"
+    environment:
+      APP_ENV: production
+      ARAN_DEBUG: "false"
+      CORS_ALLOWED_ORIGINS: https://localhost:8443
+      API_V1_PREFIX: /api/v1
+      LLM_ENABLED: "true"
+  frontend:
+    container_name: !reset null
+    restart: "no"
+    build:
+      args:
+        VITE_API_BASE_URL: https://localhost:8443/api/v1
+        VITE_DATA_SOURCE: api
+    ports: !override
+      - "127.0.0.1:8443:443"
+    volumes:
+      - ./ops/qa.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${ARAN_QA_TLS:?Provide temporary QA certificate directory}:/etc/aran-tls:ro

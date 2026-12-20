@@ -114,3 +114,85 @@ def test_review_respects_explicit_language_offline(app):
         assert response.json()["messages"][0]["generation"] == "language_preference"
         assert client.get(base).json()["description"]["value"] is None
         assert client.post(base + "/reports/review", json={}).json()["language"] == "ta"
+
+
+def test_worksheet_preserves_direct_answers_after_unclear_opening(app):
+    from test_conversations import send, start
+
+    with TestClient(app) as client:
+        incident = start(client)
+        path = f"/api/v1/incidents/{incident}"
+        for text in ("hi", "zxdf", "Hacked social media account"):
+            assert send(client, incident, text).is_success
+        reply = client.post(path + "/classification/confirm", json={
+            "category": "social_media_hacking", "confirmedByUser": True
+        }).json()
+        for field, text in [
+            ("occurredAt", "Last week"), ("platform", "WhatsApp"),
+            ("accountAccessible", "unknown"), ("suspects", "I don’t have one"),
+            ("actionsTaken", "Nothing yet"), ("evidenceReferences", "skip"),
+        ]:
+            assert reply["nextField"] == field
+            reply = send(client, incident, text).json()
+        assert reply["conversationState"] == "ready_for_review"
+        draft = client.post(path + "/report", json={"acknowledgeDisclaimer": True}).json()
+        rows = [r for s in draft["sections"] for r in s["rows"]]
+        facts = {r["field"]: r["value"] for r in rows if "field" in r}
+        assert facts["description"] == "Hacked social media account"
+        assert facts["occurredAt"] == "Last week"
+        assert facts["platform"] == "WhatsApp"
+        assert facts["actionsTaken"] == "Nothing yet"
+        assert facts["evidenceReferences"] == "Unknown"
+        assert not any(r["label"] == "Provisional classification" for r in rows)
+        assert not draft["confirmed"]
+        assert client.get(path + "/report").json() == draft
+
+
+def test_stale_worksheet_requires_review_and_preserves_selected_edits(app):
+    with TestClient(app) as client, TestClient(app) as other:
+        path = "/api/v1/incidents/" + client.post("/api/v1/incidents", json={}).json()["id"]
+        url = path + "/report"
+        assert client.patch(path, json={"description": "Initial description", "platform": "Gmail"}).is_success
+        first = client.post(url, json={"acknowledgeDisclaimer": True}).json()
+        edited = client.patch(url, json={"revision": first["revision"], "changes": {
+            "description": "Manually edited narrative"}}).json()
+        approved = client.post(url + "/confirm", json={"revision": edited["revision"], "confirmed": True}).json()
+        assert client.patch(path, json={"platform": "Outlook"}).is_success
+        revision = approved["revision"]
+        assert client.post(url + "/confirm", json={"revision": revision, "confirmed": True}).status_code == 409
+        stale = client.get(url).json()
+        assert stale["sourceChanged"] and not stale["confirmed"]
+        review = stale["refresh"]
+        assert {d["field"] for d in review["differences"]} == {"platform", "description"}
+        payload = {"revision": revision, "sourceVersion": review["sourceVersion"],
+                   "choices": {"description": "keep", "platform": "latest"}}
+        assert other.patch(url, json=payload).status_code == 404
+        assert client.patch(url, json={**payload, "choices": {}}).status_code == 409
+        assert client.patch(url, json={**payload, "revision": first["revision"]}).status_code == 409
+        assert client.patch(path, json={"platform": "WhatsApp"}).is_success
+        assert client.patch(url, json=payload).status_code == 409
+        payload["sourceVersion"] = client.get(url).json()["refresh"]["sourceVersion"]
+        updated = client.patch(url, json=payload).json()
+        assert not updated["sourceChanged"] and not updated["confirmed"]
+        assert updated["revision"] != revision
+        assert "Manually edited narrative" in str(updated) and "WhatsApp" in str(updated)
+        assert client.get(url).json() == updated
+        assert client.patch(url, json=payload).status_code == 409
+
+
+def test_refresh_never_promotes_an_extracted_amount(app):
+    from test_conversations import send, start
+
+    with TestClient(app) as client:
+        key = start(client)
+        url = f"/api/v1/incidents/{key}/report"
+        first = client.post(url, json={"acknowledgeDisclaimer": True}).json()
+        assert send(client, key, "UPI fraud. I lost INR 120 on PhonePe.").is_success
+        comparison = client.get(url).json()["refresh"]
+        choices = {row["field"]: "latest" for row in comparison["differences"]}
+        assert "financialLoss" in choices
+        result = client.patch(url, json={"sourceVersion": comparison["sourceVersion"],
+                                         "revision": first["revision"], "choices": choices}).json()
+        rows = [row for s in result["sections"] for row in s["rows"]]
+        assert any(r.get("field") == "financialLoss" and r["value"] == "Unknown" for r in rows)
+        assert any(r.get("suggestedField") == "financialLoss" and r["provenance"] == "ai_suggested" for r in rows)

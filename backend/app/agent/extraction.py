@@ -69,7 +69,13 @@ class Extractor:
     def extract(self, text, context, message_id):
         result = {}
         def put(key, value):
-            result[key] = Fact(value, AnswerStatus.PROVIDED, message_id)
+            # Only verbatim replies to the corresponding question are testimony.
+            direct = pending == key and (
+                (key in {'occurredAt', 'platform'} and isinstance(value, str)
+                 and value.casefold() == text.strip().casefold())
+                or (key == 'actionsTaken' and value in ([], [text]))
+            )
+            result[key] = Fact(value, AnswerStatus.PROVIDED, message_id, direct)
         pending = context.pending_question
         correction = bool(re.search(r'\b(actually|correction|correct that|instead|it was)\b', text, re.I))
         if re.fullmatch(r"skip|unknown|not sure|i don[’']?t know|i don[’']?t have one", text.strip(), re.I):

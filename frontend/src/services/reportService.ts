@@ -26,6 +26,7 @@ import type {
   IncidentReport,
   IncidentTimeline,
   ReportApproveRequest,
+  ReportChoices,
   ReportDraft,
   ReportDraftRequest,
   ReportListResponse,
@@ -205,6 +206,13 @@ export const reportService = {
     if (env.isMock) return mockReview(report.incidentId, report.revision, changes);
     return apiClient.patch<IncidentReport>(endpoints.incidents.report(report.incidentId), {
       revision: report.revision, changes,
+    });
+  },
+
+  async refresh(report: IncidentReport, choices: ReportChoices) {
+    if (!report.refresh || env.isMock) throw new Error('Current incident required');
+    return apiClient.patch<IncidentReport>(endpoints.incidents.report(report.incidentId), {
+      revision: report.revision, sourceVersion: report.refresh.sourceVersion, choices,
     });
   },
 

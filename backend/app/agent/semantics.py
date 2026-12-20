@@ -245,7 +245,7 @@ REQUEST = re.compile(
     r"|உதவ|மாற்ற|திருத்த|செய்|விளக்|தெரி|புரி|வேண்|என்ன|எந்த|எது|எதை|எப்படி|சொல்|அடுத்து|தேர்வு|\?"
 )
 SUBJECT = re.compile(
-    r"\b(?:bank|account|profile|login|transaction|money|amount|app|case|card|access|device|phone|payment|otp|password|pin|upi|complaint|crime|cyber\w*|report\w*|draft|police|scam|fraud|safe\w*|protect\w*|phish\w*|threat\w*|hack\w*|proof|screenshot\w*|attachment\w*|evidence|documents?|data|store|save|location|keep|retain|privacy|personal|website|site|url|link|portal|track|status|recover\w*|puga+r|panam|kaasu|aatharam|thogai|incident|identity|harass\w*|photo|message|email|gmail|instagram|whatsapp)\b"
+    r"\b(?:bank|account|profile|login|transaction|money|amount|app|platform|service|case|card|access|device|phone|payment|otp|password|pin|upi|complaint|crime|cyber\w*|report\w*|draft|police|scam|fraud|safe\w*|protect\w*|phish\w*|threat\w*|hack\w*|proof|screenshot\w*|attachment\w*|evidence|documents?|data|store|save|location|keep|retain|privacy|personal|website|site|url|link|portal|track|status|recover\w*|puga+r|panam|kaasu|aatharam|thogai|incident|identity|harass\w*|photo|message|email|gmail|instagram|whatsapp)\b"
     r"|கணக்|புகா|வங்கி|கடவுச்|அறிக்|செயலி|பணம்|இழப்|ஆதார|சான்ற|மோசடி|ஆவண|தகவல்|தனியுரிமை|மிரட்ட|தள|இணைப்|பாதுகா|எண்|திருட|படம்|கடன்|சேமி|இருப்பிட|மீட்க|மின்னஞ்ச|செய்தி"
 )
 

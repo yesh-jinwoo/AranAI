@@ -370,6 +370,12 @@ def compose(provider: Provider, ctx, text, notices, hits, mode, lang, memory=Non
             provider.settings.llm_max_tokens,
         )
         lines = validate(result, supports, lang)
+        if mode == "guidance":
+            # Control hints are not approved source material, even if the
+            # semantic verifier would accept them as a loose paraphrase.
+            hints = {ref["preserve"].casefold().rstrip(".") for ref in data["supports"] if "preserve" in ref}
+            if any(hint in " ".join(line.casefold().split()) for hint in hints for line in lines):
+                raise GenerationError("unsupported_claim")
         if mode == "context" and lines == supports:
             raise GenerationError("invalid_text")
         for line, (chunk, _) in zip(lines, hits):

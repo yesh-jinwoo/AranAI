@@ -18,4 +18,4 @@ COPY app ./app
 USER aran
 EXPOSE 8000
 
-CMD ["sh", "-c", "alembic upgrade head && python -m app.knowledge.ingest sync && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "alembic upgrade head && python -m app.knowledge.ingest sync && exec uvicorn app.main:app --no-access-log --host 0.0.0.0 --port 8000"]

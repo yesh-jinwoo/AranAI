@@ -238,3 +238,38 @@ def prior_focus(db, item, previous, text):
         .limit(1)
     )
     return db.scalar(stmt) or previous
+
+
+def mentioned_provider(db, item, *, bank=False):
+    """Recall a single named service from a recent question without creating a fact."""
+    from app.knowledge.retrieval import DENIED_PROVIDER, PROVIDER_NAMES, provider_text
+
+    names = {"instagram": "Instagram", "facebook": "Facebook", "whatsapp": "WhatsApp",
+             "gmail": "Gmail", "outlook": "Outlook", "hotmail": "Hotmail",
+             "google": "Google", "microsoft": "Microsoft"}
+    banks = {
+        "sbi": "SBI", "state bank of india": "SBI", "hdfc": "HDFC Bank",
+        "icici": "ICICI Bank", "axis bank": "Axis Bank", "indian bank": "Indian Bank",
+        "canara bank": "Canara Bank", "bank of baroda": "Bank of Baroda",
+        "indian overseas bank": "Indian Overseas Bank", "kotak": "Kotak",
+    }
+    turns = db.scalars(
+        select(Message).where(Message.incident_id == item.id, Message.role == MessageRole.user)
+        .order_by(Message.created_at.desc(), Message.id.desc()).limit(6)
+    )
+    for row in turns:
+        if (row.turn_result or {}).get("incident_revision") != item.version:
+            break
+        if contains_directive(row.content):
+            continue
+        if bank:
+            matches = {label for name, label in banks.items()
+                       if re.search(rf"\b{name}\b", row.content, re.IGNORECASE)}
+            if matches:
+                return matches.pop() if len(matches) == 1 else None
+            continue
+        text = DENIED_PROVIDER.sub(" ", provider_text(row.content))
+        found = set(re.findall(rf"\b(?:{PROVIDER_NAMES})\b", text))
+        if found:
+            return names.get(found.pop()) if len(found) == 1 else None
+    return None

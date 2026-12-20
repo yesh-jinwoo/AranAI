@@ -15,7 +15,18 @@ TRANSFORM = re.compile(
 COUNTS = "one two three four five six".split()
 
 
+# A language-only turn refers to the last answer, not a new incident.
+ONE_TURN_LANGUAGE = re.compile(
+    r"(?:(?:அதை |இதை )?(?:தமிழில்|ஆங்கிலத்தில்|தங்கிலிஷில்)(?: (?:சொல்லுங்கள்|சொல்லுங்க|கூறுங்கள்|மொழிபெயர்க்கவும்))?"
+    r"|(?:please )?(?:(?:say|repeat|translate|tell me)(?: that| it)? )?(?:in|into) (?:english|tamil|th?anglish)"
+    r"|(?:(?:adha|atha) )?(?:tamil|english|th?anglish)[ -]la(?: sollunga)?)(?: please)?[.?! ]*",
+    re.IGNORECASE,
+)
+
+
 def intent(text):
+    if ONE_TURN_LANGUAGE.fullmatch(text.strip()):
+        return "rewrite"
     if re.fullmatch(
         r"(?:please )?(?:answer in|reply in|switch to|speak|use|I prefer) (?:tamil|english|th?anglish)(?: from now on)?[.! ]*",
         text.strip(),

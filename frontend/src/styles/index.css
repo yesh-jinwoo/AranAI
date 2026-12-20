@@ -226,3 +226,33 @@
   font-family: "Report Tamil", system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
+
+@media print {
+  /* Keep short worksheets on one A4 sheet without reducing text size. */
+  .report-print-root .paper > header {
+    padding-bottom: 8px;
+    break-after: avoid;
+  }
+
+  .report-print-root .paper > div {
+    margin-top: 12px;
+  }
+
+  .report-print-root .paper > div > section {
+    margin-bottom: 10px;
+  }
+
+  .report-print-root .paper dl > div {
+    padding-block: 4px;
+  }
+
+  /* Long testimony must flow from the first page rather than push the
+     entire account onto a new sheet, leaving only the title behind. */
+  .report-print-root .paper section:first-child {
+    break-inside: auto;
+  }
+
+  .report-print-root .paper h2 {
+    break-after: avoid;
+  }
+}

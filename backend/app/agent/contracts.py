@@ -26,6 +26,7 @@ class Fact:
     value: object
     status: AnswerStatus
     source_message_id: str
+    direct_answer: bool = False
 
 
 @dataclass(frozen=True)

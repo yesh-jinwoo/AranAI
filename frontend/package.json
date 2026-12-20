@@ -6,6 +6,8 @@
   "description": "Frontend for the Cyber Crime Reporting AI Assistant (CT-AICS-05)",
   "scripts": {
     "dev": "vite",
+    "voice:setup": "node scripts/voice.mjs",
+    "voice:check": "node scripts/voice.mjs --check",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

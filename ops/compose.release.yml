@@ -1,0 +1,87 @@
+# Dedicated stack. Never attach an existing development or customer volume.
+x-environment: &environment
+  APP_ENV: production
+  ARAN_DEBUG: "false"
+  CORS_ALLOWED_ORIGINS: ${ARAN_ORIGIN:-https://localhost:8443}
+  LLM_ENABLED: "true"
+  OLLAMA_MODEL: qwen3:4b-instruct
+  OLLAMA_URL: ${ARAN_LOCAL_MODEL:-http://host.docker.internal:11439}
+  OPENBLAS_NUM_THREADS: "1"
+x-service: &service
+  image: aran-candidate-backend
+  environment: *environment
+  volumes:
+    - ./release_db.py:/app/release_db.py:ro
+  read_only: true
+  tmpfs:
+    - /tmp:size=256m,mode=1777
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 256
+  mem_limit: 2g
+  logging:
+    options: {max-size: "5m", max-file: "3"}
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aran
+      POSTGRES_USER: aran_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_owner
+    command: ["postgres", "-c", "log_min_error_statement=panic", "-c", "log_parameter_max_length_on_error=0"]
+    secrets: [db_owner]
+    networks: [database]
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "aran_owner", "-d", "aran"]
+      interval: 5s
+      retries: 12
+  migrate:
+    <<: *service
+    secrets: [db_owner, db_runtime]
+    networks: [database]
+    command: ["python", "release_db.py", "prepare"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  backend:
+    <<: *service
+    build: ../backend
+    restart: unless-stopped
+    secrets: [db_runtime]
+    networks: [database, application]
+    command: ["python", "release_db.py", "serve"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3).read()"]
+      interval: 8s
+      retries: 10
+  frontend:
+    image: aran-candidate-frontend
+    build:
+      context: ../frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_DATA_SOURCE: api
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+    networks: [application]
+    ports: ["127.0.0.1:8443:443"]
+    volumes:
+      - ./release.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${ARAN_RELEASE_DIR:?Set release directory}/tls:/etc/aran-tls:ro
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 256m
+networks:
+  database: {internal: true}
+  application: {}
+volumes:
+  data: {}
+secrets:
+  db_owner:
+    file: ${ARAN_RELEASE_DIR:?Set release directory}/db_owner
+  db_runtime:
+    file: ${ARAN_RELEASE_DIR:?Set release directory}/db_runtime

@@ -45,6 +45,16 @@ def orchestrate(
         return [BOUNDARY[goal.lang]], True, "controlled"
     if goal.primary == G.UNSAFE or contains_directive(clean):
         return [BOUNDARY[ctx.language]], True, "injection_filtered"
+    if goal.reference == "possible_loss":
+        loss = ctx.facts.get("financialLoss")
+        reply = "A hypothetical loss does not change your report."
+        if loss and loss.value and loss.value.get("amount") is not None:
+            reply += f" Your reported loss remains INR {loss.value['amount']:.2f}."
+        return [reply + " If another debit occurs, record it separately and contact your bank promptly."], True, "hypothetical"
+    if goal.reference == "recovery_guarantee":
+        return ["I cannot guarantee a refund or recovery of lost money. Contact your bank or payment provider promptly to ask about the transaction."], True, "recovery_limits"
+    if goal.reference == "submission":
+        return [submission_status(clean, goal.lang)], True, "submission_status"
     if goal.reference == "denied_loss" and goal.primary == G.UNCERTAIN:
         reply = {
             "ta": "அந்தத் தொகையை இழப்பாகப் பதிவு செய்யவில்லை. பதிவு செய்த விவரங்கள் மாறவில்லை. சரியான தொகை தெரிந்தால் சொல்லலாம்.",
@@ -358,7 +368,7 @@ def respond_to_reference(provider, db, ctx, clean, memory, used_sections, action
         if (
             action == "rewrite"
             and re.search(
-                r"in(?:to)? (?:tamil|english|tanglish|thanglish)|tamil (?:la|le)",
+                r"in(?:to)? (?:tamil|english|tanglish|thanglish)|tamil (?:la|le)|தமிழில்|ஆங்கிலத்தில்|தங்கிலிஷில்",
                 clean,
                 re.IGNORECASE,
             )

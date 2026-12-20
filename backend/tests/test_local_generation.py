@@ -339,7 +339,12 @@ def test_corrected_fact_recall(chat):
 def test_filtered_history_and_current_correction_in_prompt(chat):
     provider, turn = chat
     turn("Someone stole INR 5000 from my UPI account yesterday.")
-    turn("Actually it was INR 4100.")
+    provider.calls.clear()
+    correction = turn("Actually it was INR 4100.")
+    assert not provider.calls
+    assert correction["messages"][0]["generation"] == "incident_record"
+    # Check the next eligible prompt after the correction has committed.
+    turn("How do I file a cybercrime complaint in India?")
     drafts = [data for data in provider.calls if "untrusted_recent_messages" in data]
     assert any(
         d["incident_record"].get("confirmed", {}).get("financialLoss") == "INR 4100"

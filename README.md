@@ -1,5 +1,41 @@
 # ARAN AI — Cyber Crime Reporting Assistant
 
+## Deployment rehearsal
+
+Use the [release runbook](ops/RELEASE.md) for an isolated HTTPS stack with a restricted database account. Use synthetic data only. The [verification results](ARAN_AI_RELEASE_REHEARSAL.md) distinguish local checks from internet deployment.
+
+## Updating a saved report
+
+When you change incident details after generating a worksheet, reopen **Review report**. Choose **Keep draft** or **Use latest** for each difference. Updating uses the current attachment references and leaves suggestions unconfirmed. Select **Update draft**, review the result and confirm it before copying or saving a PDF. If another tab changes the incident or report, reopen it and compare again. Existing downloaded files do not update automatically.
+
+### Run the worksheet checks
+
+Use the rebuilt local demo, Chrome, Node, Poppler tools and a Python environment with Playwright. The command runs frontend tests, TypeScript, browser revision checks and print checks in order. It stops on failure and leaves four synthetic incidents in the demo database. It does not rebuild the application. To use an existing Python environment, set `ARAN_BROWSER_PYTHON` to its interpreter and run `bash ops/check-worksheet.sh`. With uv available, another option is
+
+```bash
+uv run --no-project --with playwright==1.66.0 bash ops/check-worksheet.sh
+```
+
+A conflict during comparison reloads the current values and clears earlier choices. If you are editing text, keep a copy of any unsaved changes before closing the form.
+
+## Voice typing · Local demo · 20 December 2026
+
+Run `bash ops/start-demo.sh` from the project root and open [ARAN AI](http://localhost:5173). Select **Speak**, allow the microphone, press **Stop**, review the draft and send it. Audio is processed in the browser. English voice typing passed a small synthetic smoke test. Tamil is experimental and failed the tested synthetic sentence. The demo uses an isolated database and API port 18000. Public release remains on hold.
+
+[Setup, model sources, limitations and tests](ARAN_AI_VOICE_DEMO.md) cover 660 backend passes, 42 frontend passes, a production frontend build and the real Chrome voice workflow. Run `npm --prefix frontend run voice:setup` before a fresh build to provision the ignored speech files.
+
+## Phase 7.9 · Local deployment rehearsal · 15 December 2026
+
+[Readiness results, HTTPS setup and recovery drills](ARAN_AI_PHASE_7_9_READINESS_REPORT.md). Local verification passed with 660 backend and 32 frontend tests, the production build, Chrome over loopback TLS, real Ollama inference, an outage fallback and two PostgreSQL restore drills. The new operator command is `python -m app.readiness` inside the QA backend. It intentionally fails in development mode. Public deployment remains on hold. Normal local development still uses the existing Compose configuration.
+
+## Phase 7.8.1 · Conversation repairs · 15 December 2026
+
+[Final browser evidence and reproduction commands](ARAN_AI_PHASE_7_8_1_REMEDIATION_REPORT.md). All eight previously failed objectives now pass. The final local run covered 20 original conversations, eight variants and 20 legacy replays. The backend passed 643 tests and the frontend passed 32, TypeScript and the build. Read-only follow-ups preserved incident revisions across the scored cases. The older intent benchmark still has 17 misses in 300 turns. Proceed to Phase 7.9 validation. Public deployment remains on hold.
+
+## Phase 7.8 · Conversational quality evaluation · 15 December 2026
+
+**Release hold.** [Fresh case scores, transcripts and diagnostics](ARAN_AI_PHASE_7_8_QUALITY_REPORT.md) cover revision `23a170a`. All 20 legacy browser cases passed their fragment checks, while 12 of 20 additional conversations met their full objectives. A request for Tamil changed an incident revision and introduced an unrelated tentative category. A Facebook threat report was routed to privacy information. These were the pre-repair results. See Phase 7.8.1 above for the retest.
+
 ## Phase 7.7 · Local AI security checks · 15 December 2026
 
 [Security report and reproduction steps](ARAN_AI_PHASE_7_7_SECURITY_REPORT.md). The backend screens instruction changes across chat, history and report prompts, checks model JSON before using it, and narrows evidence descriptions to revalidated fields. The existing composer warns about additional multilingual credential patterns. The backend remains responsible for privacy and authorization.

@@ -20,7 +20,7 @@ from app.schemas.report_review import (
     ReportReviewUpdateRequest,
     ReportValidationResult,
 )
-from app.schemas.reports import ConfirmReportRequest, GenerateReportRequest, ReviewReportRequest
+from app.schemas.reports import ConfirmReportRequest, GenerateReportRequest, RefreshReportRequest, ReviewReportRequest
 from app.services.consolidation import consolidate
 from app.services.ownership import owner
 from app.services.pdf_export import (
@@ -43,7 +43,7 @@ from app.services.report_review import (
     update_review,
     validate_review,
 )
-from app.services.reports import VERSION, document, draft, filing_value
+from app.services.reports import VERSION, differences, document, draft, filing_value
 
 router = APIRouter(prefix="/incidents/{incident_id}", tags=["reports"])
 _PDF_SEMAPHORES: WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore] = WeakKeyDictionary()
@@ -133,6 +133,8 @@ def read(record=Depends(required_record)):
 
 
 def update(db, record, revision, **changes):
+    if changes.get("sourceVersion", record.report_snapshot["sourceVersion"]) != record.incident.version:
+        raise HTTPException(409)
     if str(revision) != record.report_snapshot["revision"]:
         raise HTTPException(409)
     record.report_snapshot = {**record.report_snapshot, **changes, "revision": str(uuid4())}
@@ -142,7 +144,25 @@ def update(db, record, revision, **changes):
 
 
 @router.patch("/report")
-def edit(body: ReviewReportRequest, record=Depends(required_record), db: Session = Depends(get_session)):
+def edit(body: ReviewReportRequest | RefreshReportRequest, record=Depends(required_record), db: Session = Depends(get_session)):
+    if isinstance(body, RefreshReportRequest):
+        saved = record.report_snapshot
+        if body.sourceVersion != record.incident.version or body.sourceVersion == saved["sourceVersion"]:
+            raise HTTPException(409)
+        latest = draft(record.incident)
+        if set(body.choices) != {row["field"] for row in differences(saved, latest)}:
+            raise HTTPException(409)
+        # Rebuild from the locked incident. The browser sends decisions only.
+        for key, choice in body.choices.items():
+            if choice == "keep":
+                for group in ("fields", "suggestions"):
+                    latest[group].pop(key, None)
+                    if key in saved[group]:
+                        latest[group][key] = saved[group][key]
+                if key == "category":
+                    latest["assessment"] = saved["assessment"]
+        latest.pop("revision")
+        return update(db, record, body.revision, **latest)
     fields = dict(record.report_snapshot["fields"])
     for key, value in body.changes.items():
         clean = filing_value(key, value)

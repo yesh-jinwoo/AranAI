@@ -158,7 +158,7 @@ export function describeFieldValue(incident: Incident, key: IncidentFieldKey): s
       return incident.platform.value ?? 'Not provided';
     case 'suspects': {
       const suspects = incident.suspects.value ?? [];
-      if (suspects.length === 0) return 'Not provided';
+      if (suspects.length === 0) return incident.suspects.provenance === 'user' ? 'No identifier provided' : 'Not provided';
       return suspects
         .map((item) => (item.type === 'other' ? item.value : `${item.type}: ${item.value}`))
         .join(' · ');
@@ -171,7 +171,9 @@ export function describeFieldValue(incident: Incident, key: IncidentFieldKey): s
     }
     case 'actionsTaken': {
       const actions = incident.actionsTaken.value ?? [];
-      return actions.length > 0 ? actions.join('; ') : 'Not provided';
+      if (actions.length > 0) return actions.join('; ');
+      return incident.actionsTaken.value !== null && incident.actionsTaken.provenance === 'user'
+        ? 'No actions reported' : 'Not provided';
     }
     default:
       return 'Not provided';

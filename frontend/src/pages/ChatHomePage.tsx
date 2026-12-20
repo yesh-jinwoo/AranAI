@@ -27,6 +27,7 @@ export function ChatHomePage() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const history = useConversationHistory();
+  const [composerKey, setComposerKey] = useState(0);
   const [draft, setDraft] = useState('');
   const [starting, setStarting] = useState(false);
 
@@ -51,7 +52,7 @@ export function ChatHomePage() {
     <ChatLayout
       conversations={history.incidents}
       conversationsLoading={history.status === 'loading'}
-      onNewChat={() => setDraft('')}
+      onNewChat={() => { setDraft(''); setComposerKey(key => key + 1); }}
       onDeleteConversation={history.remove}
       onClearHistory={history.clear}
       header={
@@ -73,6 +74,7 @@ export function ChatHomePage() {
       }
       composer={
         <ChatComposer
+          key={composerKey}
           value={draft}
           onValueChange={setDraft}
           onSend={startConversation}

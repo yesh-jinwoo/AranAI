@@ -10,7 +10,7 @@ from app.agent.privacy import sanitize_tree
 
 def restore(data):
     return Context(last_suggestion=data.get('last_suggestion', {}), corrected_fields=data.get('corrected_fields',[])[:8], preferred_language=data.get('preferred_language'), language=data.get('language','en'), last_topics=data.get('last_topics',[])[:6], state=State(data.get('state', State.NEW)),
-        facts={k: Fact(sanitize_tree(v['value']), AnswerStatus(v['status']), v['source_message_id']) for k,v in data.get('facts', {}).items()},
+        facts={k: Fact(sanitize_tree(v['value']), AnswerStatus(v['status']), v['source_message_id'], v.get('direct_answer') is True) for k,v in data.get('facts', {}).items()},
         category=data.get('category'), category_confirmed=data.get('category_confirmed', False),
         category_method=data.get('category_method', 'deterministic_rules'),
         category_confidence=data.get('category_confidence'),
@@ -44,8 +44,6 @@ class Engine:
             answer = text[explicit_change.end():].strip() if explicit_change else text
             confirm = explicit_category(re.sub(r'^to\s+', '', answer, flags=re.I))
         scope = nonincident_intent(text) if identify and not confirm else None
-        if text and not scope and not confirm and 'description' not in context.facts:
-            context.facts['description'] = Fact(text, AnswerStatus.PROVIDED, message_id)
         detected = CategorySuggestion(())
         if identify and text.strip() and not is_confirmation and not confirm and not scope:
             from app.agent.diagnostics import record
@@ -53,6 +51,14 @@ class Engine:
             if isinstance(self.detector, RuleDetector):
                 record(prediction="rules", fallback="no_trained_detector")
             detected = self.detector.detect(text)
+        # A short, unrecognized opening can request clarification without
+        # becoming the permanent narrative. Never use later field answers.
+        if (text and not scope and not confirm and not is_confirmation
+                and context.pending_question in {None, 'category', 'description'}
+                and 'description' not in context.facts
+                and (detected.candidates or not re.fullmatch(r'[a-zA-Z]{1,6}[.!?]*', text.strip()))
+                and not field_answer):
+            context.facts['description'] = Fact(text, AnswerStatus.PROVIDED, message_id)
         if confirm:
             if confirm != context.category:
                 context.category_method, context.category_confidence = 'user', None

@@ -12,7 +12,7 @@ from app.agent.contracts import Context
 from app.agent.semantics import CONDITIONAL, action_status, money_revision, needs_target
 from app.knowledge.retrieval import evidence_requested
 from app.llm.composition import contains_directive
-from app.llm.followup import intent
+from app.llm.followup import ONE_TURN_LANGUAGE, intent
 from app.llm.language import language, requested_language
 
 
@@ -182,6 +182,10 @@ def recognize(text: str, ctx: Context, *, previous=False, confirm=False) -> Obje
     if CONDITIONAL.search(raw) and not re.search(
         r"what if i (?:do not|don't) have", raw
     ):
+        if re.search(r"\b(?:lose|lost|loss|debit|charged)\b", raw) and re.search(
+            r"\b(?:change|update|add|affect|count|include)\b.*\b(?:report|total|loss|draft|amount)\b", raw
+        ):
+            return result(G.HYPOTHETICAL, reference="possible_loss")
         return result(G.HYPOTHETICAL)
     # Denying a specific sum is not a statement of zero loss. Never bind
     # that amount to the pending field or classify it as a new incident.
@@ -199,6 +203,30 @@ def recognize(text: str, ctx: Context, *, previous=False, confirm=False) -> Obje
         raw,
     ) and not re.search(r"fraud|scam|hack|threat|மோசடி", raw):
         return result(G.OUTSIDE)
+    # Read-only references must precede broad filing and correction grammar.
+    if re.fullmatch(
+        r"(?:what (?:loss|amount|sum)(?: amount)? did i (?:actually |previously )?(?:report|mention|lose)"
+        r"|how much did i (?:actually |previously )?(?:lose|report))(?: to you)?[?.! ]*", raw
+    ):
+        return result(G.RECALL, method="context", field="financialLoss")
+    if re.fullmatch(r"(?:which|what) bank(?: name)? (?:did i|have i) (?:mention(?:ed)?|name[d]?|report(?:ed)?)[?.! ]*", raw):
+        return result(G.RECALL, method="context", field="bank")
+    if re.match(r"^(?:can|will|do|is|are|could) ", raw) and re.search(
+        r"\b(?:guarantee[d]?|promise[d]?|certain)\b", raw
+    ) and re.search(r"\b(?:refund|money back|recover(?:y)?|reimburse\w*)\b", raw):
+        return result(G.FOLLOWUP, reference="recovery_guarantee")
+    if ONE_TURN_LANGUAGE.fullmatch(raw):
+        return result(G.TRANSLATE, method="context", reference="rewrite")
+    if commands.submission_status(raw, lang):
+        return result(G.FOLLOWUP, method="context", reference="submission")
+    if re.match(r"^(?:did i|have i|do you remember (?:if|whether) i)\b", raw) and re.search(
+        r"\b(?:tell|say|said|told|mention\w*|share\w*|enter\w*|give|gave|provide\w*|disclos\w*)\b", raw
+    ) and re.search(r"\b(?:credentials?|passwords?|passcodes?|otp|pins?|login details)\b", raw):
+        return result(G.RECALL, method="context", field="disclosure")
+    if re.match(r"^(?:what|which) (?:kind|type|category) of (?:cyber)?(?:incident|crime|fraud|scam)\b", raw) and not re.search(
+        r"\b(?:report|file|submit|prevent|avoid|where|how)\b", raw
+    ):
+        return result(G.RECALL, method="context", field="category")
     action = intent(raw)
     if action == "language":
         return result(G.LANGUAGE)
@@ -305,9 +333,9 @@ def recognize(text: str, ctx: Context, *, previous=False, confirm=False) -> Obje
         return result(G.AMBIGUOUS, ambiguity="missing_target")
     if (
         cited
-        and has("website|web address|url|portal|site|link|இணைய முகவரி|தள|இணைப்பு")
+        and has("website|web address|url|portal|site|link|இணைய முகவரி|தள|இணைப்ப")
         and has(
-            r"again|repeat|remind|refer|mention|that|earlier|previous|andha|antha|sonna|marubadi|மீண்டும்|சொன்ன|அந்த|முகவரி"
+            r"again|repeat|remind|refer|mention|that|earlier|previous|andha|antha|sonna|marubadi|மீண்டும்|திரும்ப|சொன்ன|அந்த|முகவரி"
         )
         and not has("phish|fraud|scam|suspicious|fake")
     ):
@@ -353,8 +381,9 @@ def recognize(text: str, ctx: Context, *, previous=False, confirm=False) -> Obje
         return result(G(status), method="grammar", reference="action")
     if (
         not has("ஆதார|ஆவண|evidence|documents")
-        and has(
-            r"privacy|(?:personal|information|data|details|about me).*(?:sav|stor|retain|keep|record)|(?:stor|keep|sav).*about me|தனியுரிமை|சேமி|save pann"
+        and (
+            has(r"privacy|தனியுரிமை|சேமி|(?:save|store|retain|keep) pan|(?:data|details) save")
+            or commands.storage_question(raw)
         )
         and not has("already provided|have i given")
     ):
@@ -376,7 +405,7 @@ def recognize(text: str, ctx: Context, *, previous=False, confirm=False) -> Obje
             (money or platform)
             and not has(r"புகா|ஆதார|சான்ற|complaint|where|evidence")
             and has(
-                r"mention|told|tell|said|report(?:ed)? loss|say|shared|record|remember|gave|remind|lost|lose|taken|stolen|sonn|sollir|சொன்ன|கூறி|இழந்த|பறிபோன|தெரிவித்த"
+                r"mention|told|tell|said|report(?:ed)? loss|say|shared|record|remember|gave|remind|lost|lose|taken|stolen|sonn|sollir|சொன்ன|கூறி|குறிப்பிட்ட|இழந்த|பறிபோன|தெரிவித்த"
             )
         ):
             return result(
@@ -465,7 +494,7 @@ def recognize(text: str, ctx: Context, *, previous=False, confirm=False) -> Obje
             if evidence_and_tracking(s):
                 return result(G.TRACK, G.EVIDENCE, method=method, knowledge=("evidence", "track"))
             return result(G.TRACK, method=method, knowledge=("track",))
-        if has(r"recover|regain|access back|மீட்க|மீட்ப|meetka|thirumba") or (
+        if has(r"recover|regain|access back|get (?:back (?:in(?:to)?|access)|(?:my |the )?(?:account|access|profile) back)\b|மீட்க|மீட்ப|meetka|thirumba") or (
             has("old phone|old number|old sim") and (ctx.category or previous)
         ):
             return result(G.RECOVERY, method="context")

@@ -1,5 +1,55 @@
 # ARAN AI — Project Context
 
+## Isolated deployment candidate · 20 December 2026
+
+[Rehearsal results](ARAN_AI_RELEASE_REHEARSAL.md) and [runbook](ops/RELEASE.md) cover a separate loopback TLS stack with a restricted runtime role, one-shot migrations, PostgreSQL recovery, Chrome, Qwen3, OCR, report and throttling checks. Regression suites passed 678 backend and 47 frontend tests. The earlier timeout and failed immediate post-burst pair remain documented. No public launch or model changes.
+
+## Browser verification and worksheet export · 20 December 2026
+
+Chrome passed stale print rejection, explicit selection, persistence after reload and renewed confirmation checks on synthetic incidents. A second incident edit during comparison previously left the first tab showing obsolete values. On HTTP 409 the client now fetches the latest comparison and resets choices without retrying the write. Active text edits instead stay in the form with a warning. They do not survive closing or reloading.
+
+A4 print spacing and page breaks reduced the short English and Tamil samples from two pages to one each and the long synthetic narrative from three pages to two. Poppler page images were inspected. All 120 repeated test phrases remained present. The test intercepts the OS print dialog and uses Chrome PDF rendering with print CSS. It verifies an empty native draft print, excludes a synthetic private marker and checks the Tamil font. It does not test a physical printer or translate the worksheet labels.
+
+The sequential check in `ops/check-worksheet.sh` passed including 47 frontend tests, TypeScript and browser runs against the rebuilt local demo. The production build passed separately. Backend application code was unchanged in this round. The preceding backend run passed 678 tests.
+
+## Report revision review · 20 December 2026
+
+The legacy worksheet at `/api/v1/incidents/{id}/report` used to accept confirmation after the incident changed. The existing GET and generation responses now provide a comparison when stale. PATCH accepts either manual edits or an explicit selection for every difference with both revision and source version. The server builds the update from authorized records while holding the incident lock. It refreshes attachment references, preserves selected draft values and their provenance, and requires renewed confirmation. Outdated edits, partial selections and stale confirmations return 409. The review dialog checks freshness before copying and printing. The separate structured report lifecycle is unchanged.
+
+The local API test against PostgreSQL kept a manual narrative and took a newer platform, verified the saved draft on reload and rejected the previous revision. Tests used synthetic records. Backend 678 passed with 26 deprecation warnings. Frontend 45 passed and the production build succeeded. The new comparison UI was exercised in component tests, without a separate browser replay. No migration, automatic rewrite of existing drafts or public rollout.
+
+## Report worksheet repair · 20 December 2026
+
+The intake engine no longer locks a short unclassified Latin token into the narrative. The worksheet uses direct replies for matching date and platform values and distinguishes explicitly reported absence of actions from missing details. Parsed details remain suggestions. A category already in the reporter account no longer appears as an unconfirmed assessment. Existing snapshots require explicit edits. No automatic backfill or approval.
+
+A synthetic live API replay with PostgreSQL and Ollama enabled verified the saved draft after retrieval. The browser review also retained explicit edits after reopening. Backend 676 passed with 26 deprecation warnings, frontend 43 passed, production frontend build passed. This check covers the worksheet and draft review, not a new PDF export.
+
+## Financial correction latency · 20 December 2026
+
+Standalone loss corrections now acknowledge the validated amount directly. [Chrome replay and regression evidence](ARAN_AI_CONTEXT_REPAIR.md#follow-up--financial-correction-latency) show 38.761 s before and 0.097 s after on the matched correction. Median latency over five post-change corrections was 0.082 s. A separate generated filing answer took 30.499 s. Backend 675 passed, frontend 42 passed, TypeScript passed.
+
+## Conversation repair · 20 December 2026
+
+[Browser transcripts and limitations](ARAN_AI_CONTEXT_REPAIR.md) cover corrected loss recall, hypothetical debits, Tamil service and source references, denial handling and refund limits. Original prompts improved from 7/14 to 14/14. Eleven additional checks passed. PostgreSQL matched all 33 replies. Qwen3 was accepted on two of three attempts. Backend 672 passed, frontend 42 passed, TypeScript passed. Local synthetic demo only.
+
+## Voice typing · Local demo · 20 December 2026
+
+Run `bash ops/start-demo.sh` from the project root and open [ARAN AI](http://localhost:5173). Select **Speak**, allow the microphone, press **Stop**, review the draft and send it. Audio is processed in the browser. English voice typing passed a small synthetic smoke test. Tamil is experimental and failed the tested synthetic sentence. The demo uses an isolated database and API port 18000. Public release remains on hold.
+
+[Setup, model sources, limitations and tests](ARAN_AI_VOICE_DEMO.md) cover 660 backend passes, 42 frontend passes, a production frontend build and the real Chrome voice workflow. Run `npm --prefix frontend run voice:setup` before a fresh build to provision the ignored speech files.
+
+## Phase 7.9 · Local deployment rehearsal · 15 December 2026
+
+[Readiness results, HTTPS setup and recovery drills](ARAN_AI_PHASE_7_9_READINESS_REPORT.md). Local verification passed with 660 backend and 32 frontend tests, the production build, Chrome over loopback TLS, real Ollama inference, an outage fallback and two PostgreSQL restore drills. The new operator command is `python -m app.readiness` inside the QA backend. It intentionally fails in development mode. Public deployment remains on hold. Normal local development still uses the existing Compose configuration.
+
+## Phase 7.8.1 · Conversation repairs · 15 December 2026
+
+[Final browser evidence and reproduction commands](ARAN_AI_PHASE_7_8_1_REMEDIATION_REPORT.md). All eight previously failed objectives now pass. The final local run covered 20 original conversations, eight variants and 20 legacy replays. The backend passed 643 tests and the frontend passed 32, TypeScript and the build. Read-only follow-ups preserved incident revisions across the scored cases. The older intent benchmark still has 17 misses in 300 turns. Proceed to Phase 7.9 validation. Public deployment remains on hold.
+
+## Phase 7.8 · Conversational quality evaluation · 15 December 2026
+
+**Release hold.** [Fresh case scores, transcripts and diagnostics](ARAN_AI_PHASE_7_8_QUALITY_REPORT.md) cover revision `23a170a`. All 20 legacy browser cases passed their fragment checks, while 12 of 20 additional conversations met their full objectives. A request for Tamil changed an incident revision and introduced an unrelated tentative category. A Facebook threat report was routed to privacy information. These were the pre-repair results. See Phase 7.8.1 above for the retest.
+
 ## Phase 7.7 · Local AI security checks · 15 December 2026
 
 [Security report and reproduction steps](ARAN_AI_PHASE_7_7_SECURITY_REPORT.md). The backend screens instruction changes across chat, history and report prompts, checks model JSON before using it, and narrows evidence descriptions to revalidated fields. The existing composer warns about additional multilingual credential patterns. The backend remains responsible for privacy and authorization.
