@@ -11,10 +11,11 @@ from app.schemas.consolidated import ConsolidatedIncident
 from app.services.consolidation import consolidate
 from app.llm.turn import orchestrate
 from app.llm.references import resolve
-from app.llm.memory import prior_focus
+from app.llm.memory import prior_focus, recent_loss_review
+from app.agent.loss_review import CALLBACK
 from time import monotonic
 from app.agent.diagnostics import measure_turn
-from app.agent.objective import recognize, G
+from app.agent.objective import recognize, G, Objective
 from app.db.session import get_session
 from app.models.domain import AnonymousSession, Incident, Message, MessageRole, MessageKind
 from app.schemas.common import APIModel
@@ -414,12 +415,16 @@ def _process(agent, db, item, text, key, confirm, provider, timings):
     ).order_by(Message.created_at.desc(), Message.id.desc()).limit(1))
     tick = monotonic()
     goal = recognize(clean, ctx, previous=bool((prior or {}).get("sections")), confirm=bool(confirm))
+    if (not confirm and not redacted and prior and prior.get("primary") == "loss_review"
+            and CALLBACK.fullmatch(clean.strip())):
+        goal = Objective(G.LOSS_REVIEW, lang=goal.lang, method="context",
+                         reference="preview", loss_review=recent_loss_review(db, item, ctx))
     timings.update(primary=goal.primary.value, secondary=[x.value for x in goal.secondary],
                    certainty=goal.certainty, recognition=goal.method, ambiguity=goal.ambiguity,
                    intent_ms=round((monotonic()-tick)*1000, 3), classification=False, retrieval=False)
     reference_start = monotonic()
     memory_reply = None
-    if not confirm and not redacted and not goal.protected:
+    if not confirm and not redacted and not goal.protected and not goal.loss_review:
         antecedent = prior_focus(db, item, prior or {}, clean)
         memory_reply = resolve(clean, goal, ctx, item, antecedent)
     timings["reference_ms"] = round((monotonic() - reference_start) * 1000, 3)

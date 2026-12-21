@@ -2,7 +2,7 @@ import re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from app.agent.contracts import Fact, AnswerStatus
-from app.agent import localized
+from app.agent import localized, scaled_money, loss_review
 
 NO_LOSS = re.compile(
     r"\b(?:no (?:financial )?loss|no money (?:was )?lost|(?:did not|didn[’']t|never) lose(?: any money| anything| money)?|nothing was (?:lost|debited))\b",
@@ -14,6 +14,21 @@ MONEY = re.compile(r'(?:₹|\brs\.?|\binr)\s*(\d[\d,]*(?:\.\d{1,2})?)|(\d[\d,]*(
 
 
 def loss_amount(text, pending, correction, previous):
+    # Never store one component of a list as the entire loss.
+    if loss_review.is_sequence(text):
+        return None
+    expanded = scaled_money.expand(text)
+    if expanded is None:
+        return None
+    if expanded != text:
+        if previous or localized.uncertain(localized.normalized(text)):
+            return None
+        # A scale alone does not imply that a loss occurred.
+        if pending == "financialLoss" and re.fullmatch(r"₹[0-9]+[.!]?", expanded.strip()):
+            return float(expanded.strip().strip("₹.!"))
+        if not re.search(r"\b(?:i lost|we lost|my loss (?:was|is)) ₹|₹[0-9]+ (?:was debited|was stolen|pochu|இழந்தேன்|போனது|izhandhen)", expanded, re.I):
+            return None
+        text = expanded
     if NO_LOSS.search(text):
         # Denying a particular amount does not establish zero total loss.
         return 0 if not MONEY.search(text) else None

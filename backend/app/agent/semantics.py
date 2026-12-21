@@ -3,6 +3,8 @@
 import re
 from dataclasses import dataclass
 
+from app.agent import scaled_money
+
 CONDITIONAL = re.compile(
     r"^(?:what (?:would |will |could )?(?:happen(?:s)? )?if|suppos|imagine|hypothetical|in theory|if (?:i|someone|my|a |the |we|they)|my friend wants to understand|ஒருவேளை)"
     r"|(?:ினால்|த்தால்|ட்டால்|ந்தால்|ன்றால்|ட்டால்|போனால்|விட்டால்|என்றால்|ஆச்சுனா)"
@@ -117,6 +119,15 @@ class Revision:
 
 def money_revision(s, ctx, competing):
     """None means no proposal. Empty Revision means ask, never guess a target."""
+    expanded = scaled_money.expand(s)
+    if expanded is None:
+        if CHANGE.search(s) or (ctx.facts.get("financialLoss") and LOSS.search(s)):
+            return Revision()
+        return None
+    s = expanded
+    # An explicit total names the loss, even if no earlier amount was saved.
+    if re.fullmatch(r"my total loss (?:was|is) (?:₹|inr |rs\.? )?[0-9]{1,9}(?:\.[0-9]{1,2})?[.!]?", s):
+        s = "correction: " + s
     # A verification preamble does not qualify the amount as a time.
     s = re.sub(
         r"^after (?:checking|reviewing|verifying|rechecking) (?:my |the )?(?:bank )?(?:statement|records?|balance|ledger)[, ]+",

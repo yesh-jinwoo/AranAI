@@ -9,6 +9,7 @@ from typing import Literal
 
 from app.agent import intent as commands
 from app.agent.contracts import Context
+from app.agent.loss_review import Review, calculate
 from app.agent.semantics import CONDITIONAL, action_status, money_revision, needs_target
 from app.knowledge.retrieval import evidence_requested
 from app.llm.composition import contains_directive
@@ -17,6 +18,7 @@ from app.llm.language import language, requested_language
 
 
 class Goal(StrEnum):
+    LOSS_REVIEW = auto()
     NEW = auto()
     ADD = auto()
     CORRECT = auto()
@@ -82,6 +84,7 @@ class Objective:
     reference: str | None = None
     knowledge: tuple[str, ...] = ()
     correction: float | None = None
+    loss_review: Review | None = None
 
     @property
     def protected(self):
@@ -187,6 +190,9 @@ def recognize(text: str, ctx: Context, *, previous=False, confirm=False) -> Obje
         ):
             return result(G.HYPOTHETICAL, reference="possible_loss")
         return result(G.HYPOTHETICAL)
+    review = calculate(raw, ctx)
+    if review:
+        return result(G.LOSS_REVIEW, method="context", loss_review=review)
     # Denying a specific sum is not a statement of zero loss. Never bind
     # that amount to the pending field or classify it as a new incident.
     if re.fullmatch(

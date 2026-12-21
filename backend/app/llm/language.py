@@ -35,7 +35,7 @@ def language(text, previous="en"):
     if re.search(r"[\u0b80-\u0bff]|in tamil", text, re.I):
         return "ta"
     if re.search(
-        r"\b(izhakkalai?|evlo|evvalavu|evalo|evvalo|edhu|endha|sonna|sonnen|enoda|ennoda|izhappu|nashtam|thogai|thethi|neram|pannunga|nethu|netru|innaiku|indru|kaalai|maalai|roobai|izhandhen|izhanthen|marubadi|thirumba|adhu|adha|naan|maathunga|mathunga|panniten|pannala|epdi|eppadi|pugaar|pukar|enga|enna|panradhu|pannanum|aatharam|sollu|sollunga|vanakkam|vanakam)\b",
+        r"\b(izhakkalai?|pochu|evlo|evvalavu|evalo|evvalo|edhu|endha|sonna|sonnen|enoda|ennoda|izhappu|nashtam|thogai|thethi|neram|pannunga|nethu|netru|innaiku|indru|kaalai|maalai|roobai|izhandhen|izhanthen|marubadi|thirumba|adhu|adha|naan|maathunga|mathunga|panniten|pannala|epdi|eppadi|pugaar|pukar|enga|enna|panradhu|pannanum|aatharam|sollu|sollunga|vanakkam|vanakam)\b",
         text,
         re.I,
     ):

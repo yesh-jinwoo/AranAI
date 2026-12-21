@@ -45,6 +45,26 @@ def orchestrate(
         return [BOUNDARY[goal.lang]], True, "controlled"
     if goal.primary == G.UNSAFE or contains_directive(clean):
         return [BOUNDARY[ctx.language]], True, "injection_filtered"
+    if goal.loss_review:
+        # The figures are a preview only. Keep established facts, pending fields
+        # and report approvals intact. Only an opening narrative needs intake.
+        ctx.language = goal.lang
+        if goal.reference == "preview":
+            return [goal.loss_review.prompt(goal.lang)], True, "loss_review"
+        if not ctx.facts and not ctx.pending_question and not goal.loss_review.additional:
+            agent.turn(ctx, clean, message_id)
+        notices = []
+        if "financial" not in ctx.last_topics:
+            from app.knowledge.retrieval import retrieve
+            hits = reviewed(retrieve(db, clean, ctx.category, selected_topics=["financial", "bank"]))
+            if hits:
+                used_sections.extend(c.id for c, _ in hits)
+                ctx.last_topics = [c.topic for c, _ in hits]
+                notices = fallback(hits, goal.lang, [])
+            else:
+                notices = [local_notice("Contact your bank or payment provider immediately using its official channel. Do not share OTPs, PINs or passwords.", ctx)]
+        notices.append(goal.loss_review.prompt(goal.lang))
+        return notices, True, "loss_review"
     if goal.reference == "possible_loss":
         loss = ctx.facts.get("financialLoss")
         reply = "A hypothetical loss does not change your report."

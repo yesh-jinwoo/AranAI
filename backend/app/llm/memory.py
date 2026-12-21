@@ -273,3 +273,24 @@ def mentioned_provider(db, item, *, bank=False):
         if found:
             return names.get(found.pop()) if len(found) == 1 else None
     return None
+
+
+def recent_loss_review(db, item, ctx):
+    """Recompute from this revision only, never from generated text or an old total."""
+    from app.agent.loss_review import CALLBACK, Review, calculate
+
+    rows = db.execute(
+        select(Message.content, Message.turn_result["incident_revision"].as_integer())
+        .where(Message.incident_id == item.id, Message.role == MessageRole.user)
+        .order_by(Message.created_at.desc(), Message.id.desc())
+        .limit(4)
+    )
+    for text, revision in rows:
+        if revision != item.version:
+            break
+        clean, filtered = sanitize(text)
+        if filtered:
+            break
+        if not CALLBACK.fullmatch(clean.strip()):
+            return calculate(clean.strip().casefold(), ctx) or Review((), False)
+    return Review((), False)
