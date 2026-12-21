@@ -1,4 +1,4 @@
-"""Drive a fresh local Chrome profile against the isolated stack in README.md."""
+"""Drive a fresh local Chrome profile against an isolated local test stack."""
 import json
 import os
 from pathlib import Path

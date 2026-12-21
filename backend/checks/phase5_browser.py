@@ -1,4 +1,4 @@
-"""Eight browser scenarios against the loopback-only test stack documented in PHASE5.md."""
+"""Eight browser scenarios against the loopback-only test stack configured with ARAN_VERIFY_UI."""
 
 import io
 import os
