@@ -8,24 +8,38 @@ import { isApiError } from '@/lib/errors';
 import { reportService } from '@/services/reportService';
 import type { IncidentReport, ReportChoices } from '@/types/report';
 
-export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted }: {
+export function ReportPreviewDialog({ report: initial, open, onClose, onChange, onDeleted }: {
   report: IncidentReport | null;
   open: boolean;
   onClose: () => void;
   onChange: (report: IncidentReport) => void;
   onDeleted: () => void;
 }) {
+  // Keep the server revision separate until the user resolves local edits.
+  // Updating the parent early remounts this dialog and loses the draft.
+  const [recovered, setRecovered] = useState<IncidentReport | null>(null);
+  const [conflict, setConflict] = useState(false);
+  const [pending, setPending] = useState<string[]>([]);
+  const report = recovered ?? initial;
   const [choices, setChoices] = useState<ReportChoices>({});
   const [changes, setChanges] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [printing, setPrinting] = useState(false);
-  const close = () => {
-    if (busy || (Object.keys(changes).length && !window.confirm('Discard unsaved edits?'))) return;
+  const resetEditor = () => {
+    if (recovered) onChange(recovered);
+    setRecovered(null);
+    setConflict(false);
+    setPending([]);
     setChoices({});
     setChanges({});
     setEditing(false);
+    setNotice('');
+  };
+  const close = () => {
+    if (busy || (Object.keys(changes).length && !window.confirm('Discard unsaved edits?'))) return;
+    resetEditor();
     setPrinting(false);
     onClose();
   };
@@ -42,8 +56,46 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
       document.body.classList.remove('printing-report');
     };
   }, [printing]);
-  if (!open || !report) return null;
+  if (!open || !report || report.incidentId !== initial?.incidentId) return null;
   const current = report;
+
+  function reviewEdits(latest: IncidentReport) {
+    if (latest.incidentId !== current.incidentId) throw new Error('Different incident');
+    setRecovered(latest);
+    setChoices({});
+    setConflict(false);
+    if (latest.sourceChanged) {
+      setNotice('Update the incident details first. Your unsaved text will be available for review afterward.');
+      return;
+    }
+    const remaining = { ...changes };
+    for (const row of latest.sections.flatMap(section => section.rows)) {
+      if (row.field && remaining[row.field] === (row.provenance === 'system' ? '' : row.value)) {
+        delete remaining[row.field];
+      }
+    }
+    const fields = Object.keys(remaining);
+    setChanges(remaining);
+    setPending(fields);
+    setNotice(fields.length
+      ? 'Review your edits against the latest draft before saving.'
+      : 'Your edits already match the saved draft.');
+  }
+
+  function resolveEdit(field: string, keepLocal: boolean) {
+    if (!keepLocal) {
+      const next = { ...changes };
+      delete next[field];
+      setChanges(next);
+    }
+    setPending(keys => keys.filter(key => key !== field));
+  }
+
+  async function refreshDraft() {
+    const updated = await reportService.refresh(current, choices);
+    if (editing) reviewEdits(updated);
+    else onChange(updated);
+  }
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -52,7 +104,9 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
     catch (error) {
       if (isApiError(error) && error.status === 409) {
         if (editing) {
-          setNotice('The report changed while you were editing. Your unsaved text is still here. Keep a copy before reopening the report.');
+          setConflict(true);
+          setChoices({});
+          setNotice('The report changed while you were editing. Your unsaved text is still here.');
           return;
         }
         // The incident can change without changing the worksheet revision.
@@ -67,7 +121,8 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
           // A deleted worksheet or expired session cannot be reloaded.
         }
       }
-      setNotice('Could not finish. Reopen the report to load its latest saved revision.');
+      setNotice(editing ? 'Could not finish. Your edits are still here. Please try again.'
+        : 'Could not finish. Reopen the report to load its latest saved revision.');
     }
     finally { setBusy(false); }
   }
@@ -111,14 +166,18 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
       className="report-review no-print fixed inset-0 z-[75] flex flex-col bg-base-2">
       <header className="flex flex-wrap items-center gap-2 border-b border-line bg-white p-3">
         <strong className="mr-auto">{report.statusLabel} · {report.reference}</strong>
-        {report.sourceChanged ? <>
+        {conflict ? (
+          <Button disabled={busy} onClick={() => void run(async () => reviewEdits(await reportService.get(current.incidentId)))}>
+            Review latest version
+          </Button>
+        ) : report.sourceChanged ? <>
           <Button disabled={busy || !report.refresh || report.refresh.differences.some(d => !choices[d.field])}
-            onClick={() => void run(async () => onChange(await reportService.refresh(current, choices)))}>
+            onClick={() => void run(refreshDraft)}>
             Update draft
           </Button>
         </> : editing ? <>
-          <Button disabled={busy} onClick={() => void run(async () => onChange(await reportService.save(current, changes)))}>Save draft</Button>
-          <Button disabled={busy} variant="secondary" onClick={() => { setChanges({}); setEditing(false); }}>Cancel edits</Button>
+          <Button disabled={busy || pending.length > 0 || !Object.keys(changes).length} onClick={() => void run(async () => onChange(await reportService.save(current, changes)))}>Save draft</Button>
+          <Button disabled={busy} variant="secondary" onClick={resetEditor}>{recovered && !Object.keys(changes).length ? 'Done' : 'Cancel edits'}</Button>
         </> : <>
           <Button disabled={busy} variant="secondary" onClick={() => setEditing(true)}>Edit draft</Button>
           {report.confirmed ? <>
@@ -159,7 +218,7 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
             {report.refresh?.differences.length === 0 && <p>The written details match. Update to review the latest incident version.</p>}
           </section>}
           <p role="status">{notice}</p>
-          {editing && report.sections.flatMap(s => s.rows).map(row => {
+          {editing && !report.sourceChanged && report.sections.flatMap(s => s.rows).map(row => {
             const key = row.field;
             if (!key) return null;
             const suggestion = report.sections.flatMap(s => s.rows).find(r => r.suggestedField === key);
@@ -168,6 +227,14 @@ export function ReportPreviewDialog({ report, open, onClose, onChange, onDeleted
                 disabled={busy} placeholder="Unknown" value={changes[key] ?? (row.provenance === 'system' ? '' : row.value)}
                 onChange={e => setChanges({ ...changes, [key]: e.target.value })} />
             </label>
+            {pending.includes(key) && <div className="my-2 rounded border border-line bg-white p-3">
+              <p className="text-sm font-medium">Latest saved value</p>
+              <p className="my-2 whitespace-pre-wrap break-words text-sm">{row.provenance === 'system' ? 'Unknown' : row.value}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" disabled={busy} onClick={() => resolveEdit(key, true)}>Keep my text</Button>
+                <Button size="sm" variant="secondary" disabled={busy} onClick={() => resolveEdit(key, false)}>Use saved value</Button>
+              </div>
+            </div>}
             {suggestion && <button type="button" className="text-sm underline" disabled={busy}
               onClick={() => setChanges({ ...changes, [key]: suggestion.value })}>
               Use suggested value · {suggestion.value}

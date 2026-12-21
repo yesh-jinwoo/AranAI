@@ -51,6 +51,26 @@ def check(page):
     click("Review report")
     expect(dialog.get_by_text("Reviewed synthetic narrative", exact=True)).to_be_visible()
     expect(dialog.get_by_text("WhatsApp", exact=True)).to_be_visible()
+    click("Edit draft")
+    narrative = dialog.get_by_role("textbox", name="Incident narrative", exact=True)
+    narrative.fill("My unsaved account")
+    saved = api.get(path + "/report").json()
+    competing = api.patch(path + "/report", data={
+        "revision": saved["revision"],
+        "changes": {"description": "Other tab account", "timeline": "Other tab timeline"},
+    })
+    assert competing.ok
+    click("Save draft")
+    click("Review latest version")
+    expect(narrative).to_have_value("My unsaved account")
+    expect(dialog.get_by_label("Sequence of events")).to_have_value("Other tab timeline")
+    expect(dialog.get_by_text("Save draft")).to_be_disabled()
+    click("Keep my text")
+    click("Save draft")
+    expect(dialog.get_by_text("Confirm reviewed report")).to_be_visible()
+    expect(dialog.get_by_text("My unsaved account", exact=True)).to_be_visible()
+    expect(dialog.get_by_text("Other tab timeline", exact=True)).to_be_visible()
+    print("PASS concurrent draft edit recovery and preservation of unrelated edits")
     print("PASS stale print blocked, explicit choices, draft persistence and reapproval required")
 
 

@@ -75,3 +75,72 @@ it('retains unsaved text when another tab changes a draft', async () => {
   expect(screen.getByLabelText('Narrative')).toHaveValue('Unsaved update');
   expect(onChange).not.toHaveBeenCalled();
 });
+
+function editable(revision: string, text: string): IncidentReport {
+  return { ...report, revision, confirmed: false, sections: [
+    { id: 'overview', title: 'Details', rows: [
+      { field: 'description', label: 'Narrative', value: text, provenance: 'user' },
+    ] },
+  ] };
+}
+
+async function startConflict() {
+  const onChange = vi.fn();
+  const save = vi.spyOn(reportService, 'save')
+    .mockRejectedValueOnce(new ApiError('Changed', { status: 409 }))
+    .mockResolvedValue(editable('final', 'My update'));
+  render(<ReportPreviewDialog open report={editable('old', 'Original')} onChange={onChange}
+    onClose={vi.fn()} onDeleted={vi.fn()} />);
+  fireEvent.click(screen.getByText('Edit draft'));
+  fireEvent.change(screen.getByLabelText('Narrative'), {target: {value: 'My update'}});
+  fireEvent.click(screen.getByText('Save draft'));
+  fireEvent.click(await screen.findByText('Review latest version'));
+  return { onChange, save };
+}
+
+it('lets the user keep the other tab’s value without writing again', async () => {
+  const latest = editable('new', 'Saved elsewhere');
+  vi.spyOn(reportService, 'get').mockResolvedValue(latest);
+  const { save, onChange } = await startConflict();
+  fireEvent.click(await screen.findByText('Use saved value'));
+  expect(screen.getByLabelText('Narrative')).toHaveValue('Saved elsewhere');
+  fireEvent.click(screen.getByText('Done'));
+  expect(onChange).toHaveBeenCalledWith(latest);
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+it('preserves unsaved text through incident refresh and uses the new revision', async () => {
+  const refreshed = editable('refreshed', 'Latest incident description');
+  vi.spyOn(reportService, 'get').mockResolvedValue(stale);
+  vi.spyOn(reportService, 'refresh').mockResolvedValue(refreshed);
+  const { save, onChange } = await startConflict();
+  fireEvent.click(await screen.findByLabelText(/Keep draft.*Gmail/));
+  fireEvent.click(screen.getByText('Update draft'));
+  expect(await screen.findByText('Latest incident description')).toBeVisible();
+  expect(screen.getByLabelText('Narrative')).toHaveValue('My update');
+  expect(screen.getByText('Save draft')).toBeDisabled();
+  expect(onChange).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByText('Keep my text'));
+  fireEvent.click(screen.getByText('Save draft'));
+  await waitFor(() => expect(save).toHaveBeenLastCalledWith(refreshed, {description:'My update'}));
+});
+
+it('keeps edits available after a failed comparison request', async () => {
+  vi.spyOn(reportService, 'get').mockRejectedValueOnce(new Error('offline'))
+    .mockResolvedValueOnce(editable('new', 'Saved elsewhere'));
+  const { save } = await startConflict();
+  expect(await screen.findByText(/Could not finish/)).toBeVisible();
+  expect(screen.getByLabelText('Narrative')).toHaveValue('My update');
+  fireEvent.click(screen.getByText('Review latest version'));
+  expect(await screen.findByText('Saved elsewhere')).toBeVisible();
+  expect(save).toHaveBeenCalledTimes(1);
+});
+
+it('avoids a redundant save when the other tab saved identical text', async () => {
+  const latest = editable('new', 'My update');
+  vi.spyOn(reportService, 'get').mockResolvedValue(latest);
+  const { save, onChange } = await startConflict();
+  fireEvent.click(await screen.findByText('Done'));
+  expect(onChange).toHaveBeenCalledWith(latest);
+  expect(save).toHaveBeenCalledTimes(1);
+});
